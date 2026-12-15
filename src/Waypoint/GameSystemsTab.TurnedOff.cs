@@ -69,7 +69,7 @@ public sealed partial class GameSystemsTab
             .Distinct(StringComparer.OrdinalIgnoreCase);
         foreach (string name in names)
         {
-            var box = Box(name, _catalog.OffLeagues.Contains(name, StringComparer.OrdinalIgnoreCase));
+            var box = Box(_catalog.LeagueDisplayName(name), _catalog.OffLeagues.Contains(name, StringComparer.OrdinalIgnoreCase));
             _offLeagueChecks[name] = box; leagues.Children.Add(box);
         }
         _turnedOffBody.Children.Add(leagues);
@@ -98,7 +98,7 @@ public sealed partial class GameSystemsTab
         var off = _catalog.TurnedOff(leagues, modes);
         _turnedOffSummary.Text = error is not null ? L.Text("Cannot save: {0}", error)
             : off.Count == 0 ? L.Text("Every league is on.")
-            : L.Text("Turned off: {0}", string.Join(", ", _catalog.Leagues.Where(l => off.Contains(l.Name) && l.Name != "Void").Select(l => l.Name)));
+            : L.Text("Turned off: {0}", string.Join(", ", _catalog.Leagues.Where(l => off.Contains(l.Name) && l.Name != "Void").Select(l => l.DisplayName)));
         if (TurnedOffDirty) _turnedOffSummary.Text += "\n" + L.Text("Unsaved — applies after a server restart.");
         _turnedOffSave.IsEnabled = !Busy && _catalog.Environment.CanDisable && error is null && TurnedOffDirty;
     }
@@ -111,7 +111,7 @@ public sealed partial class GameSystemsTab
             if (Dirty) throw new InvalidOperationException(L.Text("Save or discard the current draft before turning leagues or modes off."));
             var plan = _catalog.TurnOffPlan(OffLeaguesChosen(), OffModesChosen());
             var off = _catalog.TurnedOff(OffLeaguesChosen(), OffModesChosen());
-            string list = off.Count == 0 ? L.Text("none") : string.Join(", ", _catalog.Leagues.Where(l => off.Contains(l.Name) && l.Name != "Void").Select(l => l.Name));
+            string list = off.Count == 0 ? L.Text("none") : string.Join(", ", _catalog.Leagues.Where(l => off.Contains(l.Name) && l.Name != "Void").Select(l => l.DisplayName));
             if (!Dialog.Ask(Owner, DialogKind.Question, L.Text("Turn leagues and modes off"),
                 L.Text("Turned off after the next server start: {0}. Their characters and stashes are kept, but can't be played until turned on again. Nothing is deleted.", list),
                 L.Text("Save"), L.Text("Cancel"))) return;

@@ -2144,7 +2144,7 @@ public sealed class PobImportTests : IDisposable
                     <Gem nameSpec="Unknown Gem" gemId="Metadata/Items/Gems/SkillGemUnknown" level="20" quality="0" enabled="true" />
                     <Gem nameSpec="Old Fireball Name" gemId="Metadata/Items/Gems/SkillGemFireball" level="20" quality="0" enabled="true" />
                     <Gem nameSpec="Fireball" level="20" quality="0" enabled="true" />
-                    <Gem nameSpec="Fireball" level="19" quality="0" enabled="true" />
+                    <Gem nameSpec="Fireball" level="20" quality="0" enabled="true" />
                   </Skill>
                 </SkillSet>
               </Skills>
@@ -2236,6 +2236,72 @@ public sealed class PobImportTests : IDisposable
         var body = Assert.Single(preview.PreparedBuild!.Inventories[1]).Item;
         var gem = Assert.Single(body.Sockets!, s => s.Gem is not null).Gem!;
         Assert.Equal((ushort)7, gem.SupportGemIndex);
+    }
+
+    [Fact]
+    public void Preview_MirageTreeImbuesOnlyIndexableLevelOneSupports()
+    {
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO BaseItemTypes VALUES
+                (6, 'Metadata/Items/Gems/SupportGemAddedFire', 'Added Fire Damage Support', 7002, 1, 1, 4, 4, 0, 1, '[]', '[]', 1),
+                (7, 'Metadata/Items/Gems/SupportGemEnlighten', 'Enlighten Support', 7003, 1, 1, 4, 4, 0, 1, '[]', '[]', 1);
+            INSERT INTO item_types VALUES
+                (6, 'Metadata/Items/Gems/SupportGemAddedFire', '["Base","Quality","SkillGem"]', 3, '[]'),
+                (7, 'Metadata/Items/Gems/SupportGemEnlighten', '["Base","Quality","SkillGem"]', 3, '[]');
+            INSERT INTO GrantedEffects VALUES
+                (1, 'SupportAddedFire', 1, NULL),
+                (2, 'SupportEnlighten', 1, NULL);
+            INSERT INTO GemEffects VALUES
+                (1, 'SupportAddedFire', 'Added Fire Damage Support', 1, NULL),
+                (2, 'SupportEnlighten', 'Enlighten Support', 2, NULL);
+            INSERT INTO SkillGems VALUES
+                (1, 6, 1, '[1]', 0, 0, NULL, 1),
+                (2, 7, 1, '[2]', 0, 0, NULL, 3);
+            CREATE TABLE IndexableSupportGems (_row INTEGER PRIMARY KEY, "Index" INTEGER, SupportGem INTEGER, Name TEXT);
+            INSERT INTO IndexableSupportGems VALUES (0, 11, 1, 'Added Fire Damage');
+            """);
+        string xml = """
+            <PathOfBuilding>
+              <Build className="Witch" ascendClassName="Elementalist" level="90" />
+              <Tree activeSpec="1">
+                <Spec treeVersion="3_28" classId="3" ascendClassId="1" nodes="100" />
+              </Tree>
+              <Items activeItemSet="1">
+                <Item id="1">
+            Rarity: RARE
+            Dread Shell
+            Vaal Regalia
+            Item Level: 86
+            Sockets: B-B
+            Implicits: 0
+            +80 to maximum Life
+                </Item>
+                <ItemSet id="1">
+                  <Slot name="Body Armour" itemId="1" />
+                </ItemSet>
+              </Items>
+              <Skills activeSkillSet="1">
+                <SkillSet id="1">
+                  <Skill slot="Body Armour" enabled="true">
+                    <Gem nameSpec="Fireball" gemId="Metadata/Items/Gems/SkillGemFireball" level="20" quality="0" enabled="true" />
+                    <Gem nameSpec="Enlighten" gemId="Metadata/Items/Gems/SupportGemEnlighten" skillId="SupportEnlighten" level="1" quality="0" enabled="true" />
+                    <Gem nameSpec="Added Fire Damage" gemId="Metadata/Items/Gems/SupportGemAddedFire" skillId="SupportAddedFire" level="1" quality="0" enabled="true" />
+                  </Skill>
+                </SkillSet>
+              </Skills>
+            </PathOfBuilding>
+            """;
+
+        var preview = PobBuildImporter.Preview(xml, repo);
+
+        Assert.True(preview.Success, string.Join("; ", preview.Errors));
+        Assert.DoesNotContain(preview.Warnings, w => w.Contains("imbued support", StringComparison.OrdinalIgnoreCase));
+        var body = Assert.Single(preview.PreparedBuild!.Inventories[1]).Item;
+        var socketed = body.Sockets!.Where(s => s.Gem is not null).Select(s => s.Gem!).ToList();
+        Assert.Equal(2, socketed.Count);
+        Assert.Equal((ushort)11, Assert.Single(socketed, g => g.Type == 7001u).SupportGemIndex);
+        Assert.Contains(socketed, g => g.Type == 7003u);
     }
 
     // -----------------------------------------------------------------------

@@ -171,11 +171,16 @@ internal static class PobItemBuilder
                     imbues.Add((attribute, ImbuedGemId(attribute, ctx)));
                 if (mirage && !resolved.Any(x => (x.Parsed.GemId ?? "").EndsWith("/SupportGemCastOnDamageTaken", StringComparison.OrdinalIgnoreCase)))
                 {
-                    var levelOne = resolved.Where(x => LooksImbued(x.Parsed)).ToList();
-                    if (levelOne.Count > 0 && levelOne.Count < resolved.Count)
+                    var indexes = LoadImbueIndexes(ctx);
+                    var levelOneIndices = Enumerable.Range(0, resolved.Count)
+                        .Where(i => LooksImbued(resolved[i].Parsed)
+                            && resolved[i].Parsed.GemId is { Length: > 0 } id && indexes.ContainsKey(id))
+                        .ToHashSet();
+                    if (levelOneIndices.Count > 0 && levelOneIndices.Count < resolved.Count)
                     {
-                        resolved.RemoveAll(levelOne.Contains);
-                        imbues.AddRange(levelOne.Select(x => (x.Parsed.Name, x.Parsed.GemId)));
+                        foreach (int i in levelOneIndices.Order())
+                            imbues.Add((resolved[i].Parsed.Name, resolved[i].Parsed.GemId));
+                        resolved = [.. resolved.Where((_, i) => !levelOneIndices.Contains(i))];
                     }
                 }
                 if (imbues.Count > 0)
@@ -206,12 +211,13 @@ internal static class PobItemBuilder
                 if (resolved.Count > free)
                 {
                     // More gems than sockets: keep the active gems, then the supports in order, as many as fit, and name
-                    // the ones left out.
-                    var keep = resolved.Where(x => !IsSupport(x.Parsed)).Take(free).ToList();
-                    keep.AddRange(resolved.Where(x => IsSupport(x.Parsed)).Take(free - keep.Count));
-                    var dropped = resolved.Where(x => !keep.Contains(x)).Select(x => x.Parsed.Name).ToArray();
+                    // the ones left out. Match by index so duplicate identical gems never overflow the socket array.
+                    var keep = Enumerable.Range(0, resolved.Count).Where(i => !IsSupport(resolved[i].Parsed)).Take(free).ToHashSet();
+                    foreach (int i in Enumerable.Range(0, resolved.Count).Where(i => IsSupport(resolved[i].Parsed)).Take(free - keep.Count))
+                        keep.Add(i);
+                    var dropped = Enumerable.Range(0, resolved.Count).Where(i => !keep.Contains(i)).Select(i => resolved[i].Parsed.Name).ToArray();
                     int total = resolved.Count;
-                    resolved = [.. resolved.Where(keep.Contains)];
+                    resolved = [.. resolved.Where((_, i) => keep.Contains(i))];
                     warnings.Add($"{slotName}: {host.Type.Name} has {free} free socket(s) for {total} gems; left out {string.Join(", ", dropped)}.");
                 }
                 var gems = resolved.Select(x => x.Gem!).ToArray();

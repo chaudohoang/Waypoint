@@ -63,6 +63,28 @@ static class LocalizationChecks
                 var step = SetupGuidance.Describe(new("Original client", false, "Ready"), @"C:\Language check\LocalExile");
                 check(step.Name == "Original client" && step.Action == "ClientFolder" && step.DisplayName == Translated("Original client") && step.Instructions.Contains(Path.Combine(@"C:\Language check\LocalExile", "Client")),
                     $"{tag} setup guidance preserves action routing and the physical copy destination");
+                var standard = new GameLeague("Standard", "", [], [], "Standard league.", true, false);
+                check(standard.DisplayName == Translated("Standard League") && standard.DisplayName != Translated("Standard"),
+                    $"{tag}: Standard league uses its league translation instead of the data-location label");
+                var league = new GameLeague("SSF Allflame", "", [], [],
+                    "Plunder sunken treasures and harness the power of the Allflame. Solo Self-Found: no trading or parties.", true, false);
+                var card = new GameLeagueCard(league.Name, [league]);
+                check(league.DisplayName == Translated(league.Name) && league.DisplayName != league.Name
+                    && league.DisplayDescription == Translated(league.Description) && card.ToString() == league.DisplayName
+                    && league.ToString() == "SSF Allflame" && card.Name == league.Name,
+                    $"{tag}: flag and mode labels localize while the selection and save keys stay canonical");
+                var customLeague = league with { Custom = true, Name = "Play", Description = "Settings" };
+                check(customLeague.DisplayName == "Play" && customLeague.DisplayDescription == "Settings"
+                    && (league with { Description = "#LeagueKey" }).DisplayDescription == "#LeagueKey",
+                    $"{tag}: custom league text and game text keys stay literal");
+                var sanctum = new GameSystem("Sanctum", "Core/Content/Sanctum", "Sanctum", "", ["Game", "Shrines"], "");
+                check(sanctum.DisplayTitle == Translated("Sanctum") && sanctum.DisplayDescription == Translated("Forbidden Sanctum rooms, relics and rewards.")
+                    && sanctum.SearchText.Contains("Sanctum") && sanctum.SearchText.Contains(sanctum.DisplayTitle)
+                    && L.Text("Monster AI timing") != "Monster AI timing" && L.Text("budgeted") != "budgeted",
+                    $"{tag}: Sanctum is searchable in both languages and monster AI settings have translations");
+                check(L.Text("Endless Strand") != "Endless Strand" && L.Text("Forbidden Crafting") != "Forbidden Crafting"
+                    && L.Text("Orb of Empowerment drop chance") != "Orb of Empowerment drop chance",
+                    $"{tag}: official mod leagues, mod names and settings use the catalog");
                 var mod = new ModEntry("hello", "1.0", "script", [], true, "Not checked", "", "", "", "");
                 check(mod.Status == "Not checked" && mod.Summary.Contains(Translated("Not checked")), $"{tag} mod summaries retain canonical runtime status");
                 var idols = mod with { Id = "idols", Name = "Idols", Description = "Legacy of Phrecia's Idols: items with map modifiers that affect every map you open while they lie in the Idol inventory." };
@@ -116,6 +138,7 @@ static class LocalizationChecks
                 "Russian text is the reviewed text");
             L.Current.SetLanguage("unsupported");
             check(L.Current.Language == "en" && L.Text("Play") == "Play" && CultureInfo.CurrentUICulture.Name == "en", "unsupported language preferences fall back safely to English");
+            check(GameLeague.LocalizeName("Standard") == "Standard", "Standard league keeps 'Standard' in English");
         }
         finally { L.Current.SetLanguage("en"); }
     }

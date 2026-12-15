@@ -34,6 +34,7 @@ public sealed partial class GameSystemsTab : UserControl
     readonly ScrollViewer _contentScroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
     readonly ListBox _list = new() { Width = 218 };
     readonly TextBlock _status = SettingsEditor.Note(""), _validation = SettingsEditor.Note("");
+    TextBlock? _navigationCaption;
     readonly TextBlock _flagSummary = SettingsEditor.Note("");
     readonly CheckBox _hiddenDefinitions = new();
     bool _changingFilter;
@@ -104,7 +105,7 @@ public sealed partial class GameSystemsTab : UserControl
         if (LeagueView)
         {
             var navigation = new DockPanel { Width = 218, Margin = new Thickness(0, 0, 20, 0) };
-            var caption = Type(L.Text("League flags"), 12, true, "Shell.TextSecondary"); caption.Margin = new Thickness(0, 0, 0, 10);
+            var caption = _navigationCaption = Type(L.Text("League flags"), 12, true, "Shell.TextSecondary"); caption.Margin = new Thickness(0, 0, 0, 10);
             DockPanel.SetDock(caption, Dock.Top); navigation.Children.Add(caption); navigation.Children.Add(_list);
             DockPanel.SetDock(navigation, Dock.Left); shell.Children.Add(navigation);
         }
@@ -112,7 +113,7 @@ public sealed partial class GameSystemsTab : UserControl
         {
             var navigation = new DockPanel { Width = 218, Margin = new Thickness(0, 0, 20, 0) };
             var filters = new StackPanel();
-            filters.Children.Add(LabelFor(_moduleSearch, L.Text("Find a module"))); filters.Children.Add(Card(_moduleSearch, 6, "Shell.Background"));
+            filters.Children.Add(_navigationCaption = LabelFor(_moduleSearch, L.Text("Find a module"))); filters.Children.Add(Card(_moduleSearch, 6, "Shell.Background"));
             _moduleCount.FontSize = 12; Ink(_moduleCount, "Shell.TextSecondary"); _moduleCount.Margin = new Thickness(0, 10, 0, 10); filters.Children.Add(_moduleCount);
             DockPanel.SetDock(filters, Dock.Top); navigation.Children.Add(filters);
             _moduleEmpty.Text = L.Text("No modules match your search."); _moduleEmpty.TextWrapping = TextWrapping.Wrap; Ink(_moduleEmpty, "Shell.TextSecondary");
@@ -131,10 +132,40 @@ public sealed partial class GameSystemsTab : UserControl
             else UpdateFeedback();
         });
         shared.LiveRunning += running => Dispatch(() => { _liveRunning = running; UpdateFeedback(); });
-        L.Current.PropertyChanged += (_, _) => Dispatch(() => { UpdateGlobalMods(); if (!Dirty && !Busy) { UpdateHeading(); RenderSelection(); } });
+        L.Current.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(L.Language)) Dispatch(RefreshLanguage);
+        };
 #if WINDOWS
         Theme.Changed += RefreshFlagColors;
 #endif
+    }
+    void RefreshLanguage()
+    {
+        UpdateGlobalMods();
+        UpdateHeading();
+        UpdateFlagSummary();
+        if (!TurnedOffDirty) RenderTurnedOff();
+        if (_refreshAction is not null) Named(_refreshAction, L.Text("Refresh")).Content = L.Text("Refresh");
+        if (_newAction is not null) _newAction.Content = L.Text("New league");
+        if (LeagueView) Named(_hiddenDefinitions, L.Text("Show hidden definitions")).Content = L.Text("Show hidden definitions");
+        Named(_list, L.Text(LeagueView ? "Leagues" : "Modules"));
+        if (_navigationCaption is not null) _navigationCaption.Text = L.Text(LeagueView ? "League flags" : "Find a module");
+        if (!LeagueView)
+        {
+            Named(_moduleSearch, L.Text("Find a module"));
+            _moduleEmpty.Text = L.Text("No modules match your search.");
+        }
+        if (_catalog is null || Dirty || Busy) return;
+        if (LeagueView) ChangePresentationFilter();
+        else
+        {
+            // Recreate the navigation tiles, even when the module objects are unchanged.
+            _selecting = true;
+            _list.ItemsSource = null;
+            _selecting = false;
+            FilterModules(refresh: true);
+        }
     }
     void UpdateHeading()
     {
@@ -280,7 +311,7 @@ public sealed partial class GameSystemsTab : UserControl
         badges.Children.Add(Badge(card.IsFlag ? L.Text("League flag") : L.Text("Not shown"), "Shell.Accent"));
         if (_catalog.IsOff(root)) { var offBadge = Badge(L.Text("Turned off"), "Shell.Warning"); offBadge.Margin = new Thickness(8, 0, 0, 0); badges.Children.Add(offBadge); }
         if (root.Hardcore) { var hc = Badge(L.Text("Hardcore")); hc.Margin = new Thickness(8, 0, 0, 0); badges.Children.Add(hc); }
-        var title = new DockPanel(); DockPanel.SetDock(badges, Dock.Right); title.Children.Add(badges); title.Children.Add(Type(card.Name, 25, true)); body.Children.Add(title);
+        var title = new DockPanel(); DockPanel.SetDock(badges, Dock.Right); title.Children.Add(badges); title.Children.Add(Type(card.DisplayName, 25, true)); body.Children.Add(title);
         var settingsButton = SettingsEditor.Button("⚙", () =>
         {
             if (_leagueSettings is null) return;
@@ -293,7 +324,7 @@ public sealed partial class GameSystemsTab : UserControl
         });
         Named(settingsButton, L.Text("League settings")); settingsButton.Padding = new Thickness(7, 3, 7, 3); settingsButton.Margin = new Thickness(8, 0, 0, 0);
         badges.Children.Add(settingsButton);
-        var description = Type(root.Description.StartsWith('#') ? L.Text("Description uses the game's text key: {0}", root.Description) : root.Description,
+        var description = Type(root.Description.StartsWith('#') ? L.Text("Description uses the game's text key: {0}", root.Description) : root.DisplayDescription,
             13, false, "Shell.TextSecondary"); description.Margin = new Thickness(0, 8, 0, 0); body.Children.Add(description);
         if (_nativeArtwork is null) { var placeholder = Type(L.Text("Game artwork unavailable — placeholder flag shown."), 12, false, "Shell.TextSecondary"); placeholder.Margin = new Thickness(0, 8, 0, 0); body.Children.Add(placeholder); }
         if (!_catalog.ReachableMode(league))
@@ -321,7 +352,7 @@ public sealed partial class GameSystemsTab : UserControl
             var options = new StackPanel { Margin = new Thickness(12, 4, 0, 8) };
             foreach (var variant in links)
             {
-                var path = Type(L.Text("{0}: {1}", _catalog.ModePath(variant), variant.Name)
+                var path = Type(L.Text("{0}: {1}", _catalog.ModePath(variant), variant.DisplayName)
                     + (_catalog.ReachableMode(variant) ? "" : " · " + L.Text("Not shown")), 12, false, "Shell.TextSecondary");
                 path.Margin = new Thickness(0, 6, 0, 6); options.Children.Add(path);
             }
@@ -353,7 +384,7 @@ public sealed partial class GameSystemsTab : UserControl
             _selected = next; RenderSelection(focusMode: true);
         };
         choiceArea.Children.Add(_modeSelector);
-        var selectedProfile = Type(L.Text("Selected league: {0} · {1}", league.Name, _catalog!.Modes(league)), 12, false, "Shell.TextSecondary");
+        var selectedProfile = Type(L.Text("Selected league: {0} · {1}", league.DisplayName, _catalog!.Modes(league)), 12, false, "Shell.TextSecondary");
         selectedProfile.Margin = new Thickness(0); choiceArea.Children.Add(selectedProfile);
         var availability = new StackPanel { Orientation = Orientation.Horizontal };
         var visible = Badge(L.Text(_catalog!.ReachableMode(league) ? "Visible to new characters" : "Not shown at character creation"));
@@ -378,16 +409,16 @@ public sealed partial class GameSystemsTab : UserControl
         AddModuleChoices(_detail, league, _catalog!.Environment.CanChoose && _catalog.Configurable(league));
         _primary = FooterButton(L.Text("Save module choices"), () => _ = SaveChoicesAsync(league), primary: true);
         var details = new StackPanel { Margin = new Thickness(12, 8, 0, 8) };
-        details.Children.Add(SettingsEditor.Note(league.Mod.Length > 0 ? L.Text(league.Description) : league.Description));
+        details.Children.Add(SettingsEditor.Note(league.DisplayDescription));
         details.Children.Add(SettingsEditor.Note(L.Text("Modes are fixed for existing characters. Create a separate league to choose another defined mode.")));
         var customize = SettingsEditor.Button(L.Text("Customize as a new league"), () => StartCreate(league));
         bool reusable = !league.Custom && _catalog.Configurable(league) && GameSystems.EmptyTemplate(league.Folder);
         customize.IsEnabled = reusable && _catalog.Environment.CanCreate; details.Children.Add(customize);
         if (!reusable) details.Children.Add(SettingsEditor.Note(L.Text("This league has custom code or no reusable source template. It cannot be safely copied.")));
         details.Children.Add(SettingsEditor.Note(L.Text("Any installed module can be turned on or off here when what it needs is on. Turning off this league's own bundle asks first, a module made for an isolated league stays in isolated leagues, and the rules of a game mode go with that mode's leagues and with leagues made in Waypoint.")));
-        details.Children.Add(SettingsEditor.Label(L.Text("Selected league definition: {0}", league.Name)));
-        if (league.EntryOf.Length > 0) details.Children.Add(SettingsEditor.Note(L.Text("Shown as a mode of: {0}", league.EntryOf)));
-        if (league.Parent.Length > 0) details.Children.Add(SettingsEditor.Note(L.Text("Parent league: {0}", league.Parent)));
+        details.Children.Add(SettingsEditor.Label(L.Text("Selected league definition: {0}", league.DisplayName)));
+        if (league.EntryOf.Length > 0) details.Children.Add(SettingsEditor.Note(L.Text("Shown as a mode of: {0}", _catalog.LeagueDisplayName(league.EntryOf))));
+        if (league.Parent.Length > 0) details.Children.Add(SettingsEditor.Note(L.Text("Parent league: {0}", _catalog.LeagueDisplayName(league.Parent))));
         if (league.Mod.Length > 0) details.Children.Add(SettingsEditor.Note(L.Text("From the mod: {0}", league.Mod)));
         _detail.Children.Add(new Expander { Header = L.Text("League details and compatibility"), Content = details, IsExpanded = false, Margin = new Thickness(0, 12, 0, 8) });
     }
@@ -449,7 +480,7 @@ public sealed partial class GameSystemsTab : UserControl
             if (help.Length == 0 && offered) help = L.Text("Optional module for this mode.");
             if (!offered && ofMode) help += (help.Length > 0 ? "\n" : "") + _catalog.ModeNote(module.Path);
             if (rulesOnly && (offered || selected)) help += "\n" + L.Text("Here it gives the rules of a game mode only, without that mode's own skills, vendors and quest rewards.");
-            if (module.Depends.Length > 0) help += "\n" + L.Text("Dependencies: {0}", string.Join(", ", module.Depends));
+            if (module.Depends.Length > 0) help += "\n" + L.Text("Dependencies: {0}", string.Join(", ", module.Depends.Select(_catalog.ModuleDisplayName)));
             // The league's own bundle is a box like any other; what turning it off means is said once it is unticked.
             if (bundle.Contains(module.Path, StringComparer.OrdinalIgnoreCase)) help += "\n" + L.Text("Part of this league's own bundle. Turning it off asks first.");
             A11y.SetHelpText(box, help);
@@ -512,7 +543,7 @@ public sealed partial class GameSystemsTab : UserControl
     }
     string[] SelectedModules() => _creating ? _draftModules.ToArray() : _checks.Where(p => p.Value.IsChecked == true).Select(p => p.Key).ToArray();
     ComboBoxItem ModeItem(GameLeague league, IReadOnlyList<GameLeague> variants) => new()
-    { Content = _catalog!.ModePath(league) + (variants.Count(l => _catalog.ModePath(l) == _catalog.ModePath(league)) > 1 ? " (" + league.Name + ")" : "")
+    { Content = _catalog!.ModePath(league) + (variants.Count(l => _catalog.ModePath(l) == _catalog.ModePath(league)) > 1 ? " (" + league.DisplayName + ")" : "")
         + (_catalog.ReachableMode(league) ? "" : " · " + L.Text("Not shown")), Tag = league };
     void UpdateFeedback()
     {
@@ -548,7 +579,7 @@ public sealed partial class GameSystemsTab : UserControl
             if (Dirty) throw new InvalidOperationException(L.Text("Save or discard the current draft before changing league visibility."));
             bool visible = !league.Creatable; var changed = _catalog.VisibilityPlan(league, visible);
             if (!Dialog.Ask(Owner, DialogKind.Question, L.Text(visible ? "Show for new characters" : "Hide from new characters"),
-                L.Text("Change character-creation availability for: {0}? Linked mode options and parent cards are kept consistent. Existing characters are preserved. This applies after a server restart.", string.Join(", ", changed.Select(l => l.Name))), L.Text("Save"), L.Text("Cancel"))) return;
+                L.Text("Change character-creation availability for: {0}? Linked mode options and parent cards are kept consistent. Existing characters are preserved. This applies after a server restart.", string.Join(", ", changed.Select(l => l.DisplayName))), L.Text("Save"), L.Text("Cancel"))) return;
             var request = new JsonObject { ["league"] = league.Name, ["visible"] = visible, ["review"] = _catalog.Review.DeepClone() };
             var result = await SaveAsync("SetLeagueVisibility", request);
             if (result?.Ok == true) RefreshAfterSave(L.Text("League visibility saved. It applies after the next server start."));
@@ -641,7 +672,7 @@ public sealed partial class GameSystemsTab : UserControl
             var values = _catalog.Plan(league, SelectedModules());
             string apart = Warnings(league);
             if (!Dialog.Ask(Owner, apart.Length > 0 ? DialogKind.Warning : DialogKind.Question, L.Text("Save league choices"),
-                    L.Text("Save module choices for {0}? They apply after a server restart. Existing characters and other leagues are preserved.", league.Name)
+                    L.Text("Save module choices for {0}? They apply after a server restart. Existing characters and other leagues are preserved.", league.DisplayName)
                     + (apart.Length > 0 ? "\n\n" + apart : ""), L.Text("Save"), L.Text("Cancel"))) return;
             var request = new JsonObject { ["league"] = league.Name, ["choices"] = values, ["review"] = _catalog.Review.DeepClone() };
             var result = await SaveAsync("SaveLeagueModules", request, expected: _catalog.ChoicesHash);

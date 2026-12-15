@@ -93,11 +93,17 @@
   <data name="Text_01bb939bdbc2" xml:space="preserve">
     <value>Eater</value>
   </data>
+  <data name="Text_01bc4d1e27c3" xml:space="preserve">
+    <value>Scourge Orb minimum area level</value>
+  </data>
   <data name="Text_01c618fd5db4" xml:space="preserve">
     <value>A selected module is missing.</value>
   </data>
   <data name="Text_01c89edb955c" xml:space="preserve">
     <value>No stock Client/Bundles2 or Client/Data tables found to build Client/Mods/.merged-cache/.</value>
+  </data>
+  <data name="Text_01d0aece657c" xml:space="preserve">
+    <value>Voided characters.</value>
   </data>
   <data name="Text_01d43e181229" xml:space="preserve">
     <value>They are safe where they are, in {0}.</value>
@@ -116,6 +122,9 @@
   </data>
   <data name="Text_020375d0e5c4" xml:space="preserve">
     <value>Save to game</value>
+  </data>
+  <data name="Text_02045e2f61bc" xml:space="preserve">
+    <value>Forces currency-crafted and/or ground-dropped modifiers to roll the highest tier allowed by the item's Item Level, grants independent perfect numeric rolls for Currency, Ground Loot, Crafting Bench, Uniques, Implicits, and Sacred Orb / Ground Base Item Defence Percentile, and excludes Maps.</value>
   </data>
   <data name="Text_020b463b53f2" xml:space="preserve">
     <value>Your old LocalExile is deleted. Your old saves are still in {0}.</value>
@@ -172,6 +181,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_03341d673f63" xml:space="preserve">
     <value>{0}: no variant is defined for this league family; this option is unavailable.</value>
+  </data>
+  <data name="Text_03386b17110a" xml:space="preserve">
+    <value>Force 23% Quality</value>
   </data>
   <data name="Text_0339a870300f" xml:space="preserve">
     <value>Backup &amp; overwrite character</value>
@@ -239,6 +251,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_0470943bd6a4" xml:space="preserve">
     <value>{0} of {1} modules</value>
   </data>
+  <data name="Text_04800768ed98" xml:space="preserve">
+    <value>Adds an optional stash action rail, affinity deposits, inventory sorting, bulk sales and upgrades, regex crafting, stack use and Path of Building passive plans.</value>
+  </data>
   <data name="Text_0480c77bde68" xml:space="preserve">
     <value>Launch adapter</value>
   </data>
@@ -299,6 +314,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_06157500adc1" xml:space="preserve">
     <value>Thaumaturgic Dust yield</value>
   </data>
+  <data name="Text_0618ad02b1e1" xml:space="preserve">
+    <value>Plunder sunken treasures and harness the power of the Allflame. Ruthless: extreme item scarcity. A character killed moves to Ruthless Allflame.</value>
+  </data>
   <data name="Text_06291e8ea32e" xml:space="preserve">
     <value>Found and using: </value>
   </data>
@@ -322,6 +340,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_069d94390a6c" xml:space="preserve">
     <value>Check Frida</value>
+  </data>
+  <data name="Text_06a3148f157e" xml:space="preserve">
+    <value>Forbidden Sanctum rooms, relics and rewards.</value>
   </data>
   <data name="Text_06a3a24bf1a6" xml:space="preserve">
     <value>Exact item names (or metadata ids) /deposit leaves in your inventory. /deposit keep add|remove &lt;item&gt; edits it in game.</value>
@@ -371,6 +392,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_07726fb3dc76" xml:space="preserve">
     <value>{0} items</value>
   </data>
+  <data name="Text_07902cde892e" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning: a prefix may replace a suffix</value>
+  </data>
   <data name="Text_07a72f39e37a" xml:space="preserve">
     <value>{0} has no settings object</value>
   </data>
@@ -386,9 +410,6 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_07e9e8fac2d4" xml:space="preserve">
     <value>Show for new characters</value>
   </data>
-  <data name="Text_080600f319d5" xml:space="preserve">
-    <value>Unset WAYPOINT_DATA before changing the data directory. Current data folder: {0}</value>
-  </data>
   <data name="Text_080f331c01a0" xml:space="preserve">
     <value>Finish the switch</value>
   </data>
@@ -398,8 +419,14 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_0858184ec92d" xml:space="preserve">
     <value>pid {0}</value>
   </data>
+  <data name="Text_0869fe45ac5c" xml:space="preserve">
+    <value>Require Filter-Visible Stacks</value>
+  </data>
   <data name="Text_0876d081d743" xml:space="preserve">
     <value>Starting Gold</value>
+  </data>
+  <data name="Text_087a53a56ed6" xml:space="preserve">
+    <value>Applies customizable guaranteed outcomes (Max Level +1, 23% Quality, Vaal variant) when corrupting a Skill Gem with a Vaal Orb.</value>
   </data>
   <data name="Text_087cc665f4f5" xml:space="preserve">
     <value>Stay on a tested version (recommended)</value>
@@ -473,6 +500,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_0a019c8feee0" xml:space="preserve">
     <value>ms/s</value>
   </data>
+  <data name="Text_0a066cbf224d" xml:space="preserve">
+    <value>Collect packet opcode counters</value>
+  </data>
   <data name="Text_0a1a6f7bd9a3" xml:space="preserve">
     <value>Status file every</value>
   </data>
@@ -497,6 +527,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_0a8ea7377c82" xml:space="preserve">
     <value>Steam version</value>
   </data>
+  <data name="Text_0a90932a1db0" xml:space="preserve">
+    <value>At the limit the orb rerolls the percent of one modifier it empowered, from its values before (never stacking).</value>
+  </data>
   <data name="Text_0a9315c001d9" xml:space="preserve">
     <value>Save and check</value>
   </data>
@@ -508,6 +541,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_0ab854117be1" xml:space="preserve">
     <value>Ignored Path of Exile {0} on this PC (LocalExile requires {1}).</value>
+  </data>
+  <data name="Text_0abc0f13723f" xml:space="preserve">
+    <value>Necropolis Orb drop chance</value>
   </data>
   <data name="Text_0accac4403f2" xml:space="preserve">
     <value>network mode {0}: served, but Predictive is preferred</value>
@@ -526,6 +562,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_0b046bdcbbe3" xml:space="preserve">
     <value>A new version of Waypoint is ready</value>
+  </data>
+  <data name="Text_0b076cd1d34f" xml:space="preserve">
+    <value>Rune Orb: which enchantments</value>
   </data>
   <data name="Text_0b092f15c64b" xml:space="preserve">
     <value>Restart the game?</value>
@@ -575,6 +614,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_0bcd66e677f4" xml:space="preserve">
     <value>Layers</value>
   </data>
+  <data name="Text_0bd8fdc461e0" xml:space="preserve">
+    <value>Scourge modifiers (Mods Ids) the orb never adds. By default the ones the server does not run yet and the unverified ones.</value>
+  </data>
   <data name="Text_0bdd646b28d0" xml:space="preserve">
     <value>The copy ({0:0.#} GB):</value>
   </data>
@@ -586,6 +628,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_0bfeb3abebb8" xml:space="preserve">
     <value>Prestige rank shimmer</value>
+  </data>
+  <data name="Text_0c01c56e2f15" xml:space="preserve">
+    <value>Magic, rare and unique items drop already identified; pick which rarities in the settings.</value>
   </data>
   <data name="Text_0c088c4b059d" xml:space="preserve">
     <value>item level {0}</value>
@@ -643,6 +688,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_0cad8e682400" xml:space="preserve">
     <value>Manage player-facing flags, game modes and each league's module choices.</value>
+  </data>
+  <data name="Text_0cbb46ecfee3" xml:space="preserve">
+    <value>SSF Ruthless</value>
   </data>
   <data name="Text_0cdc983551de" xml:space="preserve">
     <value> · Mod history not recorded</value>
@@ -764,6 +812,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_0f044feb6ca7" xml:space="preserve">
     <value>Operation</value>
   </data>
+  <data name="Text_0f100d4d66c5" xml:space="preserve">
+    <value>Its weight in the currency drop pool (higher drops more often).</value>
+  </data>
   <data name="Text_0f1343519ff6" xml:space="preserve">
     <value>No mods enabled</value>
   </data>
@@ -785,11 +836,17 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_0f5a9c5ec33d" xml:space="preserve">
     <value>Copying the game client</value>
   </data>
+  <data name="Text_0f6e2b318cd1" xml:space="preserve">
+    <value>Orb of Implicit Siphoning drop chance</value>
+  </data>
   <data name="Text_0f744b13f3e7" xml:space="preserve">
     <value>Add puts Awakened Gems, Exceptional Gems, Maps, Originator Maps and Unique Maps after her progression tabs. Replace shows the full development layout, the custom colour tabs too, instead of them. Both bypass ordinary progression.</value>
   </data>
   <data name="Text_0f7ace096b27" xml:space="preserve">
     <value>Drops that can get them</value>
+  </data>
+  <data name="Text_0f94768a7880" xml:space="preserve">
+    <value>Scourge Orb: left out of the pool</value>
   </data>
   <data name="Text_0fa5ec4ebbe9" xml:space="preserve">
     <value>Refresh local status (F5)</value>
@@ -800,8 +857,14 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_0ff81662b90f" xml:space="preserve">
     <value>Put the item into the inventory of the character in game (the Waypoint Tools mod)</value>
   </data>
+  <data name="Text_100adfeedff9" xml:space="preserve">
+    <value>Sync tick interval</value>
+  </data>
   <data name="Text_10103cd43afc" xml:space="preserve">
     <value>LocalExile is installed. Run this guide again when you have your game client: Play → Finish setup.</value>
+  </data>
+  <data name="Text_101760bda70d" xml:space="preserve">
+    <value>Overlay UI toggle for World / Travel area jumps, waypoint grants, and quest flags. This is not server-wide access control.</value>
   </data>
   <data name="Text_1026d509da03" xml:space="preserve">
     <value>{0} has no GameServer.slnx and scripts\dev\live.ps1.</value>
@@ -875,6 +938,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_11664b556d64" xml:space="preserve">
     <value>How often data/mods/playerbots/logs/status.txt and data/mods/playerbots/bots.json are rewritten.</value>
   </data>
+  <data name="Text_116a0da536d6" xml:space="preserve">
+    <value>All of the account's characters in the same league</value>
+  </data>
   <data name="Text_1175aba1aac6" xml:space="preserve">
     <value>Currency exchange and trade orders.</value>
   </data>
@@ -890,11 +956,17 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_118fb0172261" xml:space="preserve">
     <value>{0} updated</value>
   </data>
+  <data name="Text_11a02c8c8502" xml:space="preserve">
+    <value>Maximizes numeric stat rolls (like a built-in Divine Orb) on Magic/Rare items when crafting with currency orbs (/tto_maxroll).</value>
+  </data>
   <data name="Text_11a6767d5674" xml:space="preserve">
     <value>Done</value>
   </data>
   <data name="Text_11bc449b8f55" xml:space="preserve">
     <value>Not saved to the game: it would refuse the filter. Fix this first.</value>
+  </data>
+  <data name="Text_11c30629855d" xml:space="preserve">
+    <value>Maximum Loot Merger Radius (Cells)</value>
   </data>
   <data name="Text_11c3283d89cb" xml:space="preserve">
     <value>Enable LECE client extender</value>
@@ -916,6 +988,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_120d07d941ed" xml:space="preserve">
     <value>Requires LECE</value>
+  </data>
+  <data name="Text_121dbbca596f" xml:space="preserve">
+    <value>A league with no campaign: one map from level 1 to 100, picks that stack until you die, Pacts, a Forge, Endless runs and Prestige.</value>
   </data>
   <data name="Text_121e08966248" xml:space="preserve">
     <value>No usable client was found. Searched {0}.</value>
@@ -974,6 +1049,12 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_1379508dcb5b" xml:space="preserve">
     <value>Switch puzzle</value>
   </data>
+  <data name="Text_13aa2f3dfce2" xml:space="preserve">
+    <value>Restore the Crucible league with weapon and shield passive trees, league drops, Geodes, Remnants, the Forge of the Titans combining bench and furnaces, and an optional LECE plugin for the native Forge interface.</value>
+  </data>
+  <data name="Text_13bc631537e0" xml:space="preserve">
+    <value>Debug logging</value>
+  </data>
   <data name="Text_13d3097d7c23" xml:space="preserve">
     <value>The link is in use now.</value>
   </data>
@@ -1019,8 +1100,14 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_144d877d3f41" xml:space="preserve">
     <value>Duplicate account</value>
   </data>
+  <data name="Text_145f571c3001" xml:space="preserve">
+    <value>Auto-Collect Toast Duration (sec)</value>
+  </data>
   <data name="Text_14735da889ea" xml:space="preserve">
     <value>the release has no {0} or {1}; nothing was changed</value>
+  </data>
+  <data name="Text_1498d14a216c" xml:space="preserve">
+    <value>Remembers every spectre you raise, corpse-item spectres included, and lets you summon corpses with /spectres or manage your spectres from a window (Alt+L, needs LECE).</value>
   </data>
   <data name="Text_149987f7b1c8" xml:space="preserve">
     <value>LocalExile.exe stopped with exit code {0}.</value>
@@ -1082,6 +1169,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_158b8358f7e4" xml:space="preserve">
     <value>The search could not finish: </value>
   </data>
+  <data name="Text_15912e66e7f5" xml:space="preserve">
+    <value>Coffin Drop Rate Multiplier</value>
+  </data>
   <data name="Text_159fceff6f84" xml:space="preserve">
     <value>Theme: {0} (click for {1}); System follows Windows</value>
   </data>
@@ -1096,6 +1186,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_15d99b7ac4b9" xml:space="preserve">
     <value>An optional native 20-slot extra backpack for every character class.</value>
+  </data>
+  <data name="Text_15db01963b9e" xml:space="preserve">
+    <value>Unique items</value>
   </data>
   <data name="Text_15e11dada9d7" xml:space="preserve">
     <value>{0} is not a mod id Waypoint can use</value>
@@ -1160,11 +1253,17 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_1723a89c9f51" xml:space="preserve">
     <value>{0:0.0} of {1:0.0} GB</value>
   </data>
+  <data name="Text_172ff511e03a" xml:space="preserve">
+    <value>Orb of Unique Siphoning: at the limit</value>
+  </data>
   <data name="Text_173960f2a0dd" xml:space="preserve">
     <value>Level {0} {1}</value>
   </data>
   <data name="Text_1744b96470b5" xml:space="preserve">
     <value>Network</value>
+  </data>
+  <data name="Text_1762a08e26be" xml:space="preserve">
+    <value>Orb of Awakening: kinds of item</value>
   </data>
   <data name="Text_1769eb8b2bd3" xml:space="preserve">
     <value>Client/Game.patched.exe does not exist; run LocalExile patch step first or use ProxyVersionDll mode.</value>
@@ -1244,6 +1343,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_19376ffd346d" xml:space="preserve">
     <value>Inspect generated maps, tiles, walkability and points of interest.</value>
   </data>
+  <data name="Text_19425c82f698" xml:space="preserve">
+    <value>Automatically pick up dropped Filled Coffins within radius around your character directly into the Coffin Locker.</value>
+  </data>
   <data name="Text_19734a1b58ca" xml:space="preserve">
     <value>Window</value>
   </data>
@@ -1274,11 +1376,17 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_1a2491cda7a1" xml:space="preserve">
     <value>The checkout has {0} uncommitted change(s). They are stashed before the switch and come back with "Restore stashed changes" when you return to {1}.</value>
   </data>
+  <data name="Text_1a289f79e461" xml:space="preserve">
+    <value>Gold credited atomically once per skipped character to the player's shared league stash on first login: players can repeat it with new characters. Set 0 on a shared server.</value>
+  </data>
   <data name="Text_1a3f4323beee" xml:space="preserve">
     <value>not a result: {0}</value>
   </data>
   <data name="Text_1a3fd73c8cee" xml:space="preserve">
     <value>Install LECE first before enabling it.</value>
+  </data>
+  <data name="Text_1a45c8525f87" xml:space="preserve">
+    <value>Forbidden Crafting</value>
   </data>
   <data name="Text_1a4cd9d82bc5" xml:space="preserve">
     <value>Choose the folder of your LocalExile server checkout: the one with GameServer.slnx and scripts\dev\live.ps1. Waypoint remembers it.</value>
@@ -1294,6 +1402,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   </data>
   <data name="Text_1a5a09824bba" xml:space="preserve">
     <value>Turned off: not offered, and its characters can't be played until it is turned on again. They are kept.</value>
+  </data>
+  <data name="Text_1a5a6f130ff2" xml:space="preserve">
+    <value>budgeted</value>
   </data>
   <data name="Text_1a5ac0bd0b6b" xml:space="preserve">
     <value>Source: </value>
@@ -1356,6 +1467,9 @@ Close the game and anything else using that folder, then try again.</value>
   <data name="Text_1b39c7a894cf" xml:space="preserve">
     <value>You can go back to your current one at any time. Each has its own characters and progress.</value>
   </data>
+  <data name="Text_1b3a480154e0" xml:space="preserve">
+    <value>Orb of Implicit Siphoning: take any implicit</value>
+  </data>
   <data name="Text_1b4bd711ec92" xml:space="preserve">
     <value>No modules match your search.</value>
   </data>
@@ -1385,6 +1499,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_1be83e84487d" xml:space="preserve">
     <value>Initial character level applied before S-&gt;C 0x15 / 0x13 character creation completes.</value>
+  </data>
+  <data name="Text_1bf8386c9ea4" xml:space="preserve">
+    <value>Orb of Implicit Siphoning</value>
   </data>
   <data name="Text_1bf9d96f6a88" xml:space="preserve">
     <value>Installed {0}</value>
@@ -1416,6 +1533,9 @@ Close the game and anything else using that folder, then try again.</value>
   <data name="Text_1c54b5836312" xml:space="preserve">
     <value>Not started: a server port is still in use.</value>
   </data>
+  <data name="Text_1c60d2dd1b8e" xml:space="preserve">
+    <value>Let me see drops first</value>
+  </data>
   <data name="Text_1c6ac69f1e5d" xml:space="preserve">
     <value>Neutral</value>
   </data>
@@ -1436,6 +1556,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_1cceb5ebd12e" xml:space="preserve">
     <value>Shortest way</value>
+  </data>
+  <data name="Text_1ce2913deb7b" xml:space="preserve">
+    <value>Maximum AoE Pickup Radius (Cells)</value>
   </data>
   <data name="Text_1d00daee5079" xml:space="preserve">
     <value>He says a line when an order is placed or filled.</value>
@@ -1481,6 +1604,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_1e13df1c692e" xml:space="preserve">
     <value>No accounts or characters yet. You create an account at the end.</value>
+  </data>
+  <data name="Text_1e2eb8e68c4a" xml:space="preserve">
+    <value>Adjacency Effect Multiplier</value>
   </data>
   <data name="Text_1e3332304d9c" xml:space="preserve">
     <value>Hides cheap currency too. For fast farming.</value>
@@ -1532,6 +1658,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_1f56d71d6326" xml:space="preserve">
     <value>-Walkmaps: capture each area's walk map under Proton. The game starts with the recorder, which LocalExile builds with g++ the first time.</value>
+  </data>
+  <data name="Text_1f6d8a7a4cd9" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning maximum area level</value>
   </data>
   <data name="Text_1f6fa6f69d18" xml:space="preserve">
     <value>min</value>
@@ -1595,6 +1724,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_20ac8cc2b369" xml:space="preserve">
     <value>Selected icon: {0}</value>
+  </data>
+  <data name="Text_20cebe2d1a13" xml:space="preserve">
+    <value>Orb of Unique Siphoning: unique modifiers per item</value>
   </data>
   <data name="Text_20d28271bfa9" xml:space="preserve">
     <value>{0} h ago</value>
@@ -1689,6 +1821,9 @@ Close the game and anything else using that folder, then try again.</value>
   <data name="Text_22573158ddc3" xml:space="preserve">
     <value>How often a new bot is created, while there are fewer than the most.</value>
   </data>
+  <data name="Text_225b866a5256" xml:space="preserve">
+    <value>Orb of Empowerment drop chance</value>
+  </data>
   <data name="Text_225ea1a36f00" xml:space="preserve">
     <value>Saved client credentials for this account will need to be entered again.</value>
   </data>
@@ -1722,6 +1857,9 @@ Close the game and anything else using that folder, then try again.</value>
   <data name="Text_22e2bada8f1c" xml:space="preserve">
     <value>Updates</value>
   </data>
+  <data name="Text_22ef08ec893b" xml:space="preserve">
+    <value>Exciting Items' modes for its unique implicits.</value>
+  </data>
   <data name="Text_22f51c1eee46" xml:space="preserve">
     <value>When a LocalExile folder that has a game client gets another version from Steam:</value>
   </data>
@@ -1731,6 +1869,9 @@ Close the game and anything else using that folder, then try again.</value>
   <data name="Text_231559a9d186" xml:space="preserve">
     <value>live.ps1 -Stop -NoClient: the servers and the walk-map recorder; the client stays (back at the login screen)</value>
   </data>
+  <data name="Text_2321cba9f6e9" xml:space="preserve">
+    <value>Base percentage chance for a normal monster to drop a Filled Coffin (scaled by monster rarity).</value>
+  </data>
   <data name="Text_2324411b224d" xml:space="preserve">
     <value>Repository tools</value>
   </data>
@@ -1739,6 +1880,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_2331c395597e" xml:space="preserve">
     <value>Could not verify services before exiting.</value>
+  </data>
+  <data name="Text_2356b1c2b6ca" xml:space="preserve">
+    <value>A modifier is as likely as the most common unique that has it drops (NoMoreT0's weights included). Off: every one alike.</value>
   </data>
   <data name="Text_236e3338110d" xml:space="preserve">
     <value>{0}: does not fit</value>
@@ -1755,6 +1899,9 @@ Close the game and anything else using that folder, then try again.</value>
   <data name="Text_239be899f024" xml:space="preserve">
     <value>Import patch (.nmimp)</value>
   </data>
+  <data name="Text_23a11899a374" xml:space="preserve">
+    <value>Orb of Empowerment: Scourge modifiers too</value>
+  </data>
   <data name="Text_23a7fbf942ec" xml:space="preserve">
     <value>That update didn't work, so you're on the version you had.</value>
   </data>
@@ -1766,6 +1913,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_23fa08e2f716" xml:space="preserve">
     <value>A copy you can restore from Backups. Your characters stay in this release either way.</value>
+  </data>
+  <data name="Text_23faecc084cb" xml:space="preserve">
+    <value>Maximizes numeric values on Implicit modifiers (base, Vaal corrupted, Synthesis, etc.) when crafted or dropped (/tto_implicits).</value>
   </data>
   <data name="Text_240f51c01b28" xml:space="preserve">
     <value>The password can only use English letters, digits and common symbols.</value>
@@ -1782,17 +1932,29 @@ Close the game and anything else using that folder, then try again.</value>
   <data name="Text_242e50c980b7" xml:space="preserve">
     <value>Shipping risk</value>
   </data>
+  <data name="Text_2433b61113e5" xml:space="preserve">
+    <value>Maximizes base defence percentile rolls (Armour, Evasion, Energy Shield, Ward) when using a Sacred Orb, and on ground drops when ground loot options are active (/tto_base).</value>
+  </data>
+  <data name="Text_244284e3263e" xml:space="preserve">
+    <value>Helmets</value>
+  </data>
   <data name="Text_24532939f9d0" xml:space="preserve">
     <value>Choose another name</value>
   </data>
   <data name="Text_245c1078b5e7" xml:space="preserve">
     <value>Mod details</value>
   </data>
+  <data name="Text_246d0c1fed22" xml:space="preserve">
+    <value>0: no upper bound.</value>
+  </data>
   <data name="Text_2486c7136710" xml:space="preserve">
     <value>{0} bases and {1} modifiers. Choose a base, add modifiers, then save it or give it to the character in game.</value>
   </data>
   <data name="Text_2494bdb5bc46" xml:space="preserve">
     <value>Loading accounts…</value>
+  </data>
+  <data name="Text_24ac031c6124" xml:space="preserve">
+    <value>Maximum Loot Magnet Radius (Cells)</value>
   </data>
   <data name="Text_24d8d6631c8e" xml:space="preserve">
     <value>Look up the server's commands and use one in the game.</value>
@@ -1848,6 +2010,9 @@ Close the game and anything else using that folder, then try again.</value>
   <data name="Text_25a194bf63fe" xml:space="preserve">
     <value>Change character-creation availability for: {0}? Linked mode options and parent cards are kept consistent. Existing characters are preserved. This applies after a server restart.</value>
   </data>
+  <data name="Text_25bad01daba3" xml:space="preserve">
+    <value>The chance of one from a kill (times its item quantity), chest or strongbox. 0.04% is about one in 2,500 kills, one in 250 with ten times the item quantity.</value>
+  </data>
   <data name="Text_25bf8e1a2393" xml:space="preserve">
     <value>local</value>
   </data>
@@ -1877,6 +2042,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_26105803fdad" xml:space="preserve">
     <value>Mercenary encounters and recruitment.</value>
+  </data>
+  <data name="Text_261c28674e20" xml:space="preserve">
+    <value>Apply 30% less Mercenary and Minion Damage to all classes. Turning this off also removes the penalty from Luminaries who allocated Noble Blood.</value>
   </data>
   <data name="Text_261d63e6eab7" xml:space="preserve">
     <value>Launching the prepared client through live.ps1 -ClientOnly.</value>
@@ -2269,6 +2437,12 @@ Change location above to choose somewhere else.</value>
   <data name="Text_2d27604639ed" xml:space="preserve">
     <value>Scales how fast Kingsmarch smelters convert mined ore into bars.</value>
   </data>
+  <data name="Text_2d33a80d5d98" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning minimum area level</value>
+  </data>
+  <data name="Text_2d363e98f30a" xml:space="preserve">
+    <value>Grant Campaign Passive &amp; Refund Books</value>
+  </data>
   <data name="Text_2d57859aa2b6" xml:space="preserve">
     <value>Chance: 1 in</value>
   </data>
@@ -2328,6 +2502,12 @@ Change location above to choose somewhere else.</value>
   </data>
   <data name="Text_2e5b0ef5b121" xml:space="preserve">
     <value>Beam</value>
+  </data>
+  <data name="Text_2e675e6b15d5" xml:space="preserve">
+    <value>Lets /fc give put this mod's currency into the inventory, for testing (gm-commands gives items too).</value>
+  </data>
+  <data name="Text_2e6a2e3bbeeb" xml:space="preserve">
+    <value>Allflame</value>
   </data>
   <data name="Text_2e985979a4b9" xml:space="preserve">
     <value>That LocalExile folder has no saves.</value>
@@ -2425,6 +2605,9 @@ Change location above to choose somewhere else.</value>
   <data name="Text_2fe83d132e3d" xml:space="preserve">
     <value>Mod</value>
   </data>
+  <data name="Text_2fe8995446f0" xml:space="preserve">
+    <value>Hire permanent mercenaries on any class, duel to exile attribute types for ten encounters, and customize unique armour, encounter levels and Luminary bonuses.</value>
+  </data>
   <data name="Text_2ff6b56154ab" xml:space="preserve">
     <value>Finish setup to play</value>
   </data>
@@ -2455,6 +2638,9 @@ Change location above to choose somewhere else.</value>
   <data name="Text_305bdd79495d" xml:space="preserve">
     <value>Has the new copy worked for you? You can delete your old LocalExile in {0} now.</value>
   </data>
+  <data name="Text_305eab6319b4" xml:space="preserve">
+    <value>Drops and works: adds a random beneficial modifier of the Scourge league to a magic, rare or unique item, in its own Scourge layer (orange lines). Nothing else on the item changes and it is not corrupted.</value>
+  </data>
   <data name="Text_3064d79a295c" xml:space="preserve">
     <value>Rename</value>
   </data>
@@ -2473,6 +2659,9 @@ Change location above to choose somewhere else.</value>
   <data name="Text_30cc92d87a1e" xml:space="preserve">
     <value>Monochrome</value>
   </data>
+  <data name="Text_312c1c3547ea" xml:space="preserve">
+    <value>HC SSF Allflame</value>
+  </data>
   <data name="Text_3131e368b220" xml:space="preserve">
     <value>Checked {0:T} · process ownership and required listening ports verified locally</value>
   </data>
@@ -2481,6 +2670,9 @@ Change location above to choose somewhere else.</value>
   </data>
   <data name="Text_31525925d5f8" xml:space="preserve">
     <value>Release #{0} · asset #{1}</value>
+  </data>
+  <data name="Text_31663757097c" xml:space="preserve">
+    <value>Brings back Affliction's That Which Was Taken and Wildwood charms as natural drops (charm sockets come with the Wildwood Primalist).</value>
   </data>
   <data name="Text_316e8e8cbc2d" xml:space="preserve">
     <value>Choose a backup to inspect its source and mod history.</value>
@@ -2511,6 +2703,9 @@ Change location above to choose somewhere else.</value>
   </data>
   <data name="Text_31fbef162594" xml:space="preserve">
     <value>Continue</value>
+  </data>
+  <data name="Text_321e1197e365" xml:space="preserve">
+    <value>Upgrades explicit modifiers on Magic/Rare items dropped on the ground to the highest possible tier allowed by the Item Level (/tto_drops).</value>
   </data>
   <data name="Text_3225a6d60db2" xml:space="preserve">
     <value>Customize the currently displayed mode. Switch Light or Dark above to edit the other set.</value>
@@ -2564,11 +2759,17 @@ This checkout has modified tracked files.</value>
   <data name="Text_331551b0de41" xml:space="preserve">
     <value>Pending</value>
   </data>
+  <data name="Text_3332faef4303" xml:space="preserve">
+    <value>Orb of Implicit Siphoning: extra implicits per item</value>
+  </data>
   <data name="Text_3334fee2c77f" xml:space="preserve">
     <value>Backups</value>
   </data>
   <data name="Text_333775e31a21" xml:space="preserve">
     <value>gateway list not patched yet (step 6)</value>
+  </data>
+  <data name="Text_336e3111eb74" xml:space="preserve">
+    <value>Auto-Collect Coffins in Radius</value>
   </data>
   <data name="Text_3374c9e93f22" xml:space="preserve">
     <value>You can stop at any point: what is finished stays finished.</value>
@@ -2614,6 +2815,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_345ebd5ef54a" xml:space="preserve">
     <value>This account has no existing characters to overwrite. Switch to Create new character.</value>
+  </data>
+  <data name="Text_3468e5d590ce" xml:space="preserve">
+    <value>In-Game Overlay</value>
   </data>
   <data name="Text_348589f30dfd" xml:space="preserve">
     <value>Forgotten. The download tool keeps its own sign-in on this PC until Steam ends it.</value>
@@ -2705,6 +2909,12 @@ This checkout has modified tracked files.</value>
   <data name="Text_360fe2a32742" xml:space="preserve">
     <value>Calls per second over the window</value>
   </data>
+  <data name="Text_361d685aa95b" xml:space="preserve">
+    <value>Core Necropolis corpse-crafting in a 2D 64-plot Morgue &amp; Coffin Locker UI with magnetic auto-collect and Undertaker Arimor.</value>
+  </data>
+  <data name="Text_36223cfa9896" xml:space="preserve">
+    <value>Belts</value>
+  </data>
   <data name="Text_3641e6676739" xml:space="preserve">
     <value>The source or package changed. Refresh and review it in Browse.</value>
   </data>
@@ -2714,8 +2924,14 @@ This checkout has modified tracked files.</value>
   <data name="Text_3659acba9aa2" xml:space="preserve">
     <value>The selected action will run without a close dialog.</value>
   </data>
+  <data name="Text_36786280d525" xml:space="preserve">
+    <value>Shields</value>
+  </data>
   <data name="Text_367ae45f5293" xml:space="preserve">
     <value>In game: /mod lists runtime status.</value>
+  </data>
+  <data name="Text_367d53be7bce" xml:space="preserve">
+    <value>Test command /fc give</value>
   </data>
   <data name="Text_367ef06b8fbf" xml:space="preserve">
     <value>Seed</value>
@@ -2728,6 +2944,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_36cd64ea942f" xml:space="preserve">
     <value>Convert and save to game</value>
+  </data>
+  <data name="Text_36d59339b529" xml:space="preserve">
+    <value>Orb of Awakening: at the limit</value>
   </data>
   <data name="Text_36dd3350eceb" xml:space="preserve">
     <value>Download a game version</value>
@@ -2746,6 +2965,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_371fe39ac4d0" xml:space="preserve">
     <value>The folder in use:</value>
+  </data>
+  <data name="Text_3728b96531cd" xml:space="preserve">
+    <value>Convert to Vaal Variant</value>
   </data>
   <data name="Text_375e15d846ce" xml:space="preserve">
     <value>Waypoint mint</value>
@@ -2834,6 +3056,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_393d8d4eecb9" xml:space="preserve">
     <value>No linked mode options on this flag.</value>
   </data>
+  <data name="Text_393de0927f4e" xml:space="preserve">
+    <value>Necropolis Craft &amp; Coffins</value>
+  </data>
   <data name="Text_3950dabf770c" xml:space="preserve">
     <value>Modes are fixed for existing characters. Create a separate league to choose another defined mode.</value>
   </data>
@@ -2921,11 +3146,17 @@ This checkout has modified tracked files.</value>
   <data name="Text_3aeb71b0ef49" xml:space="preserve">
     <value>Choose an empty folder for LocalExile and its game client.</value>
   </data>
+  <data name="Text_3af9c79c66f6" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning keeps exact values</value>
+  </data>
   <data name="Text_3b0bd8704408" xml:space="preserve">
     <value>Where should LocalExile go?</value>
   </data>
   <data name="Text_3b161ef01c24" xml:space="preserve">
     <value>Core rules</value>
+  </data>
+  <data name="Text_3b1b83ea74b2" xml:space="preserve">
+    <value>Auto-loots currency, and optionally divination cards, scarabs and fragments, near you like gold, with an optional delay so you still see the drops land.</value>
   </data>
   <data name="Text_3b1caa931842" xml:space="preserve">
     <value>Importing loot filter…</value>
@@ -2941,6 +3172,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_3b373fd62989" xml:space="preserve">
     <value>can't start {0} ({1}): the bridge needs Python with frida (.venv, GettingStarted step 9)</value>
+  </data>
+  <data name="Text_3b4462fa88f5" xml:space="preserve">
+    <value>Rare items drop identified.</value>
   </data>
   <data name="Text_3b484ad8c5ae" xml:space="preserve">
     <value>Secret passage</value>
@@ -2968,6 +3202,12 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_3b8ec26654f5" xml:space="preserve">
     <value>Crafting bench recipes and item crafting.</value>
+  </data>
+  <data name="Text_3b9437e4ad70" xml:space="preserve">
+    <value>Orb of Implicit Siphoning minimum area level</value>
+  </data>
+  <data name="Text_3ba823456276" xml:space="preserve">
+    <value>Affliction Relics</value>
   </data>
   <data name="Text_3baed9f4ed86" xml:space="preserve">
     <value>Charge disruptors</value>
@@ -3017,6 +3257,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_3c58451ae577" xml:space="preserve">
     <value>Detached source</value>
+  </data>
+  <data name="Text_3c88e7cfb8fd" xml:space="preserve">
+    <value>Hardcore Ruthless</value>
   </data>
   <data name="Text_3c8dedc73d20" xml:space="preserve">
     <value>Encounters and challenges</value>
@@ -3078,14 +3321,23 @@ This checkout has modified tracked files.</value>
   <data name="Text_3dbe26764706" xml:space="preserve">
     <value>network mode not set yet: set Predictive in game</value>
   </data>
+  <data name="Text_3dc0df540732" xml:space="preserve">
+    <value>Necropolis Orb: left out of the pool</value>
+  </data>
   <data name="Text_3dc529458c3c" xml:space="preserve">
     <value>Copy a profile</value>
   </data>
   <data name="Text_3dc5a2da83a2" xml:space="preserve">
     <value>Last played: {0}</value>
   </data>
+  <data name="Text_3dc702eaf775" xml:space="preserve">
+    <value>Scourge Orb: Scourge modifiers per item</value>
+  </data>
   <data name="Text_3dd9df4441fb" xml:space="preserve">
     <value>New password</value>
+  </data>
+  <data name="Text_3dfc46743e4b" xml:space="preserve">
+    <value>The chance of a charm from one kill (times its item quantity, so Item Quantity raises it), chest or strongbox. 0.2% is about one charm in 500 kills. Each base rolls independently at one third of the rate.</value>
   </data>
   <data name="Text_3dff73672811" xml:space="preserve">
     <value>wrong password</value>
@@ -3143,6 +3395,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_3f630d148753" xml:space="preserve">
     <value>Allows players who check Skip Campaign during character creation (or run /skipcampaign apply) to start directly in endgame. A character created with Skip Campaign starts with no items: no weapon, gem, flasks or scrolls.</value>
+  </data>
+  <data name="Text_3f737c10c3c6" xml:space="preserve">
+    <value>Whose spectres one library holds.</value>
   </data>
   <data name="Text_3f8635c36da3" xml:space="preserve">
     <value>Restore stashed changes</value>
@@ -3249,6 +3504,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_41da12b48ceb" xml:space="preserve">
     <value>Invalid character name</value>
   </data>
+  <data name="Text_41da6330e601" xml:space="preserve">
+    <value>Using Currency</value>
+  </data>
   <data name="Text_41e68f2cdb38" xml:space="preserve">
     <value>Lightning</value>
   </data>
@@ -3285,8 +3543,17 @@ This checkout has modified tracked files.</value>
   <data name="Text_4272abbf99de" xml:space="preserve">
     <value>Enter a positive rank such as 3 and its level. A level above the configured cap uses the cap. A level that lowers the requirement or repeats it below the cap is invalid. Later ranks rise from the override by Levels per rank.</value>
   </data>
+  <data name="Text_4280d6a69e5c" xml:space="preserve">
+    <value>Sets the corrupted gem to its maximum level +1, such as Level 21 for standard gems (/vgm_lvl).</value>
+  </data>
   <data name="Text_429d543fd77b" xml:space="preserve">
     <value>Movement speed per choice</value>
+  </data>
+  <data name="Text_42d3d13c794c" xml:space="preserve">
+    <value>Drops and works: adds a unique item's modifier as an extra implicit, from Exciting Items' pool.</value>
+  </data>
+  <data name="Text_42e05f491264" xml:space="preserve">
+    <value>Overlay UI toggle for right-click teleporting on the walkable minimap. This is not server-wide access control.</value>
   </data>
   <data name="Text_42e1d2be26fc" xml:space="preserve">
     <value>The server saves the character's progress as it happens.</value>
@@ -3309,6 +3576,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_4322f210b141" xml:space="preserve">
     <value>Port {0} is used by another program (PID {1}). {2} needs this port.</value>
   </data>
+  <data name="Text_432cde241618" xml:space="preserve">
+    <value>Force eligible encounters from The Mud Flats onward. Campaign levels scale from the area level up to ten levels higher. Guaranteed encounters and Warrants keep their own level.</value>
+  </data>
   <data name="Text_433e00b3f109" xml:space="preserve">
     <value>Clears the view; the file is not changed</value>
   </data>
@@ -3326,6 +3596,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_437d2a208b63" xml:space="preserve">
     <value>Local runtime uses {0}</value>
+  </data>
+  <data name="Text_43b305fa6baa" xml:space="preserve">
+    <value>Endless Strand</value>
   </data>
   <data name="Text_43b74e5aab5d" xml:space="preserve">
     <value>{0}, {1}, not found</value>
@@ -3372,6 +3645,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_44bc3799892c" xml:space="preserve">
     <value>Healing</value>
   </data>
+  <data name="Text_44f5719dbe3a" xml:space="preserve">
+    <value>Enable Filled Coffin drops</value>
+  </data>
   <data name="Text_4521809ad72e" xml:space="preserve">
     <value>not a version LocalExile runs</value>
   </data>
@@ -3398,6 +3674,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_45afac004fa5" xml:space="preserve">
     <value>Global mods</value>
+  </data>
+  <data name="Text_45d4372cc098" xml:space="preserve">
+    <value>Ruthless: extreme item scarcity. Solo Self-Found.</value>
   </data>
   <data name="Text_45d498d7208d" xml:space="preserve">
     <value>Stopping the servers and the game …</value>
@@ -3489,6 +3768,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_473c0bd78c0b" xml:space="preserve">
     <value>linked to a game folder</value>
   </data>
+  <data name="Text_47407e9010ff" xml:space="preserve">
+    <value>Rune Orb minimum area level</value>
+  </data>
   <data name="Text_47453cf73f56" xml:space="preserve">
     <value>Availability changes apply at the next server start.</value>
   </data>
@@ -3522,6 +3804,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_47cc14147fa7" xml:space="preserve">
     <value>Build completed.</value>
   </data>
+  <data name="Text_47d5d119de65" xml:space="preserve">
+    <value>A character killed moves to SSF Standard. Solo Self-Found: no trading or parties.</value>
+  </data>
   <data name="Text_47d629734ae8" xml:space="preserve">
     <value>Import a local crafter.*.jsonl catalog generated from your game client</value>
   </data>
@@ -3530,6 +3815,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_47e8b196a14c" xml:space="preserve">
     <value>Refresh backups</value>
+  </data>
+  <data name="Text_47f070b0d499" xml:space="preserve">
+    <value>Multiplier for graveyard adjacency, row, and column effect bonuses between buried coffins (1.0 = standard 25% / 40% neighbor bonuses).</value>
   </data>
   <data name="Text_480189e83289" xml:space="preserve">
     <value>{0} characters · {1} stash tabs</value>
@@ -3684,6 +3972,12 @@ This checkout has modified tracked files.</value>
   <data name="Text_4b3207d58add" xml:space="preserve">
     <value>Waypoint downloads {0:0} MB, checks it, and puts it over this install. Your characters, keys and game client are kept, and your saves are copied first when Automatic backups is on. The next Play may extract game data again.</value>
   </data>
+  <data name="Text_4b5006fccd28" xml:space="preserve">
+    <value>The default game mode.</value>
+  </data>
+  <data name="Text_4b507edeca09" xml:space="preserve">
+    <value>Orb of Empowerment</value>
+  </data>
   <data name="Text_4b5ea033faf0" xml:space="preserve">
     <value>Cancelled.</value>
   </data>
@@ -3764,6 +4058,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_4ccbd3505c23" xml:space="preserve">
     <value>Copy: the folder in use gets its own copy, {0:0.#} GB.</value>
+  </data>
+  <data name="Text_4cd37eecb3d2" xml:space="preserve">
+    <value>Base thinks for every monster every step, as before the scheduler. Budgeted lets idle monsters far from players think less often and caps each frame's AI planning and path work. Applies to areas entered after the change.</value>
   </data>
   <data name="Text_4cd7d1942b15" xml:space="preserve">
     <value>Installed LECE {0} does not satisfy {1}, and GitHub could not be reached to update it: {2}</value>
@@ -3855,8 +4152,14 @@ This checkout has modified tracked files.</value>
   <data name="Text_4e3e2cd41804" xml:space="preserve">
     <value>Build all mods</value>
   </data>
+  <data name="Text_4e58166347d7" xml:space="preserve">
+    <value>Leave out modifiers that do nothing</value>
+  </data>
   <data name="Text_4e69a56cf7df" xml:space="preserve">
     <value>{0} has no list of mods</value>
+  </data>
+  <data name="Text_4e7ba40328ee" xml:space="preserve">
+    <value>Void</value>
   </data>
   <data name="Text_4e80063a06ed" xml:space="preserve">
     <value> · watcher active</value>
@@ -3890,6 +4193,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_4ee6b21bdb7f" xml:space="preserve">
     <value>The game client is half-way to another version</value>
+  </data>
+  <data name="Text_4eee761eb2cd" xml:space="preserve">
+    <value>Its weight among the jewel uniques once a jewel unique drops. 0.0605 is its tier in the game data (T3); 0.0109 is T2, 0.315 T4, 0.42 T5 (most common); above 1 for testing (100: nearly every jewel unique is this one). Does not change how many uniques drop.</value>
   </data>
   <data name="Text_4f0424e48178" xml:space="preserve">
     <value>Saved {0}</value>
@@ -3960,6 +4266,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_509c517ede79" xml:space="preserve">
     <value>Zoom</value>
   </data>
+  <data name="Text_50b691352507" xml:space="preserve">
+    <value>An endless run of Strand maps from level 1 to 100. Every boss drops a chest.</value>
+  </data>
   <data name="Text_50dee90771a3" xml:space="preserve">
     <value>The program chosen for {0}, {1}, is not there, so Waypoint finds {0} itself.</value>
   </data>
@@ -4004,6 +4313,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_51b0451ee87b" xml:space="preserve">
     <value>Close game</value>
+  </data>
+  <data name="Text_51d57324deb6" xml:space="preserve">
+    <value>Magic items</value>
   </data>
   <data name="Text_51e1bc5e1345" xml:space="preserve">
     <value>Include Corrupted Maps In 3-to-1 Upgrade</value>
@@ -4098,6 +4410,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_5368ec3622b8" xml:space="preserve">
     <value>On a full exit</value>
   </data>
+  <data name="Text_53812c4a2f2c" xml:space="preserve">
+    <value>Allow console and help commands</value>
+  </data>
   <data name="Text_53b11eec6104" xml:space="preserve">
     <value>League flags</value>
   </data>
@@ -4130,6 +4445,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_546ad4e108c4" xml:space="preserve">
     <value>Open Agents/GettingStarted.md in the selected checkout. Use the supported upstream launch script and standard client/build paths. Then Recheck setup.</value>
+  </data>
+  <data name="Text_546fad71d08e" xml:space="preserve">
+    <value>Orb of Awakening minimum area level</value>
   </data>
   <data name="Text_547915ae4a87" xml:space="preserve">
     <value>Multiplier of the chances of magic, rare and unique equipment.</value>
@@ -4166,6 +4484,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_553decbc612d" xml:space="preserve">
     <value>Update LocalExile to {0}?</value>
+  </data>
+  <data name="Text_5543a365d0d7" xml:space="preserve">
+    <value>Each character</value>
   </data>
   <data name="Text_555bbeab2a7c" xml:space="preserve">
     <value>The backups folder {0} can't be used ({1}), so backups go to {2} for now.</value>
@@ -4236,6 +4557,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_564570edcef7" xml:space="preserve">
     <value>The Gateway runs under dotnet watch, so saved code edits apply with the game still running; off passes -NoHotReload</value>
   </data>
+  <data name="Text_564e647a5ad0" xml:space="preserve">
+    <value>Sets the corrupted gem's quality to 23% when supported (/vgm_qual).</value>
+  </data>
   <data name="Text_565339bc4d33" xml:space="preserve">
     <value>OK</value>
   </data>
@@ -4251,11 +4575,17 @@ This checkout has modified tracked files.</value>
   <data name="Text_5679daa7c55d" xml:space="preserve">
     <value>Dagger</value>
   </data>
+  <data name="Text_56894178c762" xml:space="preserve">
+    <value>Spectre Manager</value>
+  </data>
   <data name="Text_569ca49f4aaf" xml:space="preserve">
     <value>Install</value>
   </data>
   <data name="Text_56e170d33d20" xml:space="preserve">
     <value>Red–green friendly</value>
+  </data>
+  <data name="Text_56e2215f1d2e" xml:space="preserve">
+    <value>That Which Was Taken minimum area level</value>
   </data>
   <data name="Text_56ef8f20955f" xml:space="preserve">
     <value>Address</value>
@@ -4346,6 +4676,9 @@ Current saves are unchanged. This backup will no longer be available to restore.
   <data name="Text_594623afa2ef" xml:space="preserve">
     <value>Existing save database</value>
   </data>
+  <data name="Text_594a5266bbe3" xml:space="preserve">
+    <value>When true, Empty Orbs of Siphoning enter LocalExile's natural currency drop pool via DropDataProvider overlays (gated to clients with the siphon-orb LECE plugin).</value>
+  </data>
   <data name="Text_59546c79643c" xml:space="preserve">
     <value>Close {0}</value>
   </data>
@@ -4421,6 +4754,9 @@ Current saves are unchanged. This backup will no longer be available to restore.
   <data name="Text_5a7b893e6881" xml:space="preserve">
     <value>The league card links contain a cycle.</value>
   </data>
+  <data name="Text_5a9bcfdde629" xml:space="preserve">
+    <value>Multiplier for the base Filled Coffin drop chance from monsters in maps and acts (1.0 = standard balance).</value>
+  </data>
   <data name="Text_5a9ca4fbd7bb" xml:space="preserve">
     <value>Mark exciting items</value>
   </data>
@@ -4436,6 +4772,12 @@ Current saves are unchanged. This backup will no longer be available to restore.
   <data name="Text_5b18a6940649" xml:space="preserve">
     <value>Password again</value>
   </data>
+  <data name="Text_5b1a8c5b3e21" xml:space="preserve">
+    <value>Plunder sunken treasures and harness the power of the Allflame. A character killed in Hardcore Allflame is moved to Allflame League.</value>
+  </data>
+  <data name="Text_5b484c123a86" xml:space="preserve">
+    <value>Maximizes numeric values on Unique item explicit modifiers when rolled with currency or dropped (/tto_uniques).</value>
+  </data>
   <data name="Text_5b50fa24b837" xml:space="preserve">
     <value>No published LECE release satisfies {0} (latest published: {1}).</value>
   </data>
@@ -4450,6 +4792,9 @@ Current saves are unchanged. This backup will no longer be available to restore.
   </data>
   <data name="Text_5b72b116c129" xml:space="preserve">
     <value>Watch Gateway code while playing</value>
+  </data>
+  <data name="Text_5b76f62e1ba0" xml:space="preserve">
+    <value>Exclude</value>
   </data>
   <data name="Text_5b8c94f7fd17" xml:space="preserve">
     <value>WHAT EACH LINE BECOMES</value>
@@ -4483,6 +4828,9 @@ Current saves are unchanged. This backup will no longer be available to restore.
   </data>
   <data name="Text_5c4902df399e" xml:space="preserve">
     <value>Unsaved module choices. Save them before leaving this league.</value>
+  </data>
+  <data name="Text_5c4a86a81eca" xml:space="preserve">
+    <value>Gloves</value>
   </data>
   <data name="Text_5c520be69184" xml:space="preserve">
     <value>Choose a local branch, a fetched remote branch or an upstream PR. Switching stops owned servers, backs up saves and builds the revision. Close the game first; press Play afterward.</value>
@@ -4532,6 +4880,9 @@ Current saves are unchanged. This backup will no longer be available to restore.
   <data name="Text_5de68a8da4e2" xml:space="preserve">
     <value>Not signed in to Steam.</value>
   </data>
+  <data name="Text_5df7485ff4a9" xml:space="preserve">
+    <value>Drops and works: moves an extra implicit from one item to another through a Charged Orb of Implicit Siphoning.</value>
+  </data>
   <data name="Text_5e1417906c41" xml:space="preserve">
     <value>The league of the bots' characters.</value>
   </data>
@@ -4541,6 +4892,12 @@ Current saves are unchanged. This backup will no longer be available to restore.
   <data name="Text_5e24fd7f469c" xml:space="preserve">
     <value>Hides clear junk. Good for the campaign and first maps.</value>
   </data>
+  <data name="Text_5e43b6659114" xml:space="preserve">
+    <value>Nine charm modifiers have no effect on this server yet (six stats: Banner, Maim vs Blinded, Berserker rage and others). On: charms, That Which Was Taken and currency never roll them; items that already have one keep it. Off: the full original pool.</value>
+  </data>
+  <data name="Text_5e4ada8c9fc1" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning drops</value>
+  </data>
   <data name="Text_5e6050c24c42" xml:space="preserve">
     <value>Data directory</value>
   </data>
@@ -4549,6 +4906,9 @@ Current saves are unchanged. This backup will no longer be available to restore.
   </data>
   <data name="Text_5e72e95aaebe" xml:space="preserve">
     <value>Mod choices apply across all leagues. Saved choices do not confirm live load status.</value>
+  </data>
+  <data name="Text_5e771087fd01" xml:space="preserve">
+    <value>Jewels</value>
   </data>
   <data name="Text_5e7a5bc9d74c" xml:space="preserve">
     <value>Overwrite existing character</value>
@@ -4562,11 +4922,17 @@ Current saves are unchanged. This backup will no longer be available to restore.
   <data name="Text_5eb47e8ce8a7" xml:space="preserve">
     <value>Back to main</value>
   </data>
+  <data name="Text_5ec5b26a1f81" xml:space="preserve">
+    <value>Base Filled Coffin drop chance (%)</value>
+  </data>
   <data name="Text_5ec6014cb5f6" xml:space="preserve">
     <value>The game is still running</value>
   </data>
   <data name="Text_5efc124c61fa" xml:space="preserve">
     <value>Pedestals</value>
+  </data>
+  <data name="Text_5efd3293adc6" xml:space="preserve">
+    <value>Keep several named passive skill trees per character and switch between them from tabs on the passive tree (LECE) or with /tree, as the Atlas keeps its trees.</value>
   </data>
   <data name="Text_5f0830a4ed6c" xml:space="preserve">
     <value>Release installs check Game.patched.exe file size on launch and overwrite .nmimp import patches. Use Proxy (version.dll) mode for release installs.</value>
@@ -4697,6 +5063,9 @@ Waypoint will create a backup first. Equipped gear, flasks, sockets/gems, passiv
   <data name="Text_60f67955b9c9" xml:space="preserve">
     <value>{0} does not match its SHA-256; nothing was installed</value>
   </data>
+  <data name="Text_611162e609e2" xml:space="preserve">
+    <value>Radius (in game units) for magnetic auto-collection of dropped Filled Coffins around your character.</value>
+  </data>
   <data name="Text_6117d05e41be" xml:space="preserve">
     <value>No update</value>
   </data>
@@ -4723,6 +5092,9 @@ Waypoint will create a backup first. Equipped gear, flasks, sockets/gems, passiv
   </data>
   <data name="Text_618769478f75" xml:space="preserve">
     <value>The LECE bundle is missing {0}.</value>
+  </data>
+  <data name="Text_618d9325ab24" xml:space="preserve">
+    <value>Scourge Orb</value>
   </data>
   <data name="Text_619e3be216f3" xml:space="preserve">
     <value>Delete account…</value>
@@ -4793,14 +5165,26 @@ Waypoint will create a backup first. Equipped gear, flasks, sockets/gems, passiv
   <data name="Text_62ec07997eff" xml:space="preserve">
     <value>Gateway stopped</value>
   </data>
+  <data name="Text_62f02afba3a5" xml:space="preserve">
+    <value>Applies all Acts 1-10 campaign Book of Skill (+23 passive points) and refund-only Book of Regrets quest flags (Bandits are left open so you can still choose).</value>
+  </data>
+  <data name="Text_62f95ca17f00" xml:space="preserve">
+    <value>Enables or disables custom Vaal Orb gem corruption overrides (/vgm_toggle).</value>
+  </data>
   <data name="Text_6300ef800bb8" xml:space="preserve">
     <value>Never</value>
+  </data>
+  <data name="Text_631209ed5ad9" xml:space="preserve">
+    <value>Prestige Rebirth</value>
   </data>
   <data name="Text_632b9f9cf723" xml:space="preserve">
     <value>Patient orders</value>
   </data>
   <data name="Text_6339e6c8c5a1" xml:space="preserve">
     <value>network mode Lockstep</value>
+  </data>
+  <data name="Text_633ea86aba82" xml:space="preserve">
+    <value>Plunder sunken treasures and harness the power of the Allflame. Solo Self-Found. A character killed moves to SSF Allflame.</value>
   </data>
   <data name="Text_635484c1543e" xml:space="preserve">
     <value>Reload game-data overrides</value>
@@ -4810,6 +5194,9 @@ Waypoint will create a backup first. Equipped gear, flasks, sockets/gems, passiv
   </data>
   <data name="Text_638e249f4a15" xml:space="preserve">
     <value>Filter</value>
+  </data>
+  <data name="Text_63952f0b43be" xml:space="preserve">
+    <value>Magic items drop identified.</value>
   </data>
   <data name="Text_63997f036c3b" xml:space="preserve">
     <value>Ready to back up saves and create new character '{0}' ({1}) on account '{2}'.</value>
@@ -4831,6 +5218,9 @@ Waypoint will create a backup first. Equipped gear, flasks, sockets/gems, passiv
   </data>
   <data name="Text_63c5b77101f2" xml:space="preserve">
     <value>Spell</value>
+  </data>
+  <data name="Text_63cf24e3ca04" xml:space="preserve">
+    <value>NoLimit: any enchantment on any weapon</value>
   </data>
   <data name="Text_63f3c699c200" xml:space="preserve">
     <value>Jewel sockets</value>
@@ -4861,6 +5251,9 @@ Waypoint will create a backup first. Equipped gear, flasks, sockets/gems, passiv
   </data>
   <data name="Text_64794412273a" xml:space="preserve">
     <value>Refuse the import if any item, gem, or passive node cannot be converted.</value>
+  </data>
+  <data name="Text_6499a169d540" xml:space="preserve">
+    <value>Unique items drop identified.</value>
   </data>
   <data name="Text_64a298faf914" xml:space="preserve">
     <value>Izaro</value>
@@ -4929,6 +5322,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_657233ccc108" xml:space="preserve">
     <value>A server port is in use</value>
+  </data>
+  <data name="Text_657bbc8a917a" xml:space="preserve">
+    <value>Rune Orb</value>
   </data>
   <data name="Text_6599eee43908" xml:space="preserve">
     <value>Solo self-found</value>
@@ -5017,11 +5413,17 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_6747464f35f8" xml:space="preserve">
     <value>Always ask when I close the window</value>
   </data>
+  <data name="Text_67500eaef6f4" xml:space="preserve">
+    <value>Converts the skill gem into its creatable Vaal variant when one exists in the game (/vgm_vaal).</value>
+  </data>
   <data name="Text_67524d4a7170" xml:space="preserve">
     <value>Goes through the setup step by step, and continues a setup that was stopped</value>
   </data>
   <data name="Text_676796f86246" xml:space="preserve">
     <value>Not enough free space: the client needs {0:0.#} GB more on this drive, and {1:0.#} GB is free.</value>
+  </data>
+  <data name="Text_676914087d96" xml:space="preserve">
+    <value>Classic: the league's one-handed and two-handed variants on their own weapons</value>
   </data>
   <data name="Text_677ef2f865ee" xml:space="preserve">
     <value>Client {0}</value>
@@ -5043,6 +5445,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_67e752c9b009" xml:space="preserve">
     <value>Exarch</value>
+  </data>
+  <data name="Text_67e8aa563acf" xml:space="preserve">
+    <value>Every value of the chosen modifier goes up by a percent picked in this range (Exciting Items' own default is 10-100%).</value>
   </data>
   <data name="Text_67f4e34b5f94" xml:space="preserve">
     <value>Install LECE client payload</value>
@@ -5170,6 +5575,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_6a9084025c4b" xml:space="preserve">
     <value>Open folder</value>
   </data>
+  <data name="Text_6a96b6dfa438" xml:space="preserve">
+    <value>Allowed accounts (optional CSV)</value>
+  </data>
   <data name="Text_6aa9edcc02f1" xml:space="preserve">
     <value>Change color: {0}</value>
   </data>
@@ -5203,6 +5611,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_6b435c29cca6" xml:space="preserve">
     <value>Could not read save database: {0}</value>
   </data>
+  <data name="Text_6b5fee78dbbe" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning drop weight</value>
+  </data>
   <data name="Text_6b66c287b2d1" xml:space="preserve">
     <value>LocalExile {0} has a bug that stops most downloaded mods from loading. Update LocalExile to {1} or newer to fix it. You can still install, change and remove mods here.</value>
   </data>
@@ -5233,6 +5644,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_6bf45e014d95" xml:space="preserve">
     <value>Click Fetch URL to download this build code, or paste an offline share code / XML directly.</value>
   </data>
+  <data name="Text_6c0727d066cc" xml:space="preserve">
+    <value>Besides the jewel unique pool (the weight above, where it is very rare: jewel uniques themselves are), this chance of one from a kill (times its item quantity), chest or strongbox, from its minimum area level. 0.02% is about one in 5,000 kills, one in 500 with Item Quantity x10. 0: only the jewel unique pool.</value>
+  </data>
   <data name="Text_6c0c38812795" xml:space="preserve">
     <value>Deleting …</value>
   </data>
@@ -5241,6 +5655,12 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_6c2e951aa033" xml:space="preserve">
     <value>Wait until {0} finishes before modifying character saves.</value>
+  </data>
+  <data name="Text_6c5d8ab4464e" xml:space="preserve">
+    <value>Pickup delay</value>
+  </data>
+  <data name="Text_6c6a74a46bee" xml:space="preserve">
+    <value>Orb of Unique Siphoning: left out</value>
   </data>
   <data name="Text_6c6d375befb8" xml:space="preserve">
     <value>Some of your folders or tools can't be used</value>
@@ -5262,6 +5682,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_6cfe36081adb" xml:space="preserve">
     <value>View mod</value>
+  </data>
+  <data name="Text_6d0701f48b3f" xml:space="preserve">
+    <value>Auto-Collect Pickup Radius</value>
   </data>
   <data name="Text_6d0e201a1cb9" xml:space="preserve">
     <value>Imported {0} with {1} modifiers; {2} lines were left out. Save keeps it in the list.</value>
@@ -5383,6 +5806,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_6fac39e2845b" xml:space="preserve">
     <value>Characters</value>
   </data>
+  <data name="Text_6fccce4a33e9" xml:space="preserve">
+    <value>Choose one to replace</value>
+  </data>
   <data name="Text_6fd7b119e949" xml:space="preserve">
     <value>git fetch failed: the lists are what the checkout already knew.</value>
   </data>
@@ -5464,6 +5890,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_71988c4d8e08" xml:space="preserve">
     <value>Text</value>
   </data>
+  <data name="Text_71b82fceed2f" xml:space="preserve">
+    <value>Show the compact Necropolis coffin icon widget to the left of the Skill Bar in Hideout.</value>
+  </data>
   <data name="Text_71c4cf22a93b" xml:space="preserve">
     <value>Skip data check</value>
   </data>
@@ -5481,6 +5910,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_71fd53f4a18f" xml:space="preserve">
     <value>Encounter</value>
+  </data>
+  <data name="Text_72012be6ad5e" xml:space="preserve">
+    <value>Allow slain monsters to drop Filled Coffins with Necropolis crafting mods.</value>
   </data>
   <data name="Text_720507ae8a09" xml:space="preserve">
     <value>Start without a backup?</value>
@@ -5511,6 +5943,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_726e03f09bb4" xml:space="preserve">
     <value>Kite</value>
+  </data>
+  <data name="Text_727ca368d4a0" xml:space="preserve">
+    <value>SSF Ruthless Allflame</value>
   </data>
   <data name="Text_7296e5b27d37" xml:space="preserve">
     <value>{0} is no longer there.</value>
@@ -5574,6 +6009,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_7396f3b0b843" xml:space="preserve">
     <value>Replaces Play with Control, and adds Versions, performance and server timings.</value>
+  </data>
+  <data name="Text_73af0242dad4" xml:space="preserve">
+    <value>Drops and works: takes one explicit modifier (prefix or suffix) of a magic or rare item into a Charged Forbidden Orb of Siphoning, which replaces a chosen explicit modifier of another magic or rare item. Siphon Orb by mrnamwen as this mod's own orb, beside siphon-orb. Turned off, the orbs stay and nothing is spent.</value>
   </data>
   <data name="Text_73b6e48a1b55" xml:space="preserve">
     <value>Later</value>
@@ -5743,11 +6181,17 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_7743ce348d92" xml:space="preserve">
     <value>draft</value>
   </data>
+  <data name="Text_7751955d5420" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning monster rarities</value>
+  </data>
   <data name="Text_775530099b57" xml:space="preserve">
     <value>LocalExile now uses Path of Exile {0}. When you can, move to it: versions for {1} won't be offered after 3.30 comes out.</value>
   </data>
   <data name="Text_777a88e600e2" xml:space="preserve">
     <value>Requested build</value>
+  </data>
+  <data name="Text_77969e017152" xml:space="preserve">
+    <value>SSF Allflame</value>
   </data>
   <data name="Text_779a193c6fad" xml:space="preserve">
     <value>Waypoint cannot write to {0}: {1}</value>
@@ -5760,6 +6204,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_77dc2a655f8e" xml:space="preserve">
     <value>Flower</value>
+  </data>
+  <data name="Text_77edcf4e525d" xml:space="preserve">
+    <value>Allow Cross-Item-Class Imbuing</value>
   </data>
   <data name="Text_77f818c944f1" xml:space="preserve">
     <value>Open both folders</value>
@@ -5938,6 +6385,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_7b76625dcf1e" xml:space="preserve">
     <value>{0} is copied.</value>
   </data>
+  <data name="Text_7b7914b171ea" xml:space="preserve">
+    <value>SSF Hardcore</value>
+  </data>
   <data name="Text_7ba0dfac7b4a" xml:space="preserve">
     <value>Waiting for the Steam sign-in …</value>
   </data>
@@ -5952,6 +6402,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_7bdbd5cae518" xml:space="preserve">
     <value>Heist Cache</value>
+  </data>
+  <data name="Text_7beb25a9948c" xml:space="preserve">
+    <value>Necropolis Orb</value>
   </data>
   <data name="Text_7bf6ecedbcdb" xml:space="preserve">
     <value>Lab layout</value>
@@ -6067,6 +6520,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_7e7214cd5b49" xml:space="preserve">
     <value>installing …</value>
   </data>
+  <data name="Text_7e85a5d7e379" xml:space="preserve">
+    <value>Auto Identify</value>
+  </data>
   <data name="Text_7e9975b1f2e4" xml:space="preserve">
     <value>Flag appearance saved in Waypoint. LocalExile was not changed.</value>
   </data>
@@ -6166,6 +6622,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8042721ff5f2" xml:space="preserve">
     <value>This release does not declare compatibility with downloadable mods. Use a current source checkout to install or update mods.</value>
   </data>
+  <data name="Text_806a49a27afd" xml:space="preserve">
+    <value>Unique modifiers (Mods Ids) the orb never takes or implants. By default the ones the server does not run, the technical ones (sockets, indexes, passive trees), the nearby auras and the partly working ones.</value>
+  </data>
   <data name="Text_8080d0a3e03b" xml:space="preserve">
     <value>Empty: Documents\My Games\Path of Exile\LocalExile.</value>
   </data>
@@ -6178,8 +6637,14 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_808fc010f815" xml:space="preserve">
     <value>{0}: {1} at backup</value>
   </data>
+  <data name="Text_8094c07a58ad" xml:space="preserve">
+    <value>An addition by this mod's author, not Affliction's rule. On: a dropped charm is magic with one or two modifiers (one prefix and/or one suffix). Off: one modifier, as in Affliction and the server's own charm rule. Charms already found keep theirs.</value>
+  </data>
   <data name="Text_809765cacb05" xml:space="preserve">
     <value>This league needs this mod. LocalExile does not load the league while the mod is not installed or is turned off. Untick it to take it off the list.</value>
+  </data>
+  <data name="Text_80aad27e1a37" xml:space="preserve">
+    <value>Guaranteed Coffin from Map/Act Bosses</value>
   </data>
   <data name="Text_80d16534322e" xml:space="preserve">
     <value>BuildMod completed.</value>
@@ -6195,6 +6660,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_810f5015c640" xml:space="preserve">
     <value>Shrine encounters and their buffs.</value>
+  </data>
+  <data name="Text_8110c755a013" xml:space="preserve">
+    <value>Also pick up the other fragments: Sacrifice and Mortal fragments, Shaper, Elder and Uber Elder fragments, Yriel's Key, crests, emblems, Breachstones, Maven and other invitations, Reliquary Keys, Allflame Embers and Echoes.</value>
   </data>
   <data name="Text_81319fb532ca" xml:space="preserve">
     <value>Your local account</value>
@@ -6394,8 +6862,14 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_853c6a3cc7ff" xml:space="preserve">
     <value>Update and restart</value>
   </data>
+  <data name="Text_85450aea2f77" xml:space="preserve">
+    <value>0: charms drop everywhere. 68 requires area level 68 or higher. A charm's modifier tiers follow its item level.</value>
+  </data>
   <data name="Text_8550dd056667" xml:space="preserve">
     <value>No release for Linux is published yet, so LocalExile is set up from its source code.</value>
+  </data>
+  <data name="Text_85844ae2a812" xml:space="preserve">
+    <value>Orb of Awakening</value>
   </data>
   <data name="Text_8590a0fa1259" xml:space="preserve">
     <value>{0} client found (only read):</value>
@@ -6417,6 +6891,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_8624ca0fcb3c" xml:space="preserve">
     <value>Brush</value>
+  </data>
+  <data name="Text_865c62766f6b" xml:space="preserve">
+    <value>Guarantee at least one Filled Coffin drops when slaying a map or act boss.</value>
   </data>
   <data name="Text_865fa5f68659" xml:space="preserve">
     <value>Settings not exposed to Waypoint</value>
@@ -6516,6 +6993,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_8876f4fff1c8" xml:space="preserve">
     <value>Map viewer</value>
+  </data>
+  <data name="Text_8876fd030af3" xml:space="preserve">
+    <value>Orb of Unique Siphoning</value>
   </data>
   <data name="Text_887d20992895" xml:space="preserve">
     <value>Theme red</value>
@@ -6646,6 +7126,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8aae8854ecda" xml:space="preserve">
     <value>Alert sounds are not available: {0}</value>
   </data>
+  <data name="Text_8ab7f9856f66" xml:space="preserve">
+    <value>HC Ruthless Allflame</value>
+  </data>
   <data name="Text_8ad2eaa716dc" xml:space="preserve">
     <value>The Game module is required for a playable league.</value>
   </data>
@@ -6745,6 +7228,12 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8c9e70a32535" xml:space="preserve">
     <value>Open lab layout</value>
   </data>
+  <data name="Text_8cca99b14074" xml:space="preserve">
+    <value>Crafting currencies that move, empower and add modifiers, among them unique items' modifiers, Necropolis, runesmithing and Scourge modifiers, and a Forbidden Orb of Siphoning beside Siphon Orb.</value>
+  </data>
+  <data name="Text_8ce42612009d" xml:space="preserve">
+    <value>0 keeps the game data's own floor (level 20). 68 requires area level 68 or higher. Its modifiers' tiers still follow the item level.</value>
+  </data>
   <data name="Text_8d099abe78af" xml:space="preserve">
     <value>When I close the window</value>
   </data>
@@ -6768,6 +7257,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_8d3a583f047c" xml:space="preserve">
     <value>Remove {0} from Browse? Mods installed from it stay installed.</value>
+  </data>
+  <data name="Text_8d4237838bc2" xml:space="preserve">
+    <value>Grant the five active Luminary small passives (+30% Mercenary and Minion maximum Life, +15% Mercenary and Minion Damage, +20% Link Skill Cast Speed, +25% Light Radius).</value>
   </data>
   <data name="Text_8d4aed67f128" xml:space="preserve">
     <value>Preparing {0} for LocalExile …</value>
@@ -6805,6 +7297,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8de4d4dac04c" xml:space="preserve">
     <value>gen 2</value>
   </data>
+  <data name="Text_8e0394c4f604" xml:space="preserve">
+    <value>Allow minimap teleport</value>
+  </data>
   <data name="Text_8e18a81993ce" xml:space="preserve">
     <value>client not running</value>
   </data>
@@ -6816,6 +7311,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_8e3cda3b4f8b" xml:space="preserve">
     <value>Local HEAD unavailable</value>
+  </data>
+  <data name="Text_8e4399cf425b" xml:space="preserve">
+    <value>Runesmithing enchantments (Mods Ids) the orb never adds. By default the ones the server does not run yet and the unverified ones.</value>
   </data>
   <data name="Text_8e5407e6fdc9" xml:space="preserve">
     <value>Rename a profile</value>
@@ -6858,6 +7356,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_8ef7823ca89b" xml:space="preserve">
     <value>Guided setup</value>
+  </data>
+  <data name="Text_8f025e854de5" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning</value>
   </data>
   <data name="Text_8f030bdb2aed" xml:space="preserve">
     <value>Close Waypoint when it is done.</value>
@@ -6943,6 +7444,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_9158396951bf" xml:space="preserve">
     <value>Same as Stop all: the game, the walk-map recorder, the servers and the account service.</value>
   </data>
+  <data name="Text_9181eb9207d3" xml:space="preserve">
+    <value>Rare items</value>
+  </data>
   <data name="Text_9189afb0e678" xml:space="preserve">
     <value>Delete {0} from the saved items?</value>
   </data>
@@ -6964,14 +7468,23 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_91ff287c9730" xml:space="preserve">
     <value>Tab layout</value>
   </data>
+  <data name="Text_9204c7264f2f" xml:space="preserve">
+    <value>That Which Was Taken drop weight</value>
+  </data>
   <data name="Text_9205e0dd7cb5" xml:space="preserve">
     <value>Delete the selected items (Delete key); Ctrl or Shift selects several</value>
+  </data>
+  <data name="Text_920e413c7d41" xml:space="preserve">
+    <value>Status</value>
   </data>
   <data name="Text_920e9e98bd8c" xml:space="preserve">
     <value>Choose a mode to manage its modules and availability. Each mode keeps its own characters and stash.</value>
   </data>
   <data name="Text_923f66176454" xml:space="preserve">
     <value>Downloading {0} … {1:N0} KB</value>
+  </data>
+  <data name="Text_92465fc2d5cf" xml:space="preserve">
+    <value>Prevents Top Tier Only and Max Roll rules from affecting Maps (/tto_maps).</value>
   </data>
   <data name="Text_92480377fedd" xml:space="preserve">
     <value>Share of ordinary gem experience from kills.</value>
@@ -7003,11 +7516,17 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_92d2f77408b3" xml:space="preserve">
     <value>Use Advanced mode</value>
   </data>
+  <data name="Text_92d61e482090" xml:space="preserve">
+    <value>Overlay UI toggle for running slash commands from Console/Help and triggering Save now or packet counter resets. This does not restrict built-in server chat commands.</value>
+  </data>
   <data name="Text_92ed295821cb" xml:space="preserve">
     <value>This game client is shared with other LocalExile copies: a switch changes theirs too.</value>
   </data>
   <data name="Text_92f0131f4770" xml:space="preserve">
     <value>Put every setting Waypoint edits back to its default?</value>
+  </data>
+  <data name="Text_92f1b6df02b9" xml:space="preserve">
+    <value>Vaal Gem Max</value>
   </data>
   <data name="Text_92f224a1cae1" xml:space="preserve">
     <value>Skipped LECE client half for {0}: Client folder is a link.</value>
@@ -7058,6 +7577,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_93827aab09d1" xml:space="preserve">
     <value>Play, mods, backups, accounts, logs, the console and tools.</value>
   </data>
+  <data name="Text_939fa70c675f" xml:space="preserve">
+    <value>Death Recap</value>
+  </data>
   <data name="Text_93adccb219af" xml:space="preserve">
     <value>LocalExile is still running</value>
   </data>
@@ -7069,6 +7591,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_93c6b664dce6" xml:space="preserve">
     <value>Browse…</value>
+  </data>
+  <data name="Text_93d7eaf205f2" xml:space="preserve">
+    <value>Sanctum</value>
   </data>
   <data name="Text_93f25877bb69" xml:space="preserve">
     <value>Settings unavailable before installation</value>
@@ -7115,8 +7640,14 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_94b04d14b4fa" xml:space="preserve">
     <value>Find automatically…</value>
   </data>
+  <data name="Text_94d1bf05d937" xml:space="preserve">
+    <value>Rune Orb: left out of the pool</value>
+  </data>
   <data name="Text_94e14eed87ef" xml:space="preserve">
     <value>client (pid {0}) closed</value>
+  </data>
+  <data name="Text_94ec0ea50d8d" xml:space="preserve">
+    <value>Plunder sunken treasures and harness the power of the Allflame. Solo Self-Found: no trading or parties.</value>
   </data>
   <data name="Text_94f14913db82" xml:space="preserve">
     <value>Close Path of Exile before changing LECE.</value>
@@ -7160,6 +7691,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_957d8780ca9b" xml:space="preserve">
     <value>The package version does not match the offer. Refresh and try again.</value>
   </data>
+  <data name="Text_95971523d400" xml:space="preserve">
+    <value>The modifier keeps the values it had (an empowered one stays empowered); off, they are rolled again in its range.</value>
+  </data>
   <data name="Text_95b3615267b8" xml:space="preserve">
     <value>Search saved items</value>
   </data>
@@ -7200,6 +7734,9 @@ Dependencies: {3}
 {4}
 {5}</value>
   </data>
+  <data name="Text_964bdef7b307" xml:space="preserve">
+    <value>Orb of Empowerment: reroll at the limit</value>
+  </data>
   <data name="Text_964cf7280ca9" xml:space="preserve">
     <value>Additional names to remove (comma separated)</value>
   </data>
@@ -7229,6 +7766,9 @@ Dependencies: {3}
   </data>
   <data name="Text_969ebdae3c68" xml:space="preserve">
     <value>Leave the servers and the game running</value>
+  </data>
+  <data name="Text_96a569317a7a" xml:space="preserve">
+    <value>Rune Orb drop chance</value>
   </data>
   <data name="Text_96acf3e37ff5" xml:space="preserve">
     <value>Discard the changes you have not saved?</value>
@@ -7269,6 +7809,9 @@ Dependencies: {3}
   <data name="Text_9753ec53268f" xml:space="preserve">
     <value>Check Python and Frida before enabling capture.</value>
   </data>
+  <data name="Text_975513c93515" xml:space="preserve">
+    <value>Require filter-visible IDs from the Loot Tools client for every merge, including automatic merges and chat commands.</value>
+  </data>
   <data name="Text_9773db12d339" xml:space="preserve">
     <value>{0} uncommitted change(s)</value>
   </data>
@@ -7289,6 +7832,9 @@ Dependencies: {3}
   </data>
   <data name="Text_97d4be896069" xml:space="preserve">
     <value>Conditions</value>
+  </data>
+  <data name="Text_980d11504f31" xml:space="preserve">
+    <value>Maximizes numeric stat rolls on Magic/Rare items dropped on the ground (/tto_drops_maxroll).</value>
   </data>
   <data name="Text_9814c443a469" xml:space="preserve">
     <value>Exit stops this checkout’s services before closing Waypoint. If the game is open, you can cancel or leave everything running.</value>
@@ -7341,6 +7887,9 @@ Dependencies: {3}
   <data name="Text_98c0ff8a2347" xml:space="preserve">
     <value>Mod settings</value>
   </data>
+  <data name="Text_98c45b80e5b4" xml:space="preserve">
+    <value>Orb of Empowerment: how much stronger</value>
+  </data>
   <data name="Text_98c6e5186bba" xml:space="preserve">
     <value>Offline catch-up simulation</value>
   </data>
@@ -7352,6 +7901,9 @@ Dependencies: {3}
   </data>
   <data name="Text_98d3dd871595" xml:space="preserve">
     <value>Latest {0}</value>
+  </data>
+  <data name="Text_98decedfd769" xml:space="preserve">
+    <value>On Drop Ground Loot</value>
   </data>
   <data name="Text_98f334a494f1" xml:space="preserve">
     <value>Give item needs the Waypoint Tools mod: it gives the item to the character in game. Install it from the official mods?</value>
@@ -7422,6 +7974,9 @@ Dependencies: {3}
   <data name="Text_9a71843838e4" xml:space="preserve">
     <value>Install the .NET 10 SDK for Windows x64 from Microsoft's download page, then Check again: Waypoint reads the PATH again, so it need not restart.</value>
   </data>
+  <data name="Text_9a7ff6fdb1bc" xml:space="preserve">
+    <value>Fragments and keys</value>
+  </data>
   <data name="Text_9a82f40e3cfb" xml:space="preserve">
     <value>that account name is taken</value>
   </data>
@@ -7433,6 +7988,9 @@ Dependencies: {3}
   </data>
   <data name="Text_9a939257dd1b" xml:space="preserve">
     <value>Add modifiers</value>
+  </data>
+  <data name="Text_9a9715b861a8" xml:space="preserve">
+    <value>Comma-separated account names allowed to use privileged overlay controls and cross-player snapshots (overlay UI filter only; does not restrict server chat). Leave blank to allow every account on a solo local server.</value>
   </data>
   <data name="Text_9aa6000ef944" xml:space="preserve">
     <value>Restore saves from {0:g}?
@@ -7660,6 +8218,15 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_9ee98bd65288" xml:space="preserve">
     <value>{0} is made for an isolated league, whose characters and rewards never reach Standard. It can't be turned on in a league that leads to Standard.</value>
   </data>
+  <data name="Text_9eee3475c918" xml:space="preserve">
+    <value>The jewel drops from monsters like any jewel unique: four random Wildwood charm modifiers, limited to 1. Off: it is encounter-only again, as in the game data.</value>
+  </data>
+  <data name="Text_9ef610d83ca7" xml:space="preserve">
+    <value>A stored prefix may replace a suffix (or a suffix a prefix) while the item stays within its prefix and suffix caps.</value>
+  </data>
+  <data name="Text_9f0600e5de05" xml:space="preserve">
+    <value>Ruthless Allflame</value>
+  </data>
   <data name="Text_9f088dbebd6c" xml:space="preserve">
     <value>Advanced</value>
   </data>
@@ -7701,6 +8268,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_9fd8a334357b" xml:space="preserve">
     <value>Base pack size: {0}–{1}</value>
+  </data>
+  <data name="Text_9fecb420d06a" xml:space="preserve">
+    <value>Plunder sunken treasures and harness the power of the Allflame. Ruthless: extreme item scarcity.</value>
   </data>
   <data name="Text_9fef61dcf9c8" xml:space="preserve">
     <value>Waiting for you to scan and approve …</value>
@@ -7798,6 +8368,12 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_a209514cda81" xml:space="preserve">
     <value>Delete this copy…</value>
   </data>
+  <data name="Text_a22fe62f20bf" xml:space="preserve">
+    <value>Hardcore Allflame</value>
+  </data>
+  <data name="Text_a230b466f7d6" xml:space="preserve">
+    <value>Exclude Maps</value>
+  </data>
   <data name="Text_a25890814951" xml:space="preserve">
     <value>Stop services before exiting</value>
   </data>
@@ -7812,6 +8388,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_a2b0e1cca90c" xml:space="preserve">
     <value>Reload this enabled mod and its dependents.</value>
+  </data>
+  <data name="Text_a2c7d9d08ef5" xml:space="preserve">
+    <value>Master switch to enable or disable the entire Top Tier Only mod (/tto_toggle).</value>
   </data>
   <data name="Text_a2ccd3ea028e" xml:space="preserve">
     <value>a link to another folder</value>
@@ -7852,8 +8431,14 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_a34d444917a5" xml:space="preserve">
     <value>{0} could not be read. Close the game and try again.</value>
   </data>
+  <data name="Text_a35765681b39" xml:space="preserve">
+    <value>An item with this many empowered modifiers (Exciting Items' count too) takes no more.</value>
+  </data>
   <data name="Text_a359209c9b61" xml:space="preserve">
     <value>Choose where to install LocalExile</value>
+  </data>
+  <data name="Text_a36b2a220cce" xml:space="preserve">
+    <value>Orb of Empowerment minimum area level</value>
   </data>
   <data name="Text_a37f0d9d865e" xml:space="preserve">
     <value>Capture is optional. Existing files are kept.</value>
@@ -7914,6 +8499,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_a46403b71ed5" xml:space="preserve">
     <value>Deleted {0} branch(es).</value>
+  </data>
+  <data name="Text_a4946de24b6e" xml:space="preserve">
+    <value>Pull, pick up and merge nearby loot with /loottools or use the optional LECE toolbar for filter-aware actions and quick filter reloads.</value>
   </data>
   <data name="Text_a495d2996fdf" xml:space="preserve">
     <value>Building the selected LocalExile solution.</value>
@@ -7978,6 +8566,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_a549da446e61" xml:space="preserve">
     <value>Create league</value>
   </data>
+  <data name="Text_a5711a549fa0" xml:space="preserve">
+    <value>That Which Was Taken</value>
+  </data>
   <data name="Text_a58b335cdd9f" xml:space="preserve">
     <value>Install the extraction dependency</value>
   </data>
@@ -7995,6 +8586,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_a5afdc83a791" xml:space="preserve">
     <value>Grant all 7 Luminary small passives (+30% Mercenary and Minion maximum Life, +45% Mercenary and Minion Damage, +20% Link Skill Cast Speed, +35% Light Radius).</value>
+  </data>
+  <data name="Text_a5b1719d85b6" xml:space="preserve">
+    <value>Extra implicits Exciting Items added count too.</value>
   </data>
   <data name="Text_a5cccbcead7d" xml:space="preserve">
     <value>Amber</value>
@@ -8038,6 +8632,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_a63d13fd9270" xml:space="preserve">
     <value>Deployed LECE client payload for {0}.</value>
   </data>
+  <data name="Text_a63d32aa5b9f" xml:space="preserve">
+    <value>Max Rolls</value>
+  </data>
   <data name="Text_a64988aa2c93" xml:space="preserve">
     <value>BRANCH</value>
   </data>
@@ -8076,6 +8673,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_a704d8d4a818" xml:space="preserve">
     <value>Account name</value>
+  </data>
+  <data name="Text_a709b1d3efa9" xml:space="preserve">
+    <value>Amulets</value>
   </data>
   <data name="Text_a70c8d2c85f4" xml:space="preserve">
     <value>Managed host bundle directory not found: '{0}'.</value>
@@ -8134,11 +8734,17 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_a7edf82e783a" xml:space="preserve">
     <value>Sound {0}</value>
   </data>
+  <data name="Text_a7ee0e757c44" xml:space="preserve">
+    <value>Sanity: only modifiers uniques of that kind of item have</value>
+  </data>
   <data name="Text_a80983dbe5df" xml:space="preserve">
     <value>Needs Gateway running, an enabled built mod, and a client in a playable area (Python + Frida).</value>
   </data>
   <data name="Text_a81c1cd77e8e" xml:space="preserve">
     <value>This folder shares the game client of another LocalExile folder: what changes there changes here.</value>
+  </data>
+  <data name="Text_a81da5143b75" xml:space="preserve">
+    <value>Wait before picking an item up, so you see it drop (label, beam, sound) first. Off picks up at once.</value>
   </data>
   <data name="Text_a8233259d1a0" xml:space="preserve">
     <value>Item level {0}</value>
@@ -8151,6 +8757,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_a89b896cdcfb" xml:space="preserve">
     <value>Lines containing this text (case ignored)</value>
+  </data>
+  <data name="Text_a8aefbf4fc38" xml:space="preserve">
+    <value>NoLimit: any modifier on any equipment where it does something, by its own weight</value>
   </data>
   <data name="Text_a8c6b33d9bb9" xml:space="preserve">
     <value>Use this client</value>
@@ -8215,6 +8824,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_aaa73ac77213" xml:space="preserve">
     <value>Snake</value>
   </data>
+  <data name="Text_aabff8b58455" xml:space="preserve">
+    <value>Phrecia</value>
+  </data>
   <data name="Text_aac89777241c" xml:space="preserve">
     <value>{0} is running; update when it is done.</value>
   </data>
@@ -8223,6 +8835,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_aaebb3beb0a2" xml:space="preserve">
     <value>Invalid module path.</value>
+  </data>
+  <data name="Text_aafc7b0e9b9e" xml:space="preserve">
+    <value>Weapons</value>
   </data>
   <data name="Text_aaffde82ab98" xml:space="preserve">
     <value>Start with an existing league, choose its mode, then give your custom league a name.</value>
@@ -8235,6 +8850,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_ab297e6421bb" xml:space="preserve">
     <value>Paste a Path of Building 3.29 export code, raw XML, or a pobb.in / poe.ninja / maxroll.gg link</value>
+  </data>
+  <data name="Text_ab3295eb20db" xml:space="preserve">
+    <value>Haunted modifiers (Mods Ids) the orb never adds. By default the ones the server does not run yet (all resistances, socket colour, resistances cannot be penetrated, Arcane Surge, accuracy per Dexterity) and two unverified ones (avoid ignite, avoid shock).</value>
   </data>
   <data name="Text_ab4657748d92" xml:space="preserve">
     <value>LocalExile needs these ports, and another program is listening on them. It may be a server from another LocalExile folder, or something else entirely. Waypoint can end it, or you can look at it first. A server gets the chance to save before it is ended; another program may lose unsaved work.</value>
@@ -8284,6 +8902,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_ac00cc972e64" xml:space="preserve">
     <value>{0}: the value does not match its declaration</value>
   </data>
+  <data name="Text_ac064df8bde5" xml:space="preserve">
+    <value>Scourge Orb: at the limit</value>
+  </data>
   <data name="Text_ac1488c5ec24" xml:space="preserve">
     <value>Backup &amp; create</value>
   </data>
@@ -8298,6 +8919,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_ac287aa6c2e5" xml:space="preserve">
     <value>Things to do in town</value>
+  </data>
+  <data name="Text_ac35b037e318" xml:space="preserve">
+    <value>Base Item Percentile</value>
   </data>
   <data name="Text_ac4f361600ac" xml:space="preserve">
     <value>Waypoint could not read the version of the copy in {0}.</value>
@@ -8319,6 +8943,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_acdf0279481b" xml:space="preserve">
     <value>Check your workspace in Settings before importing into a character.</value>
+  </data>
+  <data name="Text_acf4224fe3b7" xml:space="preserve">
+    <value>Crafting Bench</value>
   </data>
   <data name="Text_ad050d3449ef" xml:space="preserve">
     <value>Tracked files modified</value>
@@ -8346,6 +8973,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_ad6e2a06e006" xml:space="preserve">
     <value>Starting flag</value>
+  </data>
+  <data name="Text_ad8878cc2cd0" xml:space="preserve">
+    <value>Passive Loadouts</value>
   </data>
   <data name="Text_ad909a80eb9a" xml:space="preserve">
     <value>No open pull requests.</value>
@@ -8475,6 +9105,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_b006f64653aa" xml:space="preserve">
     <value>Import local zip…</value>
   </data>
+  <data name="Text_b0091a2b9dfe" xml:space="preserve">
+    <value>Monster AI timing</value>
+  </data>
   <data name="Text_b0091e7175aa" xml:space="preserve">
     <value>Multiplies the gold an order pays.</value>
   </data>
@@ -8489,6 +9122,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_b02009e44201" xml:space="preserve">
     <value>Not declared</value>
+  </data>
+  <data name="Text_b026626ae1b2" xml:space="preserve">
+    <value>Quivers</value>
   </data>
   <data name="Text_b02714ee3224" xml:space="preserve">
     <value>Eligible Monster Rarities</value>
@@ -8679,6 +9315,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_b41ab46bc5b4" xml:space="preserve">
     <value>Off by default. Loads client-side LECE overlays and plugins for PoE 3.29.3c/3.29.3d without modifying stock Game.exe or game archives.</value>
   </data>
+  <data name="Text_b431c6a393cd" xml:space="preserve">
+    <value>Completes the Normal, Cruel and Merciless Trials of Ascendancy, synchronizes Labyrinth quest tracker and league trial flags, and awards those Labyrinths' ascendancy points (6 points) on first login. The ascendancy class is still chosen in a Labyrinth.</value>
+  </data>
   <data name="Text_b43c089ad433" xml:space="preserve">
     <value>LocalExile {0} could not be found among the releases.</value>
   </data>
@@ -8705,6 +9344,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_b4ac6880ab69" xml:space="preserve">
     <value>The IP or host name of the chat server.</value>
+  </data>
+  <data name="Text_b4b76bfbcecb" xml:space="preserve">
+    <value>Orb of Unique Siphoning minimum area level</value>
   </data>
   <data name="Text_b4bb971e7efe" xml:space="preserve">
     <value>Adds the servers, branches and pull requests, backups, performance, logs and the console. Waypoint then never updates LocalExile by itself.</value>
@@ -8757,6 +9399,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_b63f1f48f79d" xml:space="preserve">
     <value>60 min</value>
   </data>
+  <data name="Text_b63f2d60d4b9" xml:space="preserve">
+    <value>Drops and works: takes one explicit modifier of a unique item (it leaves the unique) into a Charged Orb of Unique Siphoning, which adds it to a magic or rare item as an explicit. The modifier keeps its values. It is neither a prefix nor a suffix, so the item's affixes stay free.</value>
+  </data>
   <data name="Text_b63f548e775a" xml:space="preserve">
     <value>Once the new copy has worked for you, Waypoint will ask before deleting the old one.</value>
   </data>
@@ -8765,6 +9410,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_b6578325df01" xml:space="preserve">
     <value>How mod changes work</value>
+  </data>
+  <data name="Text_b6585392c740" xml:space="preserve">
+    <value>HC SSF R Allflame</value>
   </data>
   <data name="Text_b65ffe0cec61" xml:space="preserve">
     <value>Portal</value>
@@ -8798,6 +9446,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_b6e2f62d6ea6" xml:space="preserve">
     <value>Where should Waypoint keep its files?</value>
+  </data>
+  <data name="Text_b713ed1c3da4" xml:space="preserve">
+    <value>Show Hideout Coffin Widget</value>
   </data>
   <data name="Text_b7149c86d85e" xml:space="preserve">
     <value>Turned-off leagues and modes ({0})</value>
@@ -8919,6 +9570,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_b8f6fa5921eb" xml:space="preserve">
     <value>Give item needs Frida, a tool that talks to the running game. Waypoint can install it into this LocalExile folder. It takes about 180 MB, and some antivirus programs flag it.</value>
   </data>
+  <data name="Text_b8f7c363043d" xml:space="preserve">
+    <value>Plunder sunken treasures and harness the power of the Allflame.</value>
+  </data>
   <data name="Text_b8f92dd32433" xml:space="preserve">
     <value>Create the league "{0}" in {1} mode? {2} Existing leagues and saves are preserved.</value>
   </data>
@@ -8939,6 +9593,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_b9957b371d80" xml:space="preserve">
     <value>Selecting local gateway</value>
+  </data>
+  <data name="Text_b9a23dd2480b" xml:space="preserve">
+    <value>Reroll one Scourge modifier</value>
   </data>
   <data name="Text_b9bd06a6286b" xml:space="preserve">
     <value>install Node.js, then: cd Tools\ooz; npm install</value>
@@ -9000,6 +9657,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_baaf468928e9" xml:space="preserve">
     <value>Check the server ports</value>
   </data>
+  <data name="Text_bab4c75d0722" xml:space="preserve">
+    <value>Rings</value>
+  </data>
   <data name="Text_bac82328e0cd" xml:space="preserve">
     <value>This module combination is not defined for this league and mode. Unknown combinations are blocked.</value>
   </data>
@@ -9045,6 +9705,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_bb839f09f727" xml:space="preserve">
     <value>Deposit All</value>
   </data>
+  <data name="Text_bb9d2b720432" xml:space="preserve">
+    <value>Orb of Awakening: rarer uniques come up less</value>
+  </data>
   <data name="Text_bbab9192a19e" xml:space="preserve">
     <value>Settings could not be loaded</value>
   </data>
@@ -9059,6 +9722,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_bbdc5622633e" xml:space="preserve">
     <value>Everything is in place. Press Play in Waypoint to start the servers and the game.</value>
+  </data>
+  <data name="Text_bbe13c7cbfb7" xml:space="preserve">
+    <value>Allow character edits</value>
   </data>
   <data name="Text_bbe8574175ab" xml:space="preserve">
     <value>Stopping…</value>
@@ -9084,6 +9750,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_bc4c25e7fa02" xml:space="preserve">
     <value>Minimap icon and beam</value>
   </data>
+  <data name="Text_bc4c9c3db99d" xml:space="preserve">
+    <value>A Path of Exile 2 style Death Summary for PoE1: after you die, see how much damage you took and how fast, each damage type taken and mitigated with paired DoTs, numbered scrollable attackers, active ailments and debuffs, and the killing blow. Alt+D toggles the panel (LECE); /recap prints it in chat. Lightweight and tested on a live client for performance checks.</value>
+  </data>
   <data name="Text_bc5cf0efe679" xml:space="preserve">
     <value>network mode Predictive</value>
   </data>
@@ -9105,6 +9774,12 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_bca5f64eb6ea" xml:space="preserve">
     <value>Pull request #{0}</value>
   </data>
+  <data name="Text_bcb29a2d0427" xml:space="preserve">
+    <value>Forbidden Orb of Siphoning drop sources</value>
+  </data>
+  <data name="Text_bd0a6d79fcb3" xml:space="preserve">
+    <value>Charms with up to two modifiers (mod addition)</value>
+  </data>
   <data name="Text_bd12187abc3e" xml:space="preserve">
     <value>Remove the old one later</value>
   </data>
@@ -9113,6 +9788,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_bd19f1c3f750" xml:space="preserve">
     <value>Game settings profile</value>
+  </data>
+  <data name="Text_bd2456c0c6c8" xml:space="preserve">
+    <value>Adds an opt-in Skip Campaign toggle to character creation (with LECE) and /skipcampaign fallback so eligible characters start directly in Karui Shores with campaign quest flags, Pantheon gods, Lilly Roth unlocks, passive and refund books, Kitava penalties, waypoints, refund points, and ascendancy trials applied.</value>
   </data>
   <data name="Text_bd32489f9253" xml:space="preserve">
     <value>Player social features, including parties and friends.</value>
@@ -9180,6 +9858,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_bea0d2e14dfa" xml:space="preserve">
     <value>Wall seconds before unattended control returns to ordinary AI.</value>
   </data>
+  <data name="Text_bea6deeb1782" xml:space="preserve">
+    <value>Overlay UI toggle for Character tab level, gold, passive refund points, and stat refresh controls. This is not server-wide access control.</value>
+  </data>
   <data name="Text_beb8194bc458" xml:space="preserve">
     <value>Move to</value>
   </data>
@@ -9209,6 +9890,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_bf364a87ff5b" xml:space="preserve">
     <value>Maximum mana gained each time the player chooses mana.</value>
+  </data>
+  <data name="Text_bf46505e8162" xml:space="preserve">
+    <value>Orbs of Siphoning drop in the world, in the currency pool, as Siphon Orb has them.</value>
   </data>
   <data name="Text_bf6124f24491" xml:space="preserve">
     <value>Strictness</value>
@@ -9242,6 +9926,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_c032d8c45d13" xml:space="preserve">
     <value>Choose installation</value>
+  </data>
+  <data name="Text_c0421deed267" xml:space="preserve">
+    <value>SSF Standard</value>
   </data>
   <data name="Text_c04278c627e5" xml:space="preserve">
     <value>Press Stop playing, then switch.</value>
@@ -9384,6 +10071,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_c2ce3224739f" xml:space="preserve">
     <value>{0}: {1}. Show service details.</value>
   </data>
+  <data name="Text_c2da45688271" xml:space="preserve">
+    <value>Orb of Unique Siphoning drop chance</value>
+  </data>
   <data name="Text_c2e0c347e274" xml:space="preserve">
     <value>league</value>
   </data>
@@ -9404,6 +10094,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_c34b0f2c4589" xml:space="preserve">
     <value>Silver cache</value>
+  </data>
+  <data name="Text_c3594092faf5" xml:space="preserve">
+    <value>Top Tier Only</value>
   </data>
   <data name="Text_c35c701a7673" xml:space="preserve">
     <value>One icon, wherever this module appears in Waypoint.</value>
@@ -9459,6 +10152,9 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_c4f598c6c316" xml:space="preserve">
     <value>2 of 2 · Modules and review</value>
   </data>
+  <data name="Text_c4f7a200b0da" xml:space="preserve">
+    <value>Replace one extra implicit</value>
+  </data>
   <data name="Text_c4fd0e46ae2d" xml:space="preserve">
     <value>Left out, this game does not have them: {0}</value>
   </data>
@@ -9492,6 +10188,12 @@ Waypoint will create a save backup first, then create the character with all imp
   <data name="Text_c587c2601ccf" xml:space="preserve">
     <value>Vision</value>
   </data>
+  <data name="Text_c5a7ade29a6e" xml:space="preserve">
+    <value>Orb of Empowerment: works on</value>
+  </data>
+  <data name="Text_c5b3f4711eeb" xml:space="preserve">
+    <value>Force Max Level +1 (Level 21)</value>
+  </data>
   <data name="Text_c5bb39f523b4" xml:space="preserve">
     <value>Installing Frida …</value>
   </data>
@@ -9509,6 +10211,9 @@ Waypoint will create a save backup first, then create the character with all imp
   </data>
   <data name="Text_c64f7b6b537a" xml:space="preserve">
     <value>Minimum passive refund points granted to skipped characters on first login.</value>
+  </data>
+  <data name="Text_c650c67a222f" xml:space="preserve">
+    <value>Allow permanent mercenaries to equip identified unique body armour. Existing armour stays active when disabled. Use /merc326 equip without LECE or while you have a temporary recruit.</value>
   </data>
   <data name="Text_c651e0a3c2c6" xml:space="preserve">
     <value>Best tier only</value>
@@ -9588,6 +10293,9 @@ Last reported Gateway event. Open Gateway output for details.</value>
   </data>
   <data name="Text_c7c78e5406ce" xml:space="preserve">
     <value>Use separate game settings…</value>
+  </data>
+  <data name="Text_c7d39a39bab0" xml:space="preserve">
+    <value>Necropolis Orb minimum area level</value>
   </data>
   <data name="Text_c7e19845a7df" xml:space="preserve">
     <value>This client is from Steam, and this LocalExile is too old to run it. Update LocalExile first, or choose a standalone client.</value>
@@ -9682,6 +10390,9 @@ Last reported Gateway event. Open Gateway output for details.</value>
   <data name="Text_c9665c96a867" xml:space="preserve">
     <value>Lime</value>
   </data>
+  <data name="Text_c96f66ca6398" xml:space="preserve">
+    <value>Forces currency orbs (Alchemy, Alteration, Transmutation, Chaos, Regal, Exalted, etc.) on Magic/Rare items to roll the highest possible modifier tier allowed by the Item Level (/tto_items).</value>
+  </data>
   <data name="Text_c9aea31b5411" xml:space="preserve">
     <value>This league has custom code or no reusable source template. It cannot be safely copied.</value>
   </data>
@@ -9706,6 +10417,9 @@ Last reported Gateway event. Open Gateway output for details.</value>
   <data name="Text_c9efab217fdd" xml:space="preserve">
     <value>{0} could not be downloaded from GitHub; try again later.</value>
   </data>
+  <data name="Text_c9f69bc8c283" xml:space="preserve">
+    <value>Body armours</value>
+  </data>
   <data name="Text_ca0a76c99b1e" xml:space="preserve">
     <value>Setup installs a new copy of LocalExile from its source code. What should happen to the one you have now?</value>
   </data>
@@ -9717,6 +10431,9 @@ Last reported Gateway event. Open Gateway output for details.</value>
   </data>
   <data name="Text_ca4e5268289a" xml:space="preserve">
     <value>{0} backups for {1}</value>
+  </data>
+  <data name="Text_ca60a187a854" xml:space="preserve">
+    <value>Plunder sunken treasures and harness the power of the Allflame. Ruthless: extreme item scarcity. Solo Self-Found.</value>
   </data>
   <data name="Text_ca6482a42bab" xml:space="preserve">
     <value>Explosion</value>
@@ -9734,6 +10451,9 @@ Client: {2}</value>
   </data>
   <data name="Text_ca895d35b3b0" xml:space="preserve">
     <value>{0:0.#} GB free on this drive; LocalExile with its client needs about {1:0} GB.</value>
+  </data>
+  <data name="Text_cae662172fd4" xml:space="preserve">
+    <value>base</value>
   </data>
   <data name="Text_cae7d57bc067" xml:space="preserve">
     <value>Stop</value>
@@ -9797,6 +10517,9 @@ Client: {2}</value>
   </data>
   <data name="Text_cc2162d992f4" xml:space="preserve">
     <value>The client changed during preparation. Close its official launcher and try again.</value>
+  </data>
+  <data name="Text_cc46dee328ee" xml:space="preserve">
+    <value>Multiplier for the per-monster Igneous and Crystalline Geode drop chance from Crucible monsters in maps (area level 68+). Item quantity also applies. 0 disables geode drops.</value>
   </data>
   <data name="Text_cc490cdeff7b" xml:space="preserve">
     <value>Dependencies completed.</value>
@@ -9915,6 +10638,9 @@ Client: {2}</value>
   <data name="Text_cebea94648e1" xml:space="preserve">
     <value>Gauntlets and puzzles</value>
   </data>
+  <data name="Text_cec08e5daf3a" xml:space="preserve">
+    <value>Classic: a modifier goes only on the kind of item it comes from (any weapon for a weapon's, belts for a belt's ...)</value>
+  </data>
   <data name="Text_cec3a9b89b2e" xml:space="preserve">
     <value>Data</value>
   </data>
@@ -9960,8 +10686,14 @@ Client: {2}</value>
   <data name="Text_cfa63e97e7e5" xml:space="preserve">
     <value>Enable mod</value>
   </data>
+  <data name="Text_cfaf4e935ebf" xml:space="preserve">
+    <value>Adds Orb of Siphoning and Charged Orb of Siphoning custom currencies with a native Recombinator-style modifier picker UI to steal an explicit modifier from one Magic or Rare item and imbue it onto another.</value>
+  </data>
   <data name="Text_cfc1d283500c" xml:space="preserve">
     <value>kept, {0:0.#} GB</value>
+  </data>
+  <data name="Text_cfd1c3e31c2e" xml:space="preserve">
+    <value>Orb of Unique Siphoning: items that can take a unique modifier</value>
   </data>
   <data name="Text_cfdbaf444ec1" xml:space="preserve">
     <value>The official Path of Exile league whose prices every other league here trades at, Hardcore among them.</value>
@@ -10020,11 +10752,17 @@ Client: {2}</value>
   <data name="Text_d16948e73a68" xml:space="preserve">
     <value>Not checked</value>
   </data>
+  <data name="Text_d17849e1864b" xml:space="preserve">
+    <value>Counts outgoing server-to-client opcodes while at least one overlay client is connected.</value>
+  </data>
   <data name="Text_d17cf3164169" xml:space="preserve">
     <value>Use a LocalExile folder I already have</value>
   </data>
   <data name="Text_d198ed30d09b" xml:space="preserve">
     <value>Imprint</value>
+  </data>
+  <data name="Text_d19c7cb315f1" xml:space="preserve">
+    <value>When enabled, requires at least one living character in the exact same league (respecting SSF and Hardcore death isolation) at or above the completion level, in Karui Shores, or in endgame maps (MapWorlds*).</value>
   </data>
   <data name="Text_d1a0b329a72b" xml:space="preserve">
     <value>Add item</value>
@@ -10062,6 +10800,9 @@ Client: {2}</value>
   <data name="Text_d22e9e7b8580" xml:space="preserve">
     <value>Not built</value>
   </data>
+  <data name="Text_d2300d50db3c" xml:space="preserve">
+    <value>Log Necropolis catalog loads and coffin drops to the Gateway console.</value>
+  </data>
   <data name="Text_d239f70bf53f" xml:space="preserve">
     <value>Checking capture dependencies</value>
   </data>
@@ -10074,6 +10815,9 @@ Client: {2}</value>
   <data name="Text_d25b4f9d54c0" xml:space="preserve">
     <value>Uniques</value>
   </data>
+  <data name="Text_d28667d78ece" xml:space="preserve">
+    <value>Orb of Awakening drop chance</value>
+  </data>
   <data name="Text_d28ba9543395" xml:space="preserve">
     <value>ProxyVersionDll mode requires a valid ProxyVersionDllSourcePath.</value>
   </data>
@@ -10082,6 +10826,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d2b98fb53714" xml:space="preserve">
     <value>Travel</value>
+  </data>
+  <data name="Text_d2eb642e6489" xml:space="preserve">
+    <value>Ruthless: extreme item scarcity. Solo Self-Found. A character killed moves to SSF Ruthless.</value>
   </data>
   <data name="Text_d31a3f2d75d3" xml:space="preserve">
     <value>When true, Empty Orbs of Siphoning enter LocalExile's natural currency drop pool via DropDataProvider overlays.</value>
@@ -10116,6 +10863,9 @@ Client: {2}</value>
   <data name="Text_d36be6494248" xml:space="preserve">
     <value>queued</value>
   </data>
+  <data name="Text_d37e8c2c790f" xml:space="preserve">
+    <value>How often the server sends authoritative position and character sync ticks to connected overlay clients.</value>
+  </data>
   <data name="Text_d3b65b039981" xml:space="preserve">
     <value>{0} is not built yet: start the servers once (live.ps1 builds it)</value>
   </data>
@@ -10124,6 +10874,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d3c3517c3d57" xml:space="preserve">
     <value>LocalExile {0} is already installed here.</value>
+  </data>
+  <data name="Text_d3cc06aec68c" xml:space="preserve">
+    <value>Scourge Orb: which modifiers</value>
   </data>
   <data name="Text_d3d8d0a92084" xml:space="preserve">
     <value>League settings</value>
@@ -10149,6 +10902,9 @@ Client: {2}</value>
   <data name="Text_d452583a74d0" xml:space="preserve">
     <value>Buttons</value>
   </data>
+  <data name="Text_d4528ea1685a" xml:space="preserve">
+    <value>How long after an item drops (or first comes within about a screen of you) it is picked up, in 0.5 s steps.</value>
+  </data>
   <data name="Text_d46497f64e95" xml:space="preserve">
     <value>Not switched: {0}</value>
   </data>
@@ -10170,6 +10926,9 @@ Client: {2}</value>
   <data name="Text_d4a9af8b6322" xml:space="preserve">
     <value>{0} imbued support(s) were left out: this save can't hold them until LocalExile has started once. Start it, stop it, then import again.</value>
   </data>
+  <data name="Text_d4ab13158e64" xml:space="preserve">
+    <value>Scale map mercenaries to player level</value>
+  </data>
   <data name="Text_d4ac58091b02" xml:space="preserve">
     <value>Grey</value>
   </data>
@@ -10190,6 +10949,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d505316d6f5f" xml:space="preserve">
     <value>Exit closes Waypoint completely. Servers and the game keep running either way.</value>
+  </data>
+  <data name="Text_d50f7d8768f4" xml:space="preserve">
+    <value>How many unique modifiers a magic or rare item can hold. They do not count as prefixes or suffixes.</value>
   </data>
   <data name="Text_d560cfcd35da" xml:space="preserve">
     <value>Simplified Chinese</value>
@@ -10257,14 +11019,14 @@ Client: {2}</value>
   <data name="Text_d6c2db9f9f44" xml:space="preserve">
     <value>Building and appearance</value>
   </data>
-  <data name="Text_d6cad96724fa" xml:space="preserve">
-    <value>Waypoint cannot move linked files or folders.</value>
-  </data>
   <data name="Text_d6d6be81ee89" xml:space="preserve">
     <value>{0} is up to date. Restart servers (or Play) builds it.</value>
   </data>
   <data name="Text_d6e2428f2f31" xml:space="preserve">
     <value>{0} gems</value>
+  </data>
+  <data name="Text_d6eaec65e742" xml:space="preserve">
+    <value>Gear</value>
   </data>
   <data name="Text_d6eafe823591" xml:space="preserve">
     <value>Download</value>
@@ -10298,6 +11060,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d762e323adff" xml:space="preserve">
     <value>Gameplay modules</value>
+  </data>
+  <data name="Text_d77b7eaf1151" xml:space="preserve">
+    <value>Orb of Awakening: extra implicits per item</value>
   </data>
   <data name="Text_d7967cfaaec9" xml:space="preserve">
     <value>Choose a new or empty folder, or a release you already installed. Your game client is copied here too.</value>
@@ -10383,6 +11148,9 @@ Client: {2}</value>
   <data name="Text_d8fa281be888" xml:space="preserve">
     <value>Levels per rank</value>
   </data>
+  <data name="Text_d9010aef6d4d" xml:space="preserve">
+    <value>Drops and works: enchants a magic, rare or unique weapon with a random runesmithing enchantment of the Settlers league, replacing the one it had from this orb.</value>
+  </data>
   <data name="Text_d905a1b69dbd" xml:space="preserve">
     <value>Above item level</value>
   </data>
@@ -10412,6 +11180,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d958fa43d8ce" xml:space="preserve">
     <value>Not switched: no backup.</value>
+  </data>
+  <data name="Text_d96e71451f0f" xml:space="preserve">
+    <value>Scourge Orb drop chance</value>
   </data>
   <data name="Text_d9728860666f" xml:space="preserve">
     <value>Also pick up divination cards.</value>
@@ -10445,6 +11216,9 @@ Client: {2}</value>
 Dependencies: {2}
 {3}
 {4}</value>
+  </data>
+  <data name="Text_da64fd4c6663" xml:space="preserve">
+    <value>Ruthless: extreme item scarcity. A character killed moves to Ruthless.</value>
   </data>
   <data name="Text_da79ad6da3cf" xml:space="preserve">
     <value>Rogue exile</value>
@@ -10502,6 +11276,9 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_db4cea7c5a2c" xml:space="preserve">
     <value>Path of Exile, patched for the local servers</value>
   </data>
+  <data name="Text_db58922c2c0f" xml:space="preserve">
+    <value>SSF Hardcore Ruthless</value>
+  </data>
   <data name="Text_db6fbf13e454" xml:space="preserve">
     <value>Portable</value>
   </data>
@@ -10510,6 +11287,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_db9a4c7d4c19" xml:space="preserve">
     <value>CPU</value>
+  </data>
+  <data name="Text_dbadff6f3a45" xml:space="preserve">
+    <value>Maximizes newly observed crafted modifiers on the same bench item (/tto_bench).</value>
   </data>
   <data name="Text_dbb7746cb50c" xml:space="preserve">
     <value>Build cannot be imported</value>
@@ -10528,6 +11308,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_dc0a0a26052e" xml:space="preserve">
     <value>Browse for a different location…</value>
+  </data>
+  <data name="Text_dc20b3d5d2cd" xml:space="preserve">
+    <value>Library</value>
   </data>
   <data name="Text_dc4341a35952" xml:space="preserve">
     <value>Adds Orb of Siphoning and Charged Orb of Siphoning custom currencies with a native Recombinator-style modifier picker UI (and /siphon chat fallback) to steal an explicit modifier from one Magic or Rare item and imbue it onto another.</value>
@@ -10589,6 +11372,9 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_dd0abeaace42" xml:space="preserve">
     <value>Crafted prefix</value>
   </data>
+  <data name="Text_dd0db4b4df47" xml:space="preserve">
+    <value>Classic: the league's modifiers for the item's kind, by the league's weights</value>
+  </data>
   <data name="Text_dd3db6ac0dfb" xml:space="preserve">
     <value>Add entry</value>
   </data>
@@ -10597,6 +11383,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_bb2849d48097" xml:space="preserve">
     <value>Uninstall {0}? Waypoint keeps your settings and archives removed files in {1}.</value>
+  </data>
+  <data name="Text_dd481b1f4bc5" xml:space="preserve">
+    <value>Allow world travel and quest actions</value>
   </data>
   <data name="Text_dd543c81626e" xml:space="preserve">
     <value>Frida is optional; its game-control features are not supported on Linux yet.</value>
@@ -10610,8 +11399,14 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_dd78b6f9dc9e" xml:space="preserve">
     <value>Mode options: {0}</value>
   </data>
+  <data name="Text_dd8ac2b504dc" xml:space="preserve">
+    <value>Orb of Awakening: which modifiers</value>
+  </data>
   <data name="Text_ddbbe6445504" xml:space="preserve">
     <value>Fast-forwards {0} to LocalExile's; refused when it has commits of its own</value>
+  </data>
+  <data name="Text_ddbc21ff64fa" xml:space="preserve">
+    <value>NoLimit: a modifier goes on any equipment, except one that works only on its own item (local stats, sockets), which keeps to its kind</value>
   </data>
   <data name="Text_ddc95fd087c9" xml:space="preserve">
     <value>Prepare the existing client copy using LocalExile's Auth and Patch tools. Existing keys are retained. Missing keys and Game.patched.exe are created, and the copy's gateway list is set to localhost. Existing prepared executables are never overwritten.</value>
@@ -10953,11 +11748,17 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_e3e6dafb5393" xml:space="preserve">
     <value>The versions of the game this LocalExile holds: get one from Steam, keep several, switch between them</value>
   </data>
+  <data name="Text_e3eb3e0b471d" xml:space="preserve">
+    <value>Both keep the league's tiers by item level (tier 1 from 1, tier 2 from 45, tiers 3 and 4 from 68).</value>
+  </data>
   <data name="Text_e3ebaa16dd9d" xml:space="preserve">
     <value>Not found</value>
   </data>
   <data name="Text_e3f02e617e2c" xml:space="preserve">
     <value>3–32 letters, digits, underscores or hyphens.</value>
+  </data>
+  <data name="Text_e3fe35ff9f58" xml:space="preserve">
+    <value>Minimum passive refund points ensured for skipped characters on first login.</value>
   </data>
   <data name="Text_e40f307a9136" xml:space="preserve">
     <value>HEAD matches latest upstream</value>
@@ -11027,6 +11828,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_e6128fcc2b1e" xml:space="preserve">
     <value>Use separate settings</value>
+  </data>
+  <data name="Text_e616a2301df6" xml:space="preserve">
+    <value>That Which Was Taken extra drop chance</value>
   </data>
   <data name="Text_e61ca9b03292" xml:space="preserve">
     <value>This release does not say which version of LocalExile's code it was built from, so Waypoint can't tell whether your characters fit it.</value>
@@ -11115,6 +11919,12 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_e813bed21649" xml:space="preserve">
     <value>Choose a client outside this LocalExile folder.</value>
   </data>
+  <data name="Text_e814cb5c8958" xml:space="preserve">
+    <value>Ruthless: extreme item scarcity.</value>
+  </data>
+  <data name="Text_e824a8d9932b" xml:space="preserve">
+    <value>The default game mode. Solo Self-Found: no trading or parties.</value>
+  </data>
   <data name="Text_e8353f44f2c9" xml:space="preserve">
     <value>shares another LocalExile folder's client</value>
   </data>
@@ -11145,6 +11955,9 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_e8af77073006" xml:space="preserve">
     <value>In place of her progression tabs</value>
   </data>
+  <data name="Text_e8be8aff7d00" xml:space="preserve">
+    <value>Dear ImGui and ImPlot in-game overlay and shared Mod-Tab Hub powered by LECE 1.5.0+ (DX12 and Vulkan). Includes live Status, Player, Entities, Mod Tabs, Console, Help command forms, World/Travel, Character tools, interactive server walkable Minimap with right-click teleport, Sync drift and Timing charts, Packet counters, Capture Checklist with click-through HUD strip, Log, and Settings. Insert toggles; /overlay prints a chat summary without LECE.</value>
+  </data>
   <data name="Text_e8c6f5fd769e" xml:space="preserve">
     <value>Moving this installation's saves aside; nothing is deleted.</value>
   </data>
@@ -11165,6 +11978,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_e945c22b369d" xml:space="preserve">
     <value>How long a quest takes, out of sight: a random time in this range.</value>
+  </data>
+  <data name="Text_e95294eeb9f3" xml:space="preserve">
+    <value>A Charged Orb used on an item with this many extra implicits replaces one of them (you choose).</value>
   </data>
   <data name="Text_e95bb222e07f" xml:space="preserve">
     <value>Cyan</value>
@@ -11213,6 +12029,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_e9e895e3c405" xml:space="preserve">
     <value>Enter a playable area for live controls, or stop Gateway to save enable choices.</value>
+  </data>
+  <data name="Text_e9f5a27fda50" xml:space="preserve">
+    <value>Orb of Awakening: works on</value>
   </data>
   <data name="Text_e9ff4eed6056" xml:space="preserve">
     <value>Parent league: {0}</value>
@@ -11313,6 +12132,9 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_eb8fbe66aae3" xml:space="preserve">
     <value>A death makes the bot retry the quest.</value>
   </data>
+  <data name="Text_eb9581bd5d90" xml:space="preserve">
+    <value>The orb may also choose a Scourge modifier (Scourge Orb's), not only an explicit one.</value>
+  </data>
   <data name="Text_eb9a7331b71c" xml:space="preserve">
     <value>Player bots</value>
   </data>
@@ -11373,6 +12195,9 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_ed1a5a81b812" xml:space="preserve">
     <value>Magic</value>
   </data>
+  <data name="Text_ed3ef38eda05" xml:space="preserve">
+    <value>Drops and works: empowers a random explicit modifier of a magic, rare or unique item, as Exciting Items does.</value>
+  </data>
   <data name="Text_ed4afa1606a0" xml:space="preserve">
     <value>Settings must be a JSON object.</value>
   </data>
@@ -11421,6 +12246,9 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_ee597f010c9c" xml:space="preserve">
     <value>{0} of {1} servers up</value>
   </data>
+  <data name="Text_ee732e1e691c" xml:space="preserve">
+    <value>Mod Base</value>
+  </data>
   <data name="Text_ee80fc3f5cc0" xml:space="preserve">
     <value>No save database exists yet. Create your first account to initialize LocalExile.</value>
   </data>
@@ -11444,6 +12272,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_eeb569895a88" xml:space="preserve">
     <value>That copy was set aside half-way to another version, so it is not whole and cannot be used.</value>
+  </data>
+  <data name="Text_eeccaefffaae" xml:space="preserve">
+    <value>Charm minimum area level</value>
   </data>
   <data name="Text_eecd85f698cf" xml:space="preserve">
     <value>Close the game and stop LocalExile services before changing player accounts.</value>
@@ -11528,6 +12359,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_f03cfd6cfde8" xml:space="preserve">
     <value>Refreshing remote branches</value>
+  </data>
+  <data name="Text_f043cc15523b" xml:space="preserve">
+    <value>Charm drop chance</value>
   </data>
   <data name="Text_f067a8bafce9" xml:space="preserve">
     <value>Mushroom</value>
@@ -11696,6 +12530,12 @@ The client must be a version this LocalExile runs. Or choose Game client in the 
   <data name="Text_f38938ee1db3" xml:space="preserve">
     <value>Changes affect every league using this module.</value>
   </data>
+  <data name="Text_f3d08b9489a1" xml:space="preserve">
+    <value>Orb of Empowerment: empowered modifiers per item</value>
+  </data>
+  <data name="Text_f3d2d264fea9" xml:space="preserve">
+    <value>Drops and works: adds a random haunted modifier of the Necropolis league to a magic or rare helmet, body armour, gloves or boots with a free prefix or suffix, like an Exalted Orb.</value>
+  </data>
   <data name="Text_f3ec74792130" xml:space="preserve">
     <value>Services remain stopped. A failed build preserves the save database.</value>
   </data>
@@ -11730,6 +12570,9 @@ Mods at backup: </value>
   <data name="Text_f4ba436410ce" xml:space="preserve">
     <value>Blight</value>
   </data>
+  <data name="Text_f4bb385af267" xml:space="preserve">
+    <value>A character killed in Hardcore is moved to Standard.</value>
+  </data>
   <data name="Text_f4bfa9a07c59" xml:space="preserve">
     <value>This installs the checkout's locked Node dependency in Tools/ooz using npm ci. It does not install software globally. Node.js must be installed first.</value>
   </data>
@@ -11757,8 +12600,14 @@ Mods at backup: </value>
   <data name="Text_f50927a27948" xml:space="preserve">
     <value>1.  Checks the tools LocalExile needs</value>
   </data>
+  <data name="Text_f50b809d0858" xml:space="preserve">
+    <value>Wildwood charms</value>
+  </data>
   <data name="Text_f50bc20748e3" xml:space="preserve">
     <value>Multiple Gateway watchers belong to this checkout.</value>
+  </data>
+  <data name="Text_f50c719354c9" xml:space="preserve">
+    <value>Standard League</value>
   </data>
   <data name="Text_f5387f9bb6ed" xml:space="preserve">
     <value>Kind</value>
@@ -11952,6 +12801,9 @@ Mods at backup: </value>
   <data name="Text_f97f4364e0c1" xml:space="preserve">
     <value>Stackable map fragments</value>
   </data>
+  <data name="Text_f9a20ff80d63" xml:space="preserve">
+    <value>Refuse (nothing is spent)</value>
+  </data>
   <data name="Text_f9a56c85fda5" xml:space="preserve">
     <value>Game status</value>
   </data>
@@ -12015,6 +12867,9 @@ Mods at backup: </value>
   <data name="Text_faa0f28e0c5b" xml:space="preserve">
     <value>Don't offer again</value>
   </data>
+  <data name="Text_faa14920b5d7" xml:space="preserve">
+    <value>Wild: any unique modifier, slot-bound ones only on their own kind of item</value>
+  </data>
   <data name="Text_faa6d163b29d" xml:space="preserve">
     <value>Color schemes, custom colors, reading fonts, text size and accessibility preferences.</value>
   </data>
@@ -12066,6 +12921,9 @@ Mods at backup: </value>
   <data name="Text_fb26532d9c38" xml:space="preserve">
     <value>Select the folder containing GameServer.slnx. The launcher keeps its own settings outside the repository.</value>
   </data>
+  <data name="Text_fb27a41f12a1" xml:space="preserve">
+    <value>When false (default), Charged Orbs can only imbue modifiers onto destination items with compatible item classes, domains, and tags. Enabling this bypasses class, domain and tag checks. Item level, modifier groups, crafting restrictions and affix limits still apply.</value>
+  </data>
   <data name="Text_fb29df05ab2c" xml:space="preserve">
     <value>Selected items</value>
   </data>
@@ -12074,6 +12932,9 @@ Mods at backup: </value>
   </data>
   <data name="Text_fb42d9b4075f" xml:space="preserve">
     <value>Upstream HEAD unavailable.</value>
+  </data>
+  <data name="Text_fb538f199129" xml:space="preserve">
+    <value>Easy mode: the orb also takes an item's own implicits (its base's, a unique's), not only extra ones.</value>
   </data>
   <data name="Text_fb5829adf0ff" xml:space="preserve">
     <value>Open current client</value>
@@ -12110,6 +12971,9 @@ Mods at backup: </value>
   </data>
   <data name="Text_fbcaf64adc92" xml:space="preserve">
     <value>We check the latest upstream commit and look in common local folders. You can always choose a different location. Your saved checkout stays selected.</value>
+  </data>
+  <data name="Text_fbda8fc9affb" xml:space="preserve">
+    <value>Orb of Unique Siphoning: where modifiers go</value>
   </data>
   <data name="Text_fbf247e43d37" xml:space="preserve">
     <value>Door</value>
@@ -12150,6 +13014,9 @@ Mods at backup: </value>
   <data name="Text_fca92520cdbe" xml:space="preserve">
     <value>In use: the standard folders, {0} and {1}</value>
   </data>
+  <data name="Text_fccddfc326a8" xml:space="preserve">
+    <value>Ursine, Lupine and Corvine Charms drop from monsters, chests and strongboxes: magic, one or two modifiers. They go in the Wildwood Primalist's Charm Sockets.</value>
+  </data>
   <data name="Text_fcd4fe1982a4" xml:space="preserve">
     <value>npm ci in this checkout's Tools/ooz directory</value>
   </data>
@@ -12176,6 +13043,9 @@ Mods at backup: </value>
   </data>
   <data name="Text_fd609750643a" xml:space="preserve">
     <value>at least 4 characters</value>
+  </data>
+  <data name="Text_fd6a285055fc" xml:space="preserve">
+    <value>Duration in seconds of the popup toast notification when auto-collecting a coffin (0.0 disables toasts). Synced with ImGui.</value>
   </data>
   <data name="Text_fd8223669ded" xml:space="preserve">
     <value>Warnings and errors from the import will appear here.</value>
@@ -12249,6 +13119,9 @@ Mods at backup: </value>
   <data name="Text_fef63c5ce56d" xml:space="preserve">
     <value>The release has its own characters. Yours stay here in Latest for when you switch back.</value>
   </data>
+  <data name="Text_fefa7d678ebd" xml:space="preserve">
+    <value>Plunder sunken treasures and harness the power of the Allflame. Ruthless: extreme item scarcity. Solo Self-Found. A character killed moves to SSF Ruthless Allflame.</value>
+  </data>
   <data name="Text_fefcc7a6858a" xml:space="preserve">
     <value>Installing Waypoint Tools …</value>
   </data>
@@ -12260,6 +13133,12 @@ Mods at backup: </value>
   </data>
   <data name="Text_ff6eed8b5074" xml:space="preserve">
     <value>(active)</value>
+  </data>
+  <data name="Text_ff72ae940d74" xml:space="preserve">
+    <value>Raise natural map encounters to your level if higher than the map level. Does not affect Warrants or force extra encounters.</value>
+  </data>
+  <data name="Text_ff75aaaa0e4d" xml:space="preserve">
+    <value>Multiplier applied to Weapon Passive Tree experience awarded by Crucible Forges. Magmatic Ore grants its stored amount.</value>
   </data>
   <data name="Text_ff783f45ecd6" xml:space="preserve">
     <value>Item crafter</value>
@@ -12285,5 +13164,11 @@ This replaces the saved choices only. Mod DLLs and saves are not restored. The c
   </data>
   <data name="Text_ffd7f7c8013d" xml:space="preserve">
     <value>{0} commit(s) ahead of LocalExile</value>
+  </data>
+  <data name="Text_d6cad96724fa" xml:space="preserve">
+    <value>Waypoint cannot move linked files or folders.</value>
+  </data>
+  <data name="Text_080600f319d5" xml:space="preserve">
+    <value>Unset WAYPOINT_DATA before changing the data directory. Current data folder: {0}</value>
   </data>
 </root>

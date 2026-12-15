@@ -36,7 +36,7 @@ public sealed partial class GameSystemsTab
         App.Instance.Resources[ModuleIcons.Resource(id)] = icon;
 #endif
     }
-    void FilterModules()
+    void FilterModules(bool refresh = false)
     {
         if (_catalog is null || _filteringModules || Busy) return;
         var matches = MatchingModules();
@@ -51,7 +51,7 @@ public sealed partial class GameSystemsTab
         _list.SelectedItem = next;
         _selectedRow = _selected = _list.SelectedItem; _selecting = false;
         UpdateModuleCount(matches.Length);
-        if (changed) RenderSelection();
+        if (changed || refresh) RenderSelection();
     }
     GameSystem[] MatchingModules()
     {
@@ -101,12 +101,12 @@ public sealed partial class GameSystemsTab
         if (used.Length > 0)
         {
             var names = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
-            foreach (var league in used.Take(5)) { var badge = Badge(league.Name); badge.Margin = new Thickness(0, 0, 6, 6); names.Children.Add(badge); }
+            foreach (var league in used.Take(5)) { var badge = Badge(league.DisplayName); badge.Margin = new Thickness(0, 0, 6, 6); names.Children.Add(badge); }
             usage.Children.Add(names);
             if (used.Length > 5)
             {
                 var all = new StackPanel { Margin = new Thickness(12, 6, 0, 0) };
-                foreach (var league in used.Skip(5)) { var name = Type(league.Name, 12, false, "Shell.TextSecondary"); name.Margin = new Thickness(0, 3, 0, 3); all.Children.Add(name); }
+                foreach (var league in used.Skip(5)) { var name = Type(league.DisplayName, 12, false, "Shell.TextSecondary"); name.Margin = new Thickness(0, 3, 0, 3); all.Children.Add(name); }
                 usage.Children.Add(new Expander { Header = L.Text("More league definitions ({0})", used.Length - 5), Content = all });
             }
         }

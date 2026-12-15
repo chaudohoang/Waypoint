@@ -58,6 +58,7 @@ public sealed record GameSystem(string Id, string Path, string Name, string Desc
         ["QuestObjects"] = "Interactive objects used in quests.",
         ["Ritual"] = "Ritual altars, encounters and rewards.",
         ["Ruthless"] = "Rules and shared settings for Ruthless mode.",
+        ["Sanctum"] = "Forbidden Sanctum rooms, relics and rewards.",
         ["Settlers"] = "Kingsmarch workers, mining, farming, shipments and map runners.",
         ["Shrines"] = "Shrine encounters and their buffs.",
         ["Social"] = "Player social features, including parties and friends.",
@@ -78,13 +79,21 @@ public sealed record GameLeague(string Name, string Folder, string[] BaseSystems
     public string[] Mods { get; init; } = [];
     /// <summary>Its modules.json and "mods" name one entry twice, as written: LocalExile does not load it.</summary>
     public bool Twice { get; init; }
+    // League names are also save keys. Use these properties only when presenting a definition.
+    public string DisplayName => Custom ? Name : LocalizeName(Name);
+    public string DisplayDescription => Custom || Description.StartsWith('#') ? Description : L.Text(Description);
+    // "Standard" also labels the launcher's data location and has a different translation there.
+    // Keep "Standard" in English while using the league-specific translation in non-English catalogs.
+    public static string LocalizeName(string name) =>
+        name == "Standard" ? (L.Text("Standard League") is var shown && shown == "Standard League" ? "Standard" : shown) : L.Text(name);
     public bool IsMain => !HasEntryOf && EntryOf.Length == 0;
     public override string ToString() => Name;
 }
 public sealed record GameLeagueCard(string Name, GameLeague[] Variants, bool Visible = true, bool IsFlag = true)
 {
     public GameLeague Primary => Variants.FirstOrDefault(l => l.Name.Equals(Name, StringComparison.OrdinalIgnoreCase)) ?? Variants[0];
-    public override string ToString() => Visible ? Name : L.Text("{0} (not shown)", Name);
+    public string DisplayName => Primary.Custom ? Name : GameLeague.LocalizeName(Name);
+    public override string ToString() => Visible ? DisplayName : L.Text("{0} (not shown)", DisplayName);
 }
 
 /// <summary>Read-only public manifests. No server assemblies are loaded. User overrides are planned against the reviewed file.</summary>
@@ -92,6 +101,10 @@ public sealed partial class GameSystems
 {
     public IReadOnlyList<GameSystem> Systems { get; }
     public IReadOnlyList<GameLeague> Leagues { get; }
+    public string ModuleDisplayName(string id) =>
+        Systems.FirstOrDefault(s => s.Id.Equals(id, StringComparison.OrdinalIgnoreCase))?.DisplayTitle ?? id;
+    public string LeagueDisplayName(string name) =>
+        Leagues.FirstOrDefault(l => l.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.DisplayName ?? name;
     readonly string[] _definitionOrder;
     readonly HashSet<string> _onMods;
     /// <summary>What each module and each mod that is on declares about the company it keeps (<see cref="Limits"/>), by id.</summary>

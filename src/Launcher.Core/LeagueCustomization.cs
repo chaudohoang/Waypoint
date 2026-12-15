@@ -154,7 +154,7 @@ public sealed partial class GameSystems
         if (!Rooted(league)) throw new InvalidOperationException(L.Text("This league has a missing or cyclic parent chain. Restore its definition before editing."));
         if (!forNewLeague && !Isolated(league) && paths.FirstOrDefault(IsolatedModule) is { } apart)
             throw new InvalidOperationException(L.Text("{0} is made for an isolated league, whose characters and rewards never reach Standard. It can't be turned on in a league that leads to Standard.",
-                Systems.FirstOrDefault(s => s.Path.Equals(apart, StringComparison.OrdinalIgnoreCase))?.Name ?? apart));
+                Systems.FirstOrDefault(s => s.Path.Equals(apart, StringComparison.OrdinalIgnoreCase))?.DisplayTitle ?? apart));
         // The rules of a game mode, where that mode does not fit. One this league already lists (a hand edit) stays until
         // its user unticks it, so that another change still saves; it is not turned on anew.
         if (paths.FirstOrDefault(p => !ModeFits(league, p, forNewLeague) && (forNewLeague || !league.Systems.Contains(p, StringComparer.OrdinalIgnoreCase))) is { } ofMode)
@@ -177,7 +177,7 @@ public sealed partial class GameSystems
                 // A mod of every league that is on: LocalExile loads it in every league.
                 if (module.Mod && _onMods.Contains(id) && !Systems.Any(s => s.Id.Equals(id, StringComparison.OrdinalIgnoreCase))) continue;
                 Visit(active.FirstOrDefault(s => s.Id.Equals(id, StringComparison.OrdinalIgnoreCase))
-                    ?? throw new InvalidOperationException(L.Text("{0} needs {1}. Enable the required module first.", module.Name, id)));
+                    ?? throw new InvalidOperationException(L.Text("{0} needs {1}. Enable the required module first.", module.DisplayTitle, ModuleDisplayName(id))));
             }
             visiting.Remove(module.Id); done.Add(module.Id);
         }
@@ -189,15 +189,14 @@ public sealed partial class GameSystems
     string? Clash(IEnumerable<string> paths)
     {
         string[] ids = [.. paths.Select(Id)];
-        string NameOf(string id) => Systems?.FirstOrDefault(s => s.Id.Equals(id, StringComparison.OrdinalIgnoreCase))?.Name ?? id;
         foreach (string id in ids)
         {
             if (!_limits.TryGetValue(id, out var own)) continue;
             if (own.Conflicts.FirstOrDefault(c => ids.Contains(c, StringComparer.OrdinalIgnoreCase)) is { } other)
-                return L.Text("{0} cannot run with {1}.", NameOf(id), NameOf(other));
+                return L.Text("{0} cannot run with {1}.", ModuleDisplayName(id), ModuleDisplayName(other));
             if (own.Only is { } only && ids.FirstOrDefault(i => !i.Equals(id, StringComparison.OrdinalIgnoreCase)
                 && !i.Equals("Game", StringComparison.OrdinalIgnoreCase) && !only.Contains(i, StringComparer.OrdinalIgnoreCase)) is { } extra)
-                return L.Text("{0} allows only the modules and mods it names, not {1}.", NameOf(id), NameOf(extra));
+                return L.Text("{0} allows only the modules and mods it names, not {1}.", ModuleDisplayName(id), ModuleDisplayName(extra));
         }
         return null;
     }
@@ -265,9 +264,9 @@ public sealed partial class GameSystems
     /// the refusal of <see cref="ValidateComposition"/>.</summary>
     public string ModeNote(string path)
     {
-        string name = Systems.FirstOrDefault(s => s.Path.Equals(path, StringComparison.OrdinalIgnoreCase))?.Name ?? path;
+        string name = Systems.FirstOrDefault(s => s.Path.Equals(path, StringComparison.OrdinalIgnoreCase))?.DisplayTitle ?? path;
         return ModeStarts(path) is { Count: > 0 } starts
-            ? L.Text("{0} holds the rules of a game mode. It can be turned on for a league made in Waypoint that starts from one of: {1}.", name, string.Join(", ", starts))
+            ? L.Text("{0} holds the rules of a game mode. It can be turned on for a league made in Waypoint that starts from one of: {1}.", name, string.Join(", ", starts.Select(LeagueDisplayName)))
             : L.Text("{0} holds the rules of a game mode, and goes with the leagues of that mode.", name);
     }
 

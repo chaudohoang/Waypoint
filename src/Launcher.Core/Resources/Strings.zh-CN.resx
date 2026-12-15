@@ -93,11 +93,17 @@
   <data name="Text_01bb939bdbc2" xml:space="preserve">
     <value>吞噬天地</value>
   </data>
+  <data name="Text_01bc4d1e27c3" xml:space="preserve">
+    <value>灾魇石最低区域等级</value>
+  </data>
   <data name="Text_01c618fd5db4" xml:space="preserve">
     <value>所选模块缺失。</value>
   </data>
   <data name="Text_01c89edb955c" xml:space="preserve">
     <value>未找到用于构建 Client/Mods/.merged-cache/ 的原始 Client/Bundles2 或 Client/Data 数据表。</value>
+  </data>
+  <data name="Text_01d0aece657c" xml:space="preserve">
+    <value>已被移入虚空的角色。</value>
   </data>
   <data name="Text_01d43e181229" xml:space="preserve">
     <value>它们安全地保留在原处：{0}。</value>
@@ -116,6 +122,9 @@
   </data>
   <data name="Text_020375d0e5c4" xml:space="preserve">
     <value>保存到游戏</value>
+  </data>
+  <data name="Text_02045e2f61bc" xml:space="preserve">
+    <value>让通货工艺或地面掉落物的词缀达到物品等级允许的最高阶。可分别为通货、地面掉落物、工艺台、传奇物品、固定词缀及圣玉和掉落装备的基础防御百分位设置满值，并排除地图。</value>
   </data>
   <data name="Text_020b463b53f2" xml:space="preserve">
     <value>旧的 LocalExile 已删除。你的旧存档仍在 {0} 中。</value>
@@ -171,7 +180,10 @@
     <value>Client/Game.exe：PathOfExile.exe（Steam 版为 PathOfExileSteam.exe）的副本</value>
   </data>
   <data name="Text_03341d673f63" xml:space="preserve">
-    <value>{0}：此联赛系列未定义相应变体，该选项不可用。</value>
+    <value>{0}：此联盟系列未定义相应变体，该选项不可用。</value>
+  </data>
+  <data name="Text_03386b17110a" xml:space="preserve">
+    <value>强制 23% 品质</value>
   </data>
   <data name="Text_0339a870300f" xml:space="preserve">
     <value>备份并覆盖角色</value>
@@ -239,6 +251,9 @@
   <data name="Text_0470943bd6a4" xml:space="preserve">
     <value>{0} / {1} 个模块</value>
   </data>
+  <data name="Text_04800768ed98" xml:space="preserve">
+    <value>新增可选仓库侧边操作栏、按归类规则存入、背包整理、批量出售和升级、正则表达式工艺、堆叠使用及 Path of Building 天赋方案。</value>
+  </data>
   <data name="Text_0480c77bde68" xml:space="preserve">
     <value>启动适配器</value>
   </data>
@@ -299,6 +314,9 @@
   <data name="Text_06157500adc1" xml:space="preserve">
     <value>奇术魔尘产量</value>
   </data>
+  <data name="Text_0618ad02b1e1" xml:space="preserve">
+    <value>搜寻沉没的宝藏，掌控不灭之火的力量。残酷模式下物品极为稀缺。角色死亡后会转移到残酷不灭之火联盟。</value>
+  </data>
   <data name="Text_06291e8ea32e" xml:space="preserve">
     <value>已找到并使用：</value>
   </data>
@@ -312,7 +330,7 @@
     <value>使用全新存档开始</value>
   </data>
   <data name="Text_0664b63da0eb" xml:space="preserve">
-    <value>更改赛季可用性需要更新的源码版本。</value>
+    <value>更改联盟可用性需要更新的源码版本。</value>
   </data>
   <data name="Text_066985b08f1e" xml:space="preserve">
     <value>Patch、Auth 和 Gateway，不含游戏。要开始游戏，请先停止它们，再按“开始游戏”：一个安装同一时间只能由一个 LocalExile.exe 运行。</value>
@@ -322,6 +340,9 @@
   </data>
   <data name="Text_069d94390a6c" xml:space="preserve">
     <value>检查 Frida</value>
+  </data>
+  <data name="Text_06a3148f157e" xml:space="preserve">
+    <value>禁忌圣所的房间、圣物和奖励。</value>
   </data>
   <data name="Text_06a3a24bf1a6" xml:space="preserve">
     <value>填写 /deposit 要保留的完整物品名称或 Metadata ID。在游戏里用 /deposit keep add|remove &lt;item&gt; 编辑。</value>
@@ -333,7 +354,7 @@
     <value>已彻底卸载 LECE。</value>
   </data>
   <data name="Text_06afb73ab20b" xml:space="preserve">
-    <value>第 1 步，共 2 步 · 赛季与模式</value>
+    <value>第 1 步，共 2 步 · 联盟与模式</value>
   </data>
   <data name="Text_06c07d364810" xml:space="preserve">
     <value>你的角色暂时还不能转移</value>
@@ -345,7 +366,7 @@
     <value>已关闭：{0}</value>
   </data>
   <data name="Text_06f8025705e4" xml:space="preserve">
-    <value>没有 {0}，此联赛将不再具备其名称所代表的规则或内容。其中的角色保持不变，之后可以重新启用。</value>
+    <value>没有 {0}，此联盟将不再具备其名称所代表的规则或内容。其中的角色保持不变，之后可以重新启用。</value>
   </data>
   <data name="Text_06fd5b0dcece" xml:space="preserve">
     <value>{0}：不是整数</value>
@@ -371,6 +392,9 @@
   <data name="Text_07726fb3dc76" xml:space="preserve">
     <value>{0} 个物品</value>
   </data>
+  <data name="Text_07902cde892e" xml:space="preserve">
+    <value>禁忌虹吸石允许前后缀互换</value>
+  </data>
   <data name="Text_07a72f39e37a" xml:space="preserve">
     <value>{0} 中没有 settings 对象</value>
   </data>
@@ -386,9 +410,6 @@
   <data name="Text_07e9e8fac2d4" xml:space="preserve">
     <value>在新角色创建界面显示</value>
   </data>
-  <data name="Text_080600f319d5" xml:space="preserve">
-    <value>更改数据目录前请取消设置 WAYPOINT_DATA。当前数据文件夹：{0}</value>
-  </data>
   <data name="Text_080f331c01a0" xml:space="preserve">
     <value>完成切换</value>
   </data>
@@ -398,8 +419,14 @@
   <data name="Text_0858184ec92d" xml:space="preserve">
     <value>PID {0}</value>
   </data>
+  <data name="Text_0869fe45ac5c" xml:space="preserve">
+    <value>仅合并过滤器显示的堆叠物</value>
+  </data>
   <data name="Text_0876d081d743" xml:space="preserve">
     <value>初始金币</value>
+  </data>
+  <data name="Text_087a53a56ed6" xml:space="preserve">
+    <value>使用瓦尔宝珠污染技能宝石时，可设置必定获得的结果，包括最高等级 +1、23% 品质和瓦尔版本。</value>
   </data>
   <data name="Text_087cc665f4f5" xml:space="preserve">
     <value>保持使用经过测试的版本（推荐）</value>
@@ -473,6 +500,9 @@
   <data name="Text_0a019c8feee0" xml:space="preserve">
     <value>毫秒/秒</value>
   </data>
+  <data name="Text_0a066cbf224d" xml:space="preserve">
+    <value>统计数据包操作码</value>
+  </data>
   <data name="Text_0a1a6f7bd9a3" xml:space="preserve">
     <value>状态文件更新间隔</value>
   </data>
@@ -497,6 +527,9 @@
   <data name="Text_0a8ea7377c82" xml:space="preserve">
     <value>Steam 版</value>
   </data>
+  <data name="Text_0a90932a1db0" xml:space="preserve">
+    <value>达到上限后，对一条由强化石强化的词缀按初始数值重骰强化比例，效果不叠加。</value>
+  </data>
   <data name="Text_0a9315c001d9" xml:space="preserve">
     <value>保存并检查</value>
   </data>
@@ -508,6 +541,9 @@
   </data>
   <data name="Text_0ab854117be1" xml:space="preserve">
     <value>已忽略此电脑上的 Path of Exile {0}（LocalExile 需要 {1}）。</value>
+  </data>
+  <data name="Text_0abc0f13723f" xml:space="preserve">
+    <value>亡城石掉落几率</value>
   </data>
   <data name="Text_0accac4403f2" xml:space="preserve">
     <value>连线模式为 {0}：服务器支持，但推荐使用预测模式</value>
@@ -526,6 +562,9 @@
   </data>
   <data name="Text_0b046bdcbbe3" xml:space="preserve">
     <value>Waypoint 新版本已就绪</value>
+  </data>
+  <data name="Text_0b076cd1d34f" xml:space="preserve">
+    <value>符文石可选附魔</value>
   </data>
   <data name="Text_0b092f15c64b" xml:space="preserve">
     <value>要重启游戏吗？</value>
@@ -575,6 +614,9 @@
   <data name="Text_0bcd66e677f4" xml:space="preserve">
     <value>图层</value>
   </data>
+  <data name="Text_0bd8fdc461e0" xml:space="preserve">
+    <value>禁止添加的灾魇词缀（Mods ID）。默认排除服务器尚未支持或未经验证的词缀。</value>
+  </data>
   <data name="Text_0bdd646b28d0" xml:space="preserve">
     <value>副本（{0:0.#} GB）：</value>
   </data>
@@ -586,6 +628,9 @@
   </data>
   <data name="Text_0bfeb3abebb8" xml:space="preserve">
     <value>声望阶数微光效果</value>
+  </data>
+  <data name="Text_0c01c56e2f15" xml:space="preserve">
+    <value>魔法、稀有和传奇物品掉落时即已鉴定。可在设置中选择适用的稀有度。</value>
   </data>
   <data name="Text_0c088c4b059d" xml:space="preserve">
     <value>物品等级 {0}</value>
@@ -612,7 +657,7 @@
     <value>已安装模组</value>
   </data>
   <data name="Text_0c57b7f1b0d8" xml:space="preserve">
-    <value>由 {0} 个联赛定义使用，包括关联的游戏模式。</value>
+    <value>有 {0} 个联盟定义使用此模块，包括关联的游戏模式。</value>
   </data>
   <data name="Text_0c77fe09ab33" xml:space="preserve">
     <value>客户端</value>
@@ -642,7 +687,10 @@
     <value>施法</value>
   </data>
   <data name="Text_0cad8e682400" xml:space="preserve">
-    <value>管理玩家可见的旗帜、游戏模式和各赛季的模块选择。</value>
+    <value>管理玩家可见的旗帜、游戏模式和各联盟的模块选择。</value>
+  </data>
+  <data name="Text_0cbb46ecfee3" xml:space="preserve">
+    <value>独狼残酷</value>
   </data>
   <data name="Text_0cdc983551de" xml:space="preserve">
     <value> · 未记录模组历史</value>
@@ -764,6 +812,9 @@
   <data name="Text_0f044feb6ca7" xml:space="preserve">
     <value>操作</value>
   </data>
+  <data name="Text_0f100d4d66c5" xml:space="preserve">
+    <value>在通货掉落池中的权重。数值越高，掉落越频繁。</value>
+  </data>
   <data name="Text_0f1343519ff6" xml:space="preserve">
     <value>未启用任何模组</value>
   </data>
@@ -785,11 +836,17 @@
   <data name="Text_0f5a9c5ec33d" xml:space="preserve">
     <value>正在复制游戏客户端</value>
   </data>
+  <data name="Text_0f6e2b318cd1" xml:space="preserve">
+    <value>固定词缀虹吸石掉落几率</value>
+  </data>
   <data name="Text_0f744b13f3e7" xml:space="preserve">
     <value>附加会将觉醒宝石、特殊辅助宝石、地图、创始者地图和传奇地图放到进度标签页之后。替换会改用完整开发布局，包含自定义颜色的标签页。两种方式都跳过通常的进度限制。</value>
   </data>
   <data name="Text_0f7ace096b27" xml:space="preserve">
     <value>可获得这些词缀的物品</value>
+  </data>
+  <data name="Text_0f94768a7880" xml:space="preserve">
+    <value>灾魇石排除的词缀</value>
   </data>
   <data name="Text_0fa5ec4ebbe9" xml:space="preserve">
     <value>刷新本地状态（F5）</value>
@@ -800,8 +857,14 @@
   <data name="Text_0ff81662b90f" xml:space="preserve">
     <value>将物品放入游戏中角色的背包（通过 Waypoint Tools 模组）</value>
   </data>
+  <data name="Text_100adfeedff9" xml:space="preserve">
+    <value>同步间隔</value>
+  </data>
   <data name="Text_10103cd43afc" xml:space="preserve">
     <value>LocalExile 已安装。有了游戏客户端后，请再次运行此向导：开始游戏 → 完成安装。</value>
+  </data>
+  <data name="Text_101760bda70d" xml:space="preserve">
+    <value>控制叠加层「世界与旅行」中的区域跳转、传送点解锁和任务标记操作。仅影响界面，不限制全服权限。</value>
   </data>
   <data name="Text_1026d509da03" xml:space="preserve">
     <value>{0} 中没有 GameServer.slnx 和 scripts\dev\live.ps1。</value>
@@ -813,7 +876,7 @@
     <value>请选择并检查一个工作区以查看其模组。</value>
   </data>
   <data name="Text_10429657a38b" xml:space="preserve">
-    <value>此赛季的玩法组合需要此模块。</value>
+    <value>此联盟的玩法组合需要此模块。</value>
   </data>
   <data name="Text_104975033d07" xml:space="preserve">
     <value>纹身</value>
@@ -875,6 +938,9 @@
   <data name="Text_11664b556d64" xml:space="preserve">
     <value>重写 data/mods/playerbots/logs/status.txt 和 data/mods/playerbots/bots.json 的时间间隔。</value>
   </data>
+  <data name="Text_116a0da536d6" xml:space="preserve">
+    <value>账号下同一赛季的所有角色共享</value>
+  </data>
   <data name="Text_1175aba1aac6" xml:space="preserve">
     <value>通货兑换与交易订单。</value>
   </data>
@@ -890,11 +956,17 @@
   <data name="Text_118fb0172261" xml:space="preserve">
     <value>{0} 已更新</value>
   </data>
+  <data name="Text_11a02c8c8502" xml:space="preserve">
+    <value>使用通货制作魔法或稀有物品时，将词缀数值取满，效果类似内置神圣石（/tto_maxroll）。</value>
+  </data>
   <data name="Text_11a6767d5674" xml:space="preserve">
     <value>完成</value>
   </data>
   <data name="Text_11bc449b8f55" xml:space="preserve">
     <value>未保存到游戏：游戏会拒绝此过滤器。请先修正。</value>
+  </data>
+  <data name="Text_11c30629855d" xml:space="preserve">
+    <value>最大合并半径（格）</value>
   </data>
   <data name="Text_11c3283d89cb" xml:space="preserve">
     <value>启用 LECE 客户端扩展</value>
@@ -916,6 +988,9 @@
   </data>
   <data name="Text_120d07d941ed" xml:space="preserve">
     <value>需要 LECE</value>
+  </data>
+  <data name="Text_121dbbca596f" xml:space="preserve">
+    <value>无需跑剧情的赛季，从 1 级到 100 级只刷一张地图。选择的加成可叠加至死亡，还有契约、熔炉、无尽挑战和声望系统。</value>
   </data>
   <data name="Text_121e08966248" xml:space="preserve">
     <value>未找到可用的客户端。已搜索：{0}。</value>
@@ -951,10 +1026,10 @@
     <value>无法从 GitHub 读取拉取请求（请查看输出）。</value>
   </data>
   <data name="Text_130a06ad07ab" xml:space="preserve">
-    <value>自定义为新联赛</value>
+    <value>自定义为新联盟</value>
   </data>
   <data name="Text_130b793948fa" xml:space="preserve">
-    <value>缺少目标联赛 Void。请先恢复它，再创建独立联赛。</value>
+    <value>缺少目标联盟虚空。请先恢复它，再创建独立联盟。</value>
   </data>
   <data name="Text_130ec7311cce" xml:space="preserve">
     <value>环境已检查。</value>
@@ -973,6 +1048,12 @@
   </data>
   <data name="Text_1379508dcb5b" xml:space="preserve">
     <value>开关谜题</value>
+  </data>
+  <data name="Text_13aa2f3dfce2" xml:space="preserve">
+    <value>恢复熔火冥狱赛季，包括武器和盾牌天赋树、赛季掉落、精晶、遗迹、泰坦熔炉的合成台和熔炉，以及可选的 LECE 原生熔炉界面插件。</value>
+  </data>
+  <data name="Text_13bc631537e0" xml:space="preserve">
+    <value>调试日志</value>
   </data>
   <data name="Text_13d3097d7c23" xml:space="preserve">
     <value>现在使用的是链接。</value>
@@ -1019,8 +1100,14 @@
   <data name="Text_144d877d3f41" xml:space="preserve">
     <value>复制账号</value>
   </data>
+  <data name="Text_145f571c3001" xml:space="preserve">
+    <value>自动收集提示时长（秒）</value>
+  </data>
   <data name="Text_14735da889ea" xml:space="preserve">
     <value>发行版中没有 {0} 或 {1}；未做任何更改</value>
+  </data>
+  <data name="Text_1498d14a216c" xml:space="preserve">
+    <value>记录你唤醒过的所有幽魂，包括由尸体物品唤醒的幽魂。可用 /spectres 召唤尸体，或按 Alt+L 打开管理窗口（需 LECE）。</value>
   </data>
   <data name="Text_149987f7b1c8" xml:space="preserve">
     <value>LocalExile.exe 已停止，退出代码为 {0}。</value>
@@ -1082,6 +1169,9 @@
   <data name="Text_158b8358f7e4" xml:space="preserve">
     <value>搜索未能完成：</value>
   </data>
+  <data name="Text_15912e66e7f5" xml:space="preserve">
+    <value>棺柩掉落几率倍率</value>
+  </data>
   <data name="Text_159fceff6f84" xml:space="preserve">
     <value>主题：{0}（点击切换为 {1}）；“跟随系统”会跟随 Windows 设置</value>
   </data>
@@ -1096,6 +1186,9 @@
   </data>
   <data name="Text_15d99b7ac4b9" xml:space="preserve">
     <value>所有职业均可启用的原生 20 格扩展背包。</value>
+  </data>
+  <data name="Text_15db01963b9e" xml:space="preserve">
+    <value>传奇物品</value>
   </data>
   <data name="Text_15e11dada9d7" xml:space="preserve">
     <value>{0} 不是 Waypoint 能使用的模组 ID</value>
@@ -1128,7 +1221,7 @@
     <value>更改已保存</value>
   </data>
   <data name="Text_16cd278f7e3d" xml:space="preserve">
-    <value>可以创建。现有赛季和存档会保留。</value>
+    <value>可以创建。现有联盟和存档会保留。</value>
   </data>
   <data name="Text_16ce173795bb" xml:space="preserve">
     <value>五边形</value>
@@ -1160,11 +1253,17 @@
   <data name="Text_1723a89c9f51" xml:space="preserve">
     <value>{0:0.0} / {1:0.0} GB</value>
   </data>
+  <data name="Text_172ff511e03a" xml:space="preserve">
+    <value>传奇虹吸石达到上限时的操作</value>
+  </data>
   <data name="Text_173960f2a0dd" xml:space="preserve">
     <value>{0} 级 {1}</value>
   </data>
   <data name="Text_1744b96470b5" xml:space="preserve">
     <value>网络</value>
+  </data>
+  <data name="Text_1762a08e26be" xml:space="preserve">
+    <value>觉醒石适用的物品类型</value>
   </data>
   <data name="Text_1769eb8b2bd3" xml:space="preserve">
     <value>找不到 Client/Game.patched.exe。请先执行 LocalExile 补丁步骤，或改用代理模式（version.dll）。</value>
@@ -1244,6 +1343,9 @@
   <data name="Text_19376ffd346d" xml:space="preserve">
     <value>查看生成的地图、图块、通行区域和重要位置。</value>
   </data>
+  <data name="Text_19425c82f698" xml:space="preserve">
+    <value>自动拾取角色周围范围内掉落的装有尸体的棺柩，直接存入棺柩储物柜。</value>
+  </data>
   <data name="Text_19734a1b58ca" xml:space="preserve">
     <value>时间范围</value>
   </data>
@@ -1254,7 +1356,7 @@
     <value>（随机名称）</value>
   </data>
   <data name="Text_19a2d233bcfd" xml:space="preserve">
-    <value>初始联赛与模式</value>
+    <value>初始联盟与模式</value>
   </data>
   <data name="Text_19c29440bac8" xml:space="preserve">
     <value>所选源码副本中没有此模组的源码项目。</value>
@@ -1274,11 +1376,17 @@
   <data name="Text_1a2491cda7a1" xml:space="preserve">
     <value>源码副本中有 {0} 处未提交的更改。切换前会将其贮藏，当你回到 {1} 时，可通过“恢复贮藏的更改”找回。</value>
   </data>
+  <data name="Text_1a289f79e461" xml:space="preserve">
+    <value>每个跳过剧情的角色首次登录时，金币会一次性存入玩家的赛季共享仓库。新建角色可重复领取。共享服务器请设为 0。</value>
+  </data>
   <data name="Text_1a3f4323beee" xml:space="preserve">
     <value>不是有效的结果：{0}</value>
   </data>
   <data name="Text_1a3fd73c8cee" xml:space="preserve">
     <value>请先安装 LECE，然后再启用。</value>
+  </data>
+  <data name="Text_1a45c8525f87" xml:space="preserve">
+    <value>禁忌工艺</value>
   </data>
   <data name="Text_1a4cd9d82bc5" xml:space="preserve">
     <value>选择你的 LocalExile 服务器源码副本所在的文件夹：即包含 GameServer.slnx 和 scripts\dev\live.ps1 的文件夹。Waypoint 会记住它。</value>
@@ -1295,6 +1403,9 @@
   <data name="Text_1a5a09824bba" xml:space="preserve">
     <value>已关闭：不再提供，在重新开启之前无法使用其角色进行游戏。角色会被保留。</value>
   </data>
+  <data name="Text_1a5a6f130ff2" xml:space="preserve">
+    <value>限额模式</value>
+  </data>
   <data name="Text_1a5ac0bd0b6b" xml:space="preserve">
     <value>源码：</value>
   </data>
@@ -1302,7 +1413,7 @@
     <value>从最新更改开始。之后由你自己在“版本”部分更新此副本。</value>
   </data>
   <data name="Text_1a6e5743a0b2" xml:space="preserve">
-    <value>只要所需的模块已启用，这里可以启用或停用任何已安装的模块。停用此联赛自身的模块组前会先询问，为独立联赛制作的模块只能用于独立联赛，游戏模式的规则则用于该模式的联赛以及在 Waypoint 中创建的联赛。</value>
+    <value>只要所需的模块已启用，这里可以启用或停用任何已安装的模块。停用此联盟自身的模块组前会先询问，为独立联盟制作的模块只能用于独立联盟，游戏模式的规则则用于该模式的联盟以及在 Waypoint 中创建的联盟。</value>
   </data>
   <data name="Text_1a6ff8f22cbb" xml:space="preserve">
     <value>准备好后即可开始。你可以随时停止，整个过程中游戏都可以保持关闭。</value>
@@ -1356,6 +1467,9 @@
   <data name="Text_1b39c7a894cf" xml:space="preserve">
     <value>你随时可以回到当前这份。两份各有自己的角色和进度。</value>
   </data>
+  <data name="Text_1b3a480154e0" xml:space="preserve">
+    <value>固定词缀虹吸石可提取任意固定词缀</value>
+  </data>
   <data name="Text_1b4bd711ec92" xml:space="preserve">
     <value>没有与搜索条件匹配的模块。</value>
   </data>
@@ -1385,6 +1499,9 @@
   </data>
   <data name="Text_1be83e84487d" xml:space="preserve">
     <value>在 S-&gt;C 0x15 / 0x13 角色创建完成前应用的初始等级。</value>
+  </data>
+  <data name="Text_1bf8386c9ea4" xml:space="preserve">
+    <value>固定词缀虹吸石</value>
   </data>
   <data name="Text_1bf9d96f6a88" xml:space="preserve">
     <value>已安装 {0}</value>
@@ -1416,6 +1533,9 @@
   <data name="Text_1c54b5836312" xml:space="preserve">
     <value>未启动：某个服务器端口仍被占用。</value>
   </data>
+  <data name="Text_1c60d2dd1b8e" xml:space="preserve">
+    <value>先显示掉落物</value>
+  </data>
   <data name="Text_1c6ac69f1e5d" xml:space="preserve">
     <value>中性色</value>
   </data>
@@ -1436,6 +1556,9 @@
   </data>
   <data name="Text_1cceb5ebd12e" xml:space="preserve">
     <value>最短路线</value>
+  </data>
+  <data name="Text_1ce2913deb7b" xml:space="preserve">
+    <value>最大范围拾取半径（格）</value>
   </data>
   <data name="Text_1d00daee5079" xml:space="preserve">
     <value>挂单或成交时，浮士德会说一句话。</value>
@@ -1481,6 +1604,9 @@
   </data>
   <data name="Text_1e13df1c692e" xml:space="preserve">
     <value>暂时没有账号和角色。你将在最后创建账号。</value>
+  </data>
+  <data name="Text_1e2eb8e68c4a" xml:space="preserve">
+    <value>邻接效果倍率</value>
   </data>
   <data name="Text_1e3332304d9c" xml:space="preserve">
     <value>还会隐藏廉价通货。适合快速刷图。</value>
@@ -1532,6 +1658,9 @@
   </data>
   <data name="Text_1f56d71d6326" xml:space="preserve">
     <value>-Walkmaps：在 Proton 下记录每个区域的行走地图。游戏会随记录器一起启动，LocalExile 第一次会用 g++ 构建该记录器。</value>
+  </data>
+  <data name="Text_1f6d8a7a4cd9" xml:space="preserve">
+    <value>禁忌虹吸石最高区域等级</value>
   </data>
   <data name="Text_1f6fa6f69d18" xml:space="preserve">
     <value>分钟</value>
@@ -1595,6 +1724,9 @@
   </data>
   <data name="Text_20ac8cc2b369" xml:space="preserve">
     <value>已选图标：{0}</value>
+  </data>
+  <data name="Text_20cebe2d1a13" xml:space="preserve">
+    <value>传奇虹吸石每件物品的传奇词缀上限</value>
   </data>
   <data name="Text_20d28271bfa9" xml:space="preserve">
     <value>{0} 小时前</value>
@@ -1689,6 +1821,9 @@
   <data name="Text_22573158ddc3" xml:space="preserve">
     <value>未达到数量上限时，每隔多久生成一个机器人。</value>
   </data>
+  <data name="Text_225b866a5256" xml:space="preserve">
+    <value>强化石掉落几率</value>
+  </data>
   <data name="Text_225ea1a36f00" xml:space="preserve">
     <value>此账号在客户端中保存的凭据需要重新输入。</value>
   </data>
@@ -1722,6 +1857,9 @@
   <data name="Text_22e2bada8f1c" xml:space="preserve">
     <value>更新</value>
   </data>
+  <data name="Text_22ef08ec893b" xml:space="preserve">
+    <value>沿用惊喜装备为传奇固定词缀提供的模式。</value>
+  </data>
   <data name="Text_22f51c1eee46" xml:space="preserve">
     <value>当已有游戏客户端的 LocalExile 文件夹从 Steam 获取另一个版本时：</value>
   </data>
@@ -1731,6 +1869,9 @@
   <data name="Text_231559a9d186" xml:space="preserve">
     <value>live.ps1 -Stop -NoClient：服务器和行走地图记录器；客户端保留（回到登录界面）</value>
   </data>
+  <data name="Text_2321cba9f6e9" xml:space="preserve">
+    <value>普通怪物掉落装有尸体的棺柩的基础百分比几率，按怪物稀有度调整。</value>
+  </data>
   <data name="Text_2324411b224d" xml:space="preserve">
     <value>仓库工具</value>
   </data>
@@ -1739,6 +1880,9 @@
   </data>
   <data name="Text_2331c395597e" xml:space="preserve">
     <value>退出前无法验证服务状态。</value>
+  </data>
+  <data name="Text_2356b1c2b6ca" xml:space="preserve">
+    <value>词缀权重取拥有该词缀的最常见传奇物品的掉落权重，包含 NoMoreT0 的调整。关闭后所有词缀等概率。</value>
   </data>
   <data name="Text_236e3338110d" xml:space="preserve">
     <value>{0}：不匹配</value>
@@ -1750,10 +1894,13 @@
     <value>{0}（{1:0.#} GB）将被永久删除。正在使用的版本不受影响。</value>
   </data>
   <data name="Text_237ce534dbd1" xml:space="preserve">
-    <value>联赛无效或重复。</value>
+    <value>联盟无效或重复。</value>
   </data>
   <data name="Text_239be899f024" xml:space="preserve">
     <value>导入表补丁（.nmimp）</value>
+  </data>
+  <data name="Text_23a11899a374" xml:space="preserve">
+    <value>强化石也可强化灾魇词缀</value>
   </data>
   <data name="Text_23a7fbf942ec" xml:space="preserve">
     <value>该更新未成功，因此你仍在使用之前的版本。</value>
@@ -1766,6 +1913,9 @@
   </data>
   <data name="Text_23fa08e2f716" xml:space="preserve">
     <value>一份可以在“备份”中恢复的副本。无论如何，你的角色都会留在这个发布版中。</value>
+  </data>
+  <data name="Text_23faecc084cb" xml:space="preserve">
+    <value>制作或掉落时，将固定词缀（基底、瓦尔污染、追忆等）数值取满（/tto_implicits）。</value>
   </data>
   <data name="Text_240f51c01b28" xml:space="preserve">
     <value>密码只能使用英文字母、数字和常用符号。</value>
@@ -1782,17 +1932,29 @@
   <data name="Text_242e50c980b7" xml:space="preserve">
     <value>货运风险</value>
   </data>
+  <data name="Text_2433b61113e5" xml:space="preserve">
+    <value>使用圣玉时将基础防御（护甲、闪避、能量护盾、守护）百分位取满。启用地面掉落选项时也适用于掉落物（/tto_base）。</value>
+  </data>
+  <data name="Text_244284e3263e" xml:space="preserve">
+    <value>头盔</value>
+  </data>
   <data name="Text_24532939f9d0" xml:space="preserve">
     <value>请换一个名称</value>
   </data>
   <data name="Text_245c1078b5e7" xml:space="preserve">
     <value>模组详情</value>
   </data>
+  <data name="Text_246d0c1fed22" xml:space="preserve">
+    <value>0 表示无上限。</value>
+  </data>
   <data name="Text_2486c7136710" xml:space="preserve">
     <value>{0} 个基础类型，{1} 个词缀。请选择基础类型并添加词缀，然后保存，或将其发放给游戏中的角色。</value>
   </data>
   <data name="Text_2494bdb5bc46" xml:space="preserve">
     <value>正在加载账号…</value>
+  </data>
+  <data name="Text_24ac031c6124" xml:space="preserve">
+    <value>最大吸附半径（格）</value>
   </data>
   <data name="Text_24d8d6631c8e" xml:space="preserve">
     <value>查找服务器命令，并在游戏中使用。</value>
@@ -1848,6 +2010,9 @@
   <data name="Text_25a194bf63fe" xml:space="preserve">
     <value>更改以下联赛在角色创建界面的可用性：{0}？关联的模式选项及父卡片将保持一致，现有角色将保留。更改将在服务器重启后生效。</value>
   </data>
+  <data name="Text_25bad01daba3" xml:space="preserve">
+    <value>每次击杀（受物品数量加成）、开箱或开启保险箱时的掉落几率。0.04% 约为每 2,500 次击杀掉落 1 个，物品数量 ×10 时约为每 250 次 1 个。</value>
+  </data>
   <data name="Text_25bf8e1a2393" xml:space="preserve">
     <value>本地</value>
   </data>
@@ -1877,6 +2042,9 @@
   </data>
   <data name="Text_26105803fdad" xml:space="preserve">
     <value>佣兵遭遇战与招募。</value>
+  </data>
+  <data name="Text_261c28674e20" xml:space="preserve">
+    <value>所有职业的佣兵和召唤物造成的伤害总降 30%。关闭后，已分配贵族血统的光耀者也会移除此惩罚。</value>
   </data>
   <data name="Text_261d63e6eab7" xml:space="preserve">
     <value>正在通过 live.ps1 -ClientOnly 启动已准备的客户端。</value>
@@ -1921,7 +2089,7 @@
     <value>名称：</value>
   </data>
   <data name="Text_268a710aa7e8" xml:space="preserve">
-    <value>此联赛名称已被使用。请选择新名称。</value>
+    <value>此联盟名称已被使用。请选择新名称。</value>
   </data>
   <data name="Text_26a5b26009b2" xml:space="preserve">
     <value>当前源码副本</value>
@@ -1933,10 +2101,10 @@
     <value>未构建</value>
   </data>
   <data name="Text_26c452056aad" xml:space="preserve">
-    <value>此赛季与 Standard 相互独立。专家模式下的死亡是永久的。</value>
+    <value>此联盟与标准联盟相互独立。专家模式下的死亡是永久的。</value>
   </data>
   <data name="Text_27122bb3324c" xml:space="preserve">
-    <value>选择一个赛季，然后管理其游戏模式和模块。</value>
+    <value>选择一个联盟，然后管理其游戏模式和模块。</value>
   </data>
   <data name="Text_2718304a70c3" xml:space="preserve">
     <value>游戏设置未更改</value>
@@ -2003,7 +2171,7 @@
     <value>获取 Node.js</value>
   </data>
   <data name="Text_282e649055dc" xml:space="preserve">
-    <value>{0} 包含一种游戏模式的规则。新联赛会采用这些规则，但不包含该模式自身的技能、商人和任务奖励，游戏也不会把它显示为该模式的联赛。</value>
+    <value>{0} 包含一种游戏模式的规则。新联盟会采用这些规则，但不包含该模式自身的技能、商人和任务奖励，游戏也不会把它显示为该模式的联盟。</value>
   </data>
   <data name="Text_284c52af98f1" xml:space="preserve">
     <value>游戏运行中</value>
@@ -2204,7 +2372,7 @@
     <value>无法读取文件</value>
   </data>
   <data name="Text_2bf6b86144e2" xml:space="preserve">
-    <value>请关闭游戏并停止服务以创建此赛季。表单中的草稿会保留。</value>
+    <value>请关闭游戏并停止服务以创建此联盟。表单中的草稿会保留。</value>
   </data>
   <data name="Text_2c14157e57d9" xml:space="preserve">
     <value>战利品吸附半径</value>
@@ -2219,7 +2387,7 @@
     <value>要更新到 {0} 吗？</value>
   </data>
   <data name="Text_2c4f75f49897" xml:space="preserve">
-    <value>现有赛季、角色和仓库将保持原样。</value>
+    <value>现有联盟、角色和仓库将保持原样。</value>
   </data>
   <data name="Text_2c5b669bcdeb" xml:space="preserve">
     <value>路线</value>
@@ -2268,6 +2436,12 @@
   </data>
   <data name="Text_2d27604639ed" xml:space="preserve">
     <value>调整金司马区冶炼工将已开采矿石炼成金属条的速度。</value>
+  </data>
+  <data name="Text_2d33a80d5d98" xml:space="preserve">
+    <value>禁忌虹吸石最低区域等级</value>
+  </data>
+  <data name="Text_2d363e98f30a" xml:space="preserve">
+    <value>发放剧情天赋书与返还书</value>
   </data>
   <data name="Text_2d57859aa2b6" xml:space="preserve">
     <value>触发概率（1/N）</value>
@@ -2328,6 +2502,12 @@
   </data>
   <data name="Text_2e5b0ef5b121" xml:space="preserve">
     <value>光柱</value>
+  </data>
+  <data name="Text_2e675e6b15d5" xml:space="preserve">
+    <value>允许使用 /fc give 将此模组的通货放入背包以供测试。gm-commands 也能发放物品。</value>
+  </data>
+  <data name="Text_2e6a2e3bbeeb" xml:space="preserve">
+    <value>不灭之火</value>
   </data>
   <data name="Text_2e985979a4b9" xml:space="preserve">
     <value>该 LocalExile 文件夹中没有存档。</value>
@@ -2425,6 +2605,9 @@
   <data name="Text_2fe83d132e3d" xml:space="preserve">
     <value>模组</value>
   </data>
+  <data name="Text_2fe8995446f0" xml:space="preserve">
+    <value>任意职业均可雇用永久佣兵，通过决斗在接下来 10 次遭遇中排除指定属性类型，并可自定义传奇胸甲、遭遇等级和光耀者加成。</value>
+  </data>
   <data name="Text_2ff6b56154ab" xml:space="preserve">
     <value>完成安装以开始游戏</value>
   </data>
@@ -2455,6 +2638,9 @@
   <data name="Text_305bdd79495d" xml:space="preserve">
     <value>新副本运行正常吗？现在可以删除 {0} 中旧的 LocalExile 了。</value>
   </data>
+  <data name="Text_305eab6319b4" xml:space="preserve">
+    <value>允许掉落和使用。为魔法、稀有或传奇物品在独立灾魇层（橙色文字）添加一条随机有益灾魇词缀。物品不会腐化，其他属性保持不变。</value>
+  </data>
   <data name="Text_3064d79a295c" xml:space="preserve">
     <value>重命名</value>
   </data>
@@ -2473,6 +2659,9 @@
   <data name="Text_30cc92d87a1e" xml:space="preserve">
     <value>单色</value>
   </data>
+  <data name="Text_312c1c3547ea" xml:space="preserve">
+    <value>独狼专家不灭之火</value>
+  </data>
   <data name="Text_3131e368b220" xml:space="preserve">
     <value>检查于 {0:T} · 已在本地验证进程归属和所需的监听端口</value>
   </data>
@@ -2481,6 +2670,9 @@
   </data>
   <data name="Text_31525925d5f8" xml:space="preserve">
     <value>发布版本 #{0} · 文件 #{1}</value>
+  </data>
+  <data name="Text_31663757097c" xml:space="preserve">
+    <value>让荒林赛季的「被夺走之物」（That Which Was Taken）和荒林咒语重新自然掉落。咒语插槽由荒林原力使提供。</value>
   </data>
   <data name="Text_316e8e8cbc2d" xml:space="preserve">
     <value>选择一个备份，以查看其源码和模组历史。</value>
@@ -2511,6 +2703,9 @@
   </data>
   <data name="Text_31fbef162594" xml:space="preserve">
     <value>继续</value>
+  </data>
+  <data name="Text_321e1197e365" xml:space="preserve">
+    <value>将地面掉落的魔法和稀有物品的非固定词缀提升至物品等级允许的最高阶（/tto_drops）。</value>
   </data>
   <data name="Text_3225a6d60db2" xml:space="preserve">
     <value>自定义当前显示的模式。在上方切换“浅色”或“深色”以编辑另一组颜色。</value>
@@ -2564,11 +2759,17 @@
   <data name="Text_331551b0de41" xml:space="preserve">
     <value>待应用</value>
   </data>
+  <data name="Text_3332faef4303" xml:space="preserve">
+    <value>固定词缀虹吸石每件物品的额外固定词缀上限</value>
+  </data>
   <data name="Text_3334fee2c77f" xml:space="preserve">
     <value>备份</value>
   </data>
   <data name="Text_333775e31a21" xml:space="preserve">
     <value>网关列表尚未修补（第 6 步）</value>
+  </data>
+  <data name="Text_336e3111eb74" xml:space="preserve">
+    <value>自动收集范围内的棺柩</value>
   </data>
   <data name="Text_3374c9e93f22" xml:space="preserve">
     <value>你可以随时停止：已完成的部分会保留。</value>
@@ -2614,6 +2815,9 @@
   </data>
   <data name="Text_345ebd5ef54a" xml:space="preserve">
     <value>此账号下没有可覆盖的已有角色。请切换为“创建新角色”。</value>
+  </data>
+  <data name="Text_3468e5d590ce" xml:space="preserve">
+    <value>游戏内叠加层</value>
   </data>
   <data name="Text_348589f30dfd" xml:space="preserve">
     <value>已忘记。下载工具会在这台电脑上保留它自己的登录状态，直到 Steam 将其终止。</value>
@@ -2697,13 +2901,19 @@
     <value>深色模式颜色</value>
   </data>
   <data name="Text_35f1c8c13fd5" xml:space="preserve">
-    <value>此源码副本未提供受支持的联赛创建方式。仍可查看现有联赛。</value>
+    <value>此源码副本未提供受支持的联盟创建方式。仍可查看现有联盟。</value>
   </data>
   <data name="Text_35f9a04c426e" xml:space="preserve">
     <value>Waypoint 将不再记住使用哪个 Steam 账号。下次下载时需要重新登录。</value>
   </data>
   <data name="Text_360fe2a32742" xml:space="preserve">
     <value>时间窗口内的每秒调用次数</value>
+  </data>
+  <data name="Text_361d685aa95b" xml:space="preserve">
+    <value>还原死寂亡城的核心尸体工艺，提供含 64 个墓位的二维停尸间和棺柩储物柜界面，支持自动吸取及掘墓人阿里摩。</value>
+  </data>
+  <data name="Text_36223cfa9896" xml:space="preserve">
+    <value>腰带</value>
   </data>
   <data name="Text_3641e6676739" xml:space="preserve">
     <value>来源或安装包已变更。请刷新并在“浏览”中核对。</value>
@@ -2714,8 +2924,14 @@
   <data name="Text_3659acba9aa2" xml:space="preserve">
     <value>所选操作将直接执行，不再显示关闭对话框。</value>
   </data>
+  <data name="Text_36786280d525" xml:space="preserve">
+    <value>盾牌</value>
+  </data>
   <data name="Text_367ae45f5293" xml:space="preserve">
     <value>游戏内：/mod 可列出运行时状态。</value>
+  </data>
+  <data name="Text_367d53be7bce" xml:space="preserve">
+    <value>测试命令 /fc give</value>
   </data>
   <data name="Text_367ef06b8fbf" xml:space="preserve">
     <value>种子</value>
@@ -2728,6 +2944,9 @@
   </data>
   <data name="Text_36cd64ea942f" xml:space="preserve">
     <value>转换并保存到游戏</value>
+  </data>
+  <data name="Text_36d59339b529" xml:space="preserve">
+    <value>觉醒石达到上限时的操作</value>
   </data>
   <data name="Text_36dd3350eceb" xml:space="preserve">
     <value>下载游戏版本</value>
@@ -2742,10 +2961,13 @@
     <value>查找模块</value>
   </data>
   <data name="Text_36ff2cadeff0" xml:space="preserve">
-    <value>赛季旗帜</value>
+    <value>联盟旗帜</value>
   </data>
   <data name="Text_371fe39ac4d0" xml:space="preserve">
     <value>正在使用的文件夹：</value>
+  </data>
+  <data name="Text_3728b96531cd" xml:space="preserve">
+    <value>转换为瓦尔版本</value>
   </data>
   <data name="Text_375e15d846ce" xml:space="preserve">
     <value>Waypoint 薄荷绿</value>
@@ -2834,8 +3056,11 @@
   <data name="Text_393d8d4eecb9" xml:space="preserve">
     <value>此旗帜没有关联的模式选项。</value>
   </data>
+  <data name="Text_393de0927f4e" xml:space="preserve">
+    <value>死寂亡城工艺与棺柩</value>
+  </data>
   <data name="Text_3950dabf770c" xml:space="preserve">
-    <value>现有角色的模式保持固定。请选择创建独立联赛以使用其他已定义的模式。</value>
+    <value>现有角色的模式保持固定。请选择创建独立联盟以使用其他已定义的模式。</value>
   </data>
   <data name="Text_3950e40a8fc3" xml:space="preserve">
     <value>阿格斯</value>
@@ -2921,11 +3146,17 @@
   <data name="Text_3aeb71b0ef49" xml:space="preserve">
     <value>为 LocalExile 及其游戏客户端选择一个空文件夹。</value>
   </data>
+  <data name="Text_3af9c79c66f6" xml:space="preserve">
+    <value>禁忌虹吸石保留原数值</value>
+  </data>
   <data name="Text_3b0bd8704408" xml:space="preserve">
     <value>要将 LocalExile 放在哪里？</value>
   </data>
   <data name="Text_3b161ef01c24" xml:space="preserve">
     <value>核心规则</value>
+  </data>
+  <data name="Text_3b1b83ea74b2" xml:space="preserve">
+    <value>像拾取金币一样自动拾取附近的通货，也可选择拾取命运卡、圣甲虫和碎片。可设置延迟，以便先看到物品落地。</value>
   </data>
   <data name="Text_3b1caa931842" xml:space="preserve">
     <value>正在导入物品过滤器…</value>
@@ -2942,6 +3173,9 @@
   <data name="Text_3b373fd62989" xml:space="preserve">
     <value>无法启动 {0}（{1}）：桥接程序需要装有 frida 的 Python（.venv，GettingStarted 第 9 步）</value>
   </data>
+  <data name="Text_3b4462fa88f5" xml:space="preserve">
+    <value>稀有物品掉落时即已鉴定。</value>
+  </data>
   <data name="Text_3b484ad8c5ae" xml:space="preserve">
     <value>秘密通道</value>
   </data>
@@ -2955,7 +3189,7 @@
     <value>模组状态已查询。</value>
   </data>
   <data name="Text_3b6c88d43ee8" xml:space="preserve">
-    <value>更多联赛定义（{0}）</value>
+    <value>更多联盟定义（{0}）</value>
   </data>
   <data name="Text_3b6fc78b53d0" xml:space="preserve">
     <value>填充数量</value>
@@ -2968,6 +3202,12 @@
   </data>
   <data name="Text_3b8ec26654f5" xml:space="preserve">
     <value>工艺台配方与物品制作。</value>
+  </data>
+  <data name="Text_3b9437e4ad70" xml:space="preserve">
+    <value>固定词缀虹吸石最低区域等级</value>
+  </data>
+  <data name="Text_3ba823456276" xml:space="preserve">
+    <value>荒林遗物</value>
   </data>
   <data name="Text_3baed9f4ed86" xml:space="preserve">
     <value>电极阻断器</value>
@@ -3018,6 +3258,9 @@
   <data name="Text_3c58451ae577" xml:space="preserve">
     <value>未关联分支</value>
   </data>
+  <data name="Text_3c88e7cfb8fd" xml:space="preserve">
+    <value>专家残酷</value>
+  </data>
   <data name="Text_3c8dedc73d20" xml:space="preserve">
     <value>遭遇与挑战</value>
   </data>
@@ -3052,7 +3295,7 @@
     <value>宠物移动速度</value>
   </data>
   <data name="Text_3d31dc6f3ec1" xml:space="preserve">
-    <value>当前赛季尚未使用此名称。</value>
+    <value>当前联盟尚未使用此名称。</value>
   </data>
   <data name="Text_3d36dfc66495" xml:space="preserve">
     <value>构建 {0} 的 LECE 客户端部分失败：{1}</value>
@@ -3078,14 +3321,23 @@
   <data name="Text_3dbe26764706" xml:space="preserve">
     <value>连线模式尚未设置：请在游戏中设为预测模式</value>
   </data>
+  <data name="Text_3dc0df540732" xml:space="preserve">
+    <value>亡城石排除的词缀</value>
+  </data>
   <data name="Text_3dc529458c3c" xml:space="preserve">
     <value>复制配置文件</value>
   </data>
   <data name="Text_3dc5a2da83a2" xml:space="preserve">
     <value>上次游玩：{0}</value>
   </data>
+  <data name="Text_3dc702eaf775" xml:space="preserve">
+    <value>灾魇石每件物品的灾魇词缀上限</value>
+  </data>
   <data name="Text_3dd9df4441fb" xml:space="preserve">
     <value>新密码</value>
+  </data>
+  <data name="Text_3dfc46743e4b" xml:space="preserve">
+    <value>每次击杀（受物品数量加成）、开箱或开启保险箱时掉落咒语的几率。0.2% 约为每 500 次击杀掉落 1 个。每种基底分别以该几率的三分之一独立判定。</value>
   </data>
   <data name="Text_3dff73672811" xml:space="preserve">
     <value>密码错误</value>
@@ -3143,6 +3395,9 @@
   </data>
   <data name="Text_3f630d148753" xml:space="preserve">
     <value>创建角色时勾选「跳过剧情」或输入 /skipcampaign apply 即可直接游玩终局。用此功能创建的角色没有初始武器、宝石、药剂或卷轴。</value>
+  </data>
+  <data name="Text_3f737c10c3c6" xml:space="preserve">
+    <value>选择哪些角色共用同一个幽魂库。</value>
   </data>
   <data name="Text_3f8635c36da3" xml:space="preserve">
     <value>恢复贮藏的更改</value>
@@ -3249,6 +3504,9 @@
   <data name="Text_41da12b48ceb" xml:space="preserve">
     <value>无效的角色名称</value>
   </data>
+  <data name="Text_41da6330e601" xml:space="preserve">
+    <value>使用通货时</value>
+  </data>
   <data name="Text_41e68f2cdb38" xml:space="preserve">
     <value>闪电</value>
   </data>
@@ -3285,8 +3543,17 @@
   <data name="Text_4272abbf99de" xml:space="preserve">
     <value>输入正整数阶数（如 3）及其所需等级。高于最高等级要求的数值会按上限计算；降低要求或在未达上限时重复相同等级则无效。后续阶数会在此覆盖值基础上按「每阶递增等级」递增。</value>
   </data>
+  <data name="Text_4280d6a69e5c" xml:space="preserve">
+    <value>将污染后的宝石等级设为其最高等级 +1，例如普通宝石为 21 级（/vgm_lvl）。</value>
+  </data>
   <data name="Text_429d543fd77b" xml:space="preserve">
     <value>每次选择的移动速度</value>
+  </data>
+  <data name="Text_42d3d13c794c" xml:space="preserve">
+    <value>允许掉落和使用。从惊喜装备词缀池中选取一条传奇物品词缀，作为额外固定词缀添加。</value>
+  </data>
+  <data name="Text_42e05f491264" xml:space="preserve">
+    <value>控制叠加层中右键点击可行走区域小地图进行传送的功能。仅影响界面，不限制全服权限。</value>
   </data>
   <data name="Text_42e1d2be26fc" xml:space="preserve">
     <value>服务器会实时保存角色的进度。</value>
@@ -3309,6 +3576,9 @@
   <data name="Text_4322f210b141" xml:space="preserve">
     <value>端口 {0} 已被另一个程序（PID {1}）占用。{2} 需要此端口。</value>
   </data>
+  <data name="Text_432cde241618" xml:space="preserve">
+    <value>从炙热盐沼开始强制触发符合条件的遭遇。剧情中佣兵等级介于区域等级与区域等级加 10 之间。必定触发的遭遇和通缉令仍使用各自等级。</value>
+  </data>
   <data name="Text_433e00b3f109" xml:space="preserve">
     <value>清空视图；文件不会被更改</value>
   </data>
@@ -3326,6 +3596,9 @@
   </data>
   <data name="Text_437d2a208b63" xml:space="preserve">
     <value>本地运行配置使用 {0}</value>
+  </data>
+  <data name="Text_43b305fa6baa" xml:space="preserve">
+    <value>无尽岩滩</value>
   </data>
   <data name="Text_43b74e5aab5d" xml:space="preserve">
     <value>{0}，{1}，未找到</value>
@@ -3372,6 +3645,9 @@
   <data name="Text_44bc3799892c" xml:space="preserve">
     <value>治疗</value>
   </data>
+  <data name="Text_44f5719dbe3a" xml:space="preserve">
+    <value>启用装有尸体的棺柩掉落</value>
+  </data>
   <data name="Text_4521809ad72e" xml:space="preserve">
     <value>不是 LocalExile 支持的版本</value>
   </data>
@@ -3398,6 +3674,9 @@
   </data>
   <data name="Text_45afac004fa5" xml:space="preserve">
     <value>全局模组</value>
+  </data>
+  <data name="Text_45d4372cc098" xml:space="preserve">
+    <value>独狼残酷模式下物品极为稀缺。</value>
   </data>
   <data name="Text_45d498d7208d" xml:space="preserve">
     <value>正在停止服务器和游戏…</value>
@@ -3489,6 +3768,9 @@
   <data name="Text_473c0bd78c0b" xml:space="preserve">
     <value>链接到游戏文件夹</value>
   </data>
+  <data name="Text_47407e9010ff" xml:space="preserve">
+    <value>符文石最低区域等级</value>
+  </data>
   <data name="Text_47453cf73f56" xml:space="preserve">
     <value>可用性更改将在下次服务器启动时生效。</value>
   </data>
@@ -3522,6 +3804,9 @@
   <data name="Text_47cc14147fa7" xml:space="preserve">
     <value>构建完成。</value>
   </data>
+  <data name="Text_47d5d119de65" xml:space="preserve">
+    <value>角色死亡后会转移到独狼标准联盟。独狼模式下不能交易或组队。</value>
+  </data>
   <data name="Text_47d629734ae8" xml:space="preserve">
     <value>导入从本机游戏客户端生成的 crafter.*.jsonl 物品翻译词库</value>
   </data>
@@ -3530,6 +3815,9 @@
   </data>
   <data name="Text_47e8b196a14c" xml:space="preserve">
     <value>刷新备份</value>
+  </data>
+  <data name="Text_47f070b0d499" xml:space="preserve">
+    <value>调整墓地中已埋葬棺柩之间的相邻、同行和同列效果加成倍率（1.0 对应标准的 25% / 40% 邻接加成）。</value>
   </data>
   <data name="Text_480189e83289" xml:space="preserve">
     <value>{0} 个角色 · {1} 个仓库页</value>
@@ -3580,7 +3868,7 @@
     <value>停止复制</value>
   </data>
   <data name="Text_48fe4f837791" xml:space="preserve">
-    <value>联赛已创建，将在下次启动服务器后可用。</value>
+    <value>联盟已创建，将在下次启动服务器后可用。</value>
   </data>
   <data name="Text_49089f5749b2" xml:space="preserve">
     <value>复制已检查的报告</value>
@@ -3622,7 +3910,7 @@
     <value>显示隐藏的定义</value>
   </data>
   <data name="Text_49f37ddfa13f" xml:space="preserve">
-    <value>隐藏联赛仅影响角色创建。现有角色和仓库将保留。</value>
+    <value>隐藏联盟仅影响角色创建。现有角色和仓库将保留。</value>
   </data>
   <data name="Text_49fc111261b6" xml:space="preserve">
     <value>LocalExile 更新</value>
@@ -3683,6 +3971,12 @@
   </data>
   <data name="Text_4b3207d58add" xml:space="preserve">
     <value>Waypoint 会下载 {0:0} MB，校验后覆盖到当前安装上。你的角色、密钥和游戏客户端都会保留；如果开启了“自动备份”，还会先复制你的存档。下次“开始游戏”时可能会重新提取游戏数据。</value>
+  </data>
+  <data name="Text_4b5006fccd28" xml:space="preserve">
+    <value>默认游戏模式。</value>
+  </data>
+  <data name="Text_4b507edeca09" xml:space="preserve">
+    <value>强化石</value>
   </data>
   <data name="Text_4b5ea033faf0" xml:space="preserve">
     <value>已取消。</value>
@@ -3745,7 +4039,7 @@
     <value>另一项 Waypoint 操作正在运行。</value>
   </data>
   <data name="Text_4c95462ff653" xml:space="preserve">
-    <value>配置共享游戏系统；在“赛季”中选择使用它们的赛季。</value>
+    <value>配置共享游戏系统；在“联盟”中选择使用它们的联盟。</value>
   </data>
   <data name="Text_4c96a7d3564f" xml:space="preserve">
     <value>无法将 LECE 安装到链接的 Client 文件夹。请先制作游戏客户端的本地副本。</value>
@@ -3764,6 +4058,9 @@
   </data>
   <data name="Text_4ccbd3505c23" xml:space="preserve">
     <value>复制：正在使用的文件夹会得到自己的副本，{0:0.#} GB。</value>
+  </data>
+  <data name="Text_4cd37eecb3d2" xml:space="preserve">
+    <value>基础模式与引入调度器前相同，每个模拟步都更新所有怪物的 AI。限额模式降低远离玩家的闲置怪物的更新频率，并限制每帧的 AI 决策和寻路工作量。更改后进入的区域才会生效。</value>
   </data>
   <data name="Text_4cd7d1942b15" xml:space="preserve">
     <value>已安装的 LECE {0} 不满足 {1}，且无法连接 GitHub 进行更新：{2}</value>
@@ -3855,8 +4152,14 @@
   <data name="Text_4e3e2cd41804" xml:space="preserve">
     <value>构建全部模组</value>
   </data>
+  <data name="Text_4e58166347d7" xml:space="preserve">
+    <value>排除尚未生效的词缀</value>
+  </data>
   <data name="Text_4e69a56cf7df" xml:space="preserve">
     <value>{0} 中没有模组列表</value>
+  </data>
+  <data name="Text_4e7ba40328ee" xml:space="preserve">
+    <value>虚空</value>
   </data>
   <data name="Text_4e80063a06ed" xml:space="preserve">
     <value> · 监视器已启用</value>
@@ -3890,6 +4193,9 @@
   </data>
   <data name="Text_4ee6b21bdb7f" xml:space="preserve">
     <value>游戏客户端切换到另一个版本的过程尚未完成</value>
+  </data>
+  <data name="Text_4eee761eb2cd" xml:space="preserve">
+    <value>已确定掉落传奇珠宝时，此珠宝在其中的权重。游戏数据中的 T3 权重为 0.0605，T2 为 0.0109，T4 为 0.315，最常见的 T5 为 0.42。测试时可设为大于 1 的值，设为 100 时几乎每颗传奇珠宝都是它。不会改变传奇物品掉落总量。</value>
   </data>
   <data name="Text_4f0424e48178" xml:space="preserve">
     <value>已保存 {0}</value>
@@ -3960,6 +4266,9 @@
   <data name="Text_509c517ede79" xml:space="preserve">
     <value>视野缩放</value>
   </data>
+  <data name="Text_50b691352507" xml:space="preserve">
+    <value>从 1 级到 100 级不断挑战致命岩滩地图，每个首领都会掉落一个宝箱。</value>
+  </data>
   <data name="Text_50dee90771a3" xml:space="preserve">
     <value>为 {0} 选择的程序 {1} 不存在，Waypoint 将自行查找 {0}。</value>
   </data>
@@ -3979,7 +4288,7 @@
     <value>{0} · 检查于 {1}</value>
   </data>
   <data name="Text_514fd120949c" xml:space="preserve">
-    <value>新联赛草稿——尚未保存任何内容。</value>
+    <value>新联盟草稿——尚未保存任何内容。</value>
   </data>
   <data name="Text_515509f0e334" xml:space="preserve">
     <value>{0:0} MB</value>
@@ -4004,6 +4313,9 @@
   </data>
   <data name="Text_51b0451ee87b" xml:space="preserve">
     <value>关闭游戏</value>
+  </data>
+  <data name="Text_51d57324deb6" xml:space="preserve">
+    <value>魔法物品</value>
   </data>
   <data name="Text_51e1bc5e1345" xml:space="preserve">
     <value>三合一升阶包含已腐化地图</value>
@@ -4098,8 +4410,11 @@
   <data name="Text_5368ec3622b8" xml:space="preserve">
     <value>完全退出时</value>
   </data>
+  <data name="Text_53812c4a2f2c" xml:space="preserve">
+    <value>允许控制台和帮助命令</value>
+  </data>
   <data name="Text_53b11eec6104" xml:space="preserve">
-    <value>赛季旗帜</value>
+    <value>联盟旗帜</value>
   </data>
   <data name="Text_53bc57cdb692" xml:space="preserve">
     <value>5 分钟</value>
@@ -4114,7 +4429,7 @@
     <value>请关闭游戏，然后重启 Gateway 以启用采集。</value>
   </data>
   <data name="Text_542a28b7bf55" xml:space="preserve">
-    <value>赛季：</value>
+    <value>联盟：</value>
   </data>
   <data name="Text_54377045445b" xml:space="preserve">
     <value>正在构建准备工具</value>
@@ -4130,6 +4445,9 @@
   </data>
   <data name="Text_546ad4e108c4" xml:space="preserve">
     <value>在所选的源码副本中打开 Agents/GettingStarted.md。使用受支持的上游启动脚本以及标准的客户端/构建路径。然后点击“重新检查”。</value>
+  </data>
+  <data name="Text_546fad71d08e" xml:space="preserve">
+    <value>觉醒石最低区域等级</value>
   </data>
   <data name="Text_547915ae4a87" xml:space="preserve">
     <value>魔法、稀有和传奇装备出现概率的倍率。</value>
@@ -4166,6 +4484,9 @@
   </data>
   <data name="Text_553decbc612d" xml:space="preserve">
     <value>要将 LocalExile 更新到 {0} 吗？</value>
+  </data>
+  <data name="Text_5543a365d0d7" xml:space="preserve">
+    <value>每个角色独立</value>
   </data>
   <data name="Text_555bbeab2a7c" xml:space="preserve">
     <value>无法使用备份文件夹 {0}（{1}），暂时将备份保存到 {2}。</value>
@@ -4236,6 +4557,9 @@
   <data name="Text_564570edcef7" xml:space="preserve">
     <value>Gateway 在 dotnet watch 下运行，因此保存的代码修改会在游戏运行时直接生效；关闭时传入 -NoHotReload</value>
   </data>
+  <data name="Text_564e647a5ad0" xml:space="preserve">
+    <value>若宝石支持，将污染后的品质设为 23%（/vgm_qual）。</value>
+  </data>
   <data name="Text_565339bc4d33" xml:space="preserve">
     <value>确定</value>
   </data>
@@ -4251,11 +4575,17 @@
   <data name="Text_5679daa7c55d" xml:space="preserve">
     <value>匕首</value>
   </data>
+  <data name="Text_56894178c762" xml:space="preserve">
+    <value>幽魂管理器</value>
+  </data>
   <data name="Text_569ca49f4aaf" xml:space="preserve">
     <value>安装</value>
   </data>
   <data name="Text_56e170d33d20" xml:space="preserve">
     <value>红绿色盲友好</value>
+  </data>
+  <data name="Text_56e2215f1d2e" xml:space="preserve">
+    <value>被夺走之物最低区域等级</value>
   </data>
   <data name="Text_56ef8f20955f" xml:space="preserve">
     <value>地址</value>
@@ -4346,6 +4676,9 @@
   <data name="Text_594623afa2ef" xml:space="preserve">
     <value>现有存档数据库</value>
   </data>
+  <data name="Text_594a5266bbe3" xml:space="preserve">
+    <value>开启后，空虹吸石通过 DropDataProvider 扩展加入 LocalExile 的自然通货掉落池，仅适用于装有 siphon-orb LECE 插件的客户端。</value>
+  </data>
   <data name="Text_59546c79643c" xml:space="preserve">
     <value>关闭 {0}</value>
   </data>
@@ -4419,7 +4752,10 @@
     <value>设置账号密码</value>
   </data>
   <data name="Text_5a7b893e6881" xml:space="preserve">
-    <value>联赛卡片的关联存在循环。</value>
+    <value>联盟卡片的关联存在循环。</value>
+  </data>
+  <data name="Text_5a9bcfdde629" xml:space="preserve">
+    <value>调整地图和剧情怪物掉落装有尸体的棺柩的基础几率倍率（1.0 为标准值）。</value>
   </data>
   <data name="Text_5a9ca4fbd7bb" xml:space="preserve">
     <value>标记惊喜装备</value>
@@ -4436,6 +4772,12 @@
   <data name="Text_5b18a6940649" xml:space="preserve">
     <value>再次输入密码</value>
   </data>
+  <data name="Text_5b1a8c5b3e21" xml:space="preserve">
+    <value>搜寻沉没的宝藏，掌控不灭之火的力量。角色死亡后会转移到不灭之火联盟。</value>
+  </data>
+  <data name="Text_5b484c123a86" xml:space="preserve">
+    <value>传奇物品掉落或使用通货重骰时，将非固定词缀数值取满（/tto_uniques）。</value>
+  </data>
   <data name="Text_5b50fa24b837" xml:space="preserve">
     <value>没有已发布的 LECE 发行版满足 {0}（最新发布版本：{1}）。</value>
   </data>
@@ -4450,6 +4792,9 @@
   </data>
   <data name="Text_5b72b116c129" xml:space="preserve">
     <value>游戏时监视 Gateway 代码</value>
+  </data>
+  <data name="Text_5b76f62e1ba0" xml:space="preserve">
+    <value>排除项</value>
   </data>
   <data name="Text_5b8c94f7fd17" xml:space="preserve">
     <value>每行的识别结果</value>
@@ -4483,6 +4828,9 @@
   </data>
   <data name="Text_5c4902df399e" xml:space="preserve">
     <value>模块选择尚未保存。离开此联盟前请先保存。</value>
+  </data>
+  <data name="Text_5c4a86a81eca" xml:space="preserve">
+    <value>手套</value>
   </data>
   <data name="Text_5c520be69184" xml:space="preserve">
     <value>选择本地分支、已获取的远程分支或上游 PR。切换时会停止所属的服务器、备份存档并构建该修订版本。请先关闭游戏，之后再点击“开始游戏”。</value>
@@ -4532,6 +4880,9 @@
   <data name="Text_5de68a8da4e2" xml:space="preserve">
     <value>未登录 Steam。</value>
   </data>
+  <data name="Text_5df7485ff4a9" xml:space="preserve">
+    <value>允许掉落和使用。通过充能固定词缀虹吸石，将一条额外固定词缀转移至另一件物品。</value>
+  </data>
   <data name="Text_5e1417906c41" xml:space="preserve">
     <value>机器人角色所在的赛季。</value>
   </data>
@@ -4541,6 +4892,12 @@
   <data name="Text_5e24fd7f469c" xml:space="preserve">
     <value>隐藏明显的垃圾。适合剧情和最初的地图。</value>
   </data>
+  <data name="Text_5e43b6659114" xml:space="preserve">
+    <value>服务器尚有 9 条咒语词缀未生效，涉及旗帜、对致盲敌人造成瘫痪、暴徒怒火等 6 项属性。开启后，咒语、被夺走之物和通货重骰均会跳过这些词缀，已有物品保留原词缀。关闭后使用完整词缀池。</value>
+  </data>
+  <data name="Text_5e4ada8c9fc1" xml:space="preserve">
+    <value>允许禁忌虹吸石掉落</value>
+  </data>
   <data name="Text_5e6050c24c42" xml:space="preserve">
     <value>数据目录</value>
   </data>
@@ -4548,7 +4905,10 @@
     <value>调整已完成货运带回的物品和通货奖励数量。</value>
   </data>
   <data name="Text_5e72e95aaebe" xml:space="preserve">
-    <value>模组选择适用于所有赛季。已保存的选项不代表实际加载状态。</value>
+    <value>模组选择适用于所有联盟。已保存的选项不代表实际加载状态。</value>
+  </data>
+  <data name="Text_5e771087fd01" xml:space="preserve">
+    <value>珠宝</value>
   </data>
   <data name="Text_5e7a5bc9d74c" xml:space="preserve">
     <value>覆盖已有角色</value>
@@ -4562,11 +4922,17 @@
   <data name="Text_5eb47e8ce8a7" xml:space="preserve">
     <value>切回 main</value>
   </data>
+  <data name="Text_5ec5b26a1f81" xml:space="preserve">
+    <value>装有尸体的棺柩基础掉落几率（%）</value>
+  </data>
   <data name="Text_5ec6014cb5f6" xml:space="preserve">
     <value>游戏仍在运行</value>
   </data>
   <data name="Text_5efc124c61fa" xml:space="preserve">
     <value>基座</value>
+  </data>
+  <data name="Text_5efd3293adc6" xml:space="preserve">
+    <value>像异界天赋树一样，每个角色可保存多套命名天赋树，通过天赋树标签页（需 LECE）或 /tree 切换。</value>
   </data>
   <data name="Text_5f0830a4ed6c" xml:space="preserve">
     <value>发行版安装在启动时会检查 Game.patched.exe 的文件大小并覆盖 .nmimp 导入表补丁。发行版安装请使用代理（version.dll）模式。</value>
@@ -4629,7 +4995,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>如果没有这样的文件夹，请勾选下方的选项。之后“开始游戏”页面上的“完成安装”可以从 Steam 下载游戏。</value>
   </data>
   <data name="Text_60013d44d694" xml:space="preserve">
-    <value>仅提供此赛季已定义的模式。</value>
+    <value>仅提供此联盟已定义的模式。</value>
   </data>
   <data name="Text_60174772db52" xml:space="preserve">
     <value>端口仍被占用，因此 Waypoint 没有继续。</value>
@@ -4656,7 +5022,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>配置文件没有创建</value>
   </data>
   <data name="Text_6080059046fc" xml:space="preserve">
-    <value>联赛使用情况</value>
+    <value>联盟使用情况</value>
   </data>
   <data name="Text_608f1cf89149" xml:space="preserve">
     <value>登录密钥</value>
@@ -4697,6 +5063,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_60f67955b9c9" xml:space="preserve">
     <value>{0} 与其 SHA-256 不符；未安装任何内容</value>
   </data>
+  <data name="Text_611162e609e2" xml:space="preserve">
+    <value>自动吸取角色周围装有尸体的棺柩的半径，以游戏单位计。</value>
+  </data>
   <data name="Text_6117d05e41be" xml:space="preserve">
     <value>没有更新</value>
   </data>
@@ -4723,6 +5092,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_618769478f75" xml:space="preserve">
     <value>LECE 套件缺少 {0}。</value>
+  </data>
+  <data name="Text_618d9325ab24" xml:space="preserve">
+    <value>灾魇石</value>
   </data>
   <data name="Text_619e3be216f3" xml:space="preserve">
     <value>删除账号…</value>
@@ -4793,14 +5165,26 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_62ec07997eff" xml:space="preserve">
     <value>Gateway 已停止</value>
   </data>
+  <data name="Text_62f02afba3a5" xml:space="preserve">
+    <value>应用第 1–10 章所有技能之书（+23 天赋点）及仅奖励返还点的后悔之书任务标记。盗贼任务保持未完成，可自行选择。</value>
+  </data>
+  <data name="Text_62f95ca17f00" xml:space="preserve">
+    <value>启用或禁用自定义瓦尔宝珠污染宝石的效果（/vgm_toggle）。</value>
+  </data>
   <data name="Text_6300ef800bb8" xml:space="preserve">
     <value>从不</value>
+  </data>
+  <data name="Text_631209ed5ad9" xml:space="preserve">
+    <value>声望重生</value>
   </data>
   <data name="Text_632b9f9cf723" xml:space="preserve">
     <value>耐心订单</value>
   </data>
   <data name="Text_6339e6c8c5a1" xml:space="preserve">
     <value>连线模式为同步模式</value>
+  </data>
+  <data name="Text_633ea86aba82" xml:space="preserve">
+    <value>搜寻沉没的宝藏，掌控不灭之火的力量。采用独狼模式。角色死亡后会转移到独狼不灭之火联盟。</value>
   </data>
   <data name="Text_635484c1543e" xml:space="preserve">
     <value>重新加载游戏数据覆盖</value>
@@ -4810,6 +5194,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_638e249f4a15" xml:space="preserve">
     <value>筛选</value>
+  </data>
+  <data name="Text_63952f0b43be" xml:space="preserve">
+    <value>魔法物品掉落时即已鉴定。</value>
   </data>
   <data name="Text_63997f036c3b" xml:space="preserve">
     <value>已准备就绪：将备份存档并在账号“{2}”下创建新角色“{0}”（{1}）。</value>
@@ -4831,6 +5218,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_63c5b77101f2" xml:space="preserve">
     <value>法术</value>
+  </data>
+  <data name="Text_63cf24e3ca04" xml:space="preserve">
+    <value>无限制模式允许任何武器获得任意附魔</value>
   </data>
   <data name="Text_63f3c699c200" xml:space="preserve">
     <value>珠宝插槽</value>
@@ -4861,6 +5251,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_64794412273a" xml:space="preserve">
     <value>若有任何物品、技能宝石或天赋节点无法转换，则拒绝导入。</value>
+  </data>
+  <data name="Text_6499a169d540" xml:space="preserve">
+    <value>传奇物品掉落时即已鉴定。</value>
   </data>
   <data name="Text_64a298faf914" xml:space="preserve">
     <value>伊泽洛</value>
@@ -4930,6 +5323,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_657233ccc108" xml:space="preserve">
     <value>服务器端口被占用</value>
   </data>
+  <data name="Text_657bbc8a917a" xml:space="preserve">
+    <value>符文石</value>
+  </data>
   <data name="Text_6599eee43908" xml:space="preserve">
     <value>独狼模式</value>
   </data>
@@ -4943,7 +5339,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>残酷</value>
   </data>
   <data name="Text_65cbeb090b74" xml:space="preserve">
-    <value>初始联赛</value>
+    <value>初始联盟</value>
   </data>
   <data name="Text_66025242b8ac" xml:space="preserve">
     <value>在所有战斗区域生成</value>
@@ -5017,11 +5413,17 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_6747464f35f8" xml:space="preserve">
     <value>关闭窗口时总是询问</value>
   </data>
+  <data name="Text_67500eaef6f4" xml:space="preserve">
+    <value>若游戏中存在可制作的瓦尔版本，将技能宝石转换为该版本（/vgm_vaal）。</value>
+  </data>
   <data name="Text_67524d4a7170" xml:space="preserve">
     <value>逐步引导完成安装，并可继续之前中断的安装</value>
   </data>
   <data name="Text_676796f86246" xml:space="preserve">
     <value>可用空间不足：客户端在此驱动器上还需要 {0:0.#} GB，而可用空间只有 {1:0.#} GB。</value>
+  </data>
+  <data name="Text_676914087d96" xml:space="preserve">
+    <value>经典模式按原赛季规则区分单手与双手武器附魔</value>
   </data>
   <data name="Text_677ef2f865ee" xml:space="preserve">
     <value>客户端 {0}</value>
@@ -5043,6 +5445,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_67e752c9b009" xml:space="preserve">
     <value>灼烙总督</value>
+  </data>
+  <data name="Text_67e8aa563acf" xml:space="preserve">
+    <value>在此范围内随机选取百分比，提高所选词缀的全部数值。惊喜装备原本默认为 10–100%。</value>
   </data>
   <data name="Text_67f4e34b5f94" xml:space="preserve">
     <value>安装 LECE 客户端文件</value>
@@ -5078,7 +5483,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>监视进程正在构建/重启；请在 Gateway 输出中查看错误</value>
   </data>
   <data name="Text_68838bcd7761" xml:space="preserve">
-    <value>请选择现有联赛配置及其模式。新联赛拥有独立的角色和仓库，不会迁移或重命名现有内容。</value>
+    <value>请选择现有联盟配置及其模式。新联盟拥有独立的角色和仓库，不会迁移或重命名现有内容。</value>
   </data>
   <data name="Text_688ed737c588" xml:space="preserve">
     <value>正在启动服务</value>
@@ -5144,7 +5549,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>正在关闭账号服务</value>
   </data>
   <data name="Text_6a01b4f4e1a2" xml:space="preserve">
-    <value>在赛季中管理</value>
+    <value>在联盟中管理</value>
   </data>
   <data name="Text_6a1ec725867a" xml:space="preserve">
     <value>添加到物品</value>
@@ -5169,6 +5574,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_6a9084025c4b" xml:space="preserve">
     <value>打开文件夹</value>
+  </data>
+  <data name="Text_6a96b6dfa438" xml:space="preserve">
+    <value>允许的账号（可选，逗号分隔）</value>
   </data>
   <data name="Text_6aa9edcc02f1" xml:space="preserve">
     <value>更改颜色：{0}</value>
@@ -5203,6 +5611,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_6b435c29cca6" xml:space="preserve">
     <value>无法读取存档数据库：{0}</value>
   </data>
+  <data name="Text_6b5fee78dbbe" xml:space="preserve">
+    <value>禁忌虹吸石掉落权重</value>
+  </data>
   <data name="Text_6b66c287b2d1" xml:space="preserve">
     <value>LocalExile {0} 有一个错误，会导致大多数下载的模组无法加载。请将 LocalExile 更新到 {1} 或更高版本以修复。你仍然可以在这里安装、更改和移除模组。</value>
   </data>
@@ -5233,6 +5644,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_6bf45e014d95" xml:space="preserve">
     <value>点击“获取链接”下载该构筑代码，或直接粘贴离线分享代码 / XML。</value>
   </data>
+  <data name="Text_6c0727d066cc" xml:space="preserve">
+    <value>除了从传奇珠宝池中抽取（见上方权重，传奇珠宝本身就很稀有），达到最低区域等级后，每次击杀（受物品数量加成）、开箱或开启保险箱还有此额外掉落几率。0.02% 约为每 5,000 次击杀掉落 1 颗，物品数量 ×10 时约为每 500 次 1 颗。设为 0 时仅从传奇珠宝池掉落。</value>
+  </data>
   <data name="Text_6c0c38812795" xml:space="preserve">
     <value>正在删除…</value>
   </data>
@@ -5241,6 +5655,12 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_6c2e951aa033" xml:space="preserve">
     <value>请等待“{0}”完成后再修改角色存档。</value>
+  </data>
+  <data name="Text_6c5d8ab4464e" xml:space="preserve">
+    <value>拾取延迟</value>
+  </data>
+  <data name="Text_6c6a74a46bee" xml:space="preserve">
+    <value>传奇虹吸石排除的词缀</value>
   </data>
   <data name="Text_6c6d375befb8" xml:space="preserve">
     <value>部分文件夹或工具无法使用</value>
@@ -5262,6 +5682,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_6cfe36081adb" xml:space="preserve">
     <value>查看模组</value>
+  </data>
+  <data name="Text_6d0701f48b3f" xml:space="preserve">
+    <value>自动收集半径</value>
   </data>
   <data name="Text_6d0e201a1cb9" xml:space="preserve">
     <value>已导入 {0}，含 {1} 个词缀；有 {2} 行被忽略。“保存”可将其保留在列表中。</value>
@@ -5383,6 +5806,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_6fac39e2845b" xml:space="preserve">
     <value>角色</value>
   </data>
+  <data name="Text_6fccce4a33e9" xml:space="preserve">
+    <value>选择一条进行替换</value>
+  </data>
   <data name="Text_6fd7b119e949" xml:space="preserve">
     <value>git fetch 失败：列表中显示的是源码副本已知的内容。</value>
   </data>
@@ -5464,6 +5890,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_71988c4d8e08" xml:space="preserve">
     <value>文字</value>
   </data>
+  <data name="Text_71b82fceed2f" xml:space="preserve">
+    <value>在藏身处的技能栏左侧显示小型死寂亡城棺柩图标。</value>
+  </data>
   <data name="Text_71c4cf22a93b" xml:space="preserve">
     <value>跳过数据检查</value>
   </data>
@@ -5481,6 +5910,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_71fd53f4a18f" xml:space="preserve">
     <value>遭遇</value>
+  </data>
+  <data name="Text_72012be6ad5e" xml:space="preserve">
+    <value>允许被击杀的怪物掉落带有死寂亡城工艺词缀的装有尸体的棺柩。</value>
   </data>
   <data name="Text_720507ae8a09" xml:space="preserve">
     <value>要在不备份的情况下启动吗？</value>
@@ -5511,6 +5943,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_726e03f09bb4" xml:space="preserve">
     <value>风筝形</value>
+  </data>
+  <data name="Text_727ca368d4a0" xml:space="preserve">
+    <value>独狼残酷不灭之火</value>
   </data>
   <data name="Text_7296e5b27d37" xml:space="preserve">
     <value>{0} 已不存在。</value>
@@ -5574,6 +6009,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_7396f3b0b843" xml:space="preserve">
     <value>将“开始游戏”替换为“控制”，并增加“版本”、性能和服务器耗时。</value>
+  </data>
+  <data name="Text_73af0242dad4" xml:space="preserve">
+    <value>允许掉落和使用。将魔法或稀有物品的一条非固定词缀（前缀或后缀）提取到充能禁忌虹吸石中，用它替换另一件魔法或稀有物品上选定的非固定词缀。基于 mrnamwen 的虹吸石制作，可与 siphon-orb 共存。关闭后保留已有通货且无消耗。</value>
   </data>
   <data name="Text_73b6e48a1b55" xml:space="preserve">
     <value>稍后</value>
@@ -5743,11 +6181,17 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_7743ce348d92" xml:space="preserve">
     <value>草稿</value>
   </data>
+  <data name="Text_7751955d5420" xml:space="preserve">
+    <value>可掉落禁忌虹吸石的怪物稀有度</value>
+  </data>
   <data name="Text_775530099b57" xml:space="preserve">
     <value>LocalExile 现在使用 Path of Exile {0}。方便时请迁移过去：3.30 发布后将不再提供 {1} 的版本。</value>
   </data>
   <data name="Text_777a88e600e2" xml:space="preserve">
     <value>请求的构建</value>
+  </data>
+  <data name="Text_77969e017152" xml:space="preserve">
+    <value>独狼不灭之火</value>
   </data>
   <data name="Text_779a193c6fad" xml:space="preserve">
     <value>Waypoint 无法写入 {0}：{1}</value>
@@ -5760,6 +6204,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_77dc2a655f8e" xml:space="preserve">
     <value>花朵</value>
+  </data>
+  <data name="Text_77edcf4e525d" xml:space="preserve">
+    <value>允许跨物品类别赋予词缀</value>
   </data>
   <data name="Text_77f818c944f1" xml:space="preserve">
     <value>打开两个文件夹</value>
@@ -5774,7 +6221,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>魔力最大选择次数</value>
   </data>
   <data name="Text_7816d8d1f138" xml:space="preserve">
-    <value>联赛定义的只读预览。名称用于标识已保存角色的联赛；模式选项关联实际的玩法变体。</value>
+    <value>联盟定义的只读预览。名称用于标识已保存角色的联盟；模式选项关联实际的玩法变体。</value>
   </data>
   <data name="Text_781fab451752" xml:space="preserve">
     <value>启用状态未知</value>
@@ -5825,7 +6272,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>滚动条</value>
   </data>
   <data name="Text_7968e299c0d9" xml:space="preserve">
-    <value>自定义联赛相互独立：其父联赛以及专家模式死亡后的目标联赛均为 Void。奖励无法通过联赛转移进入 Standard。创建前必须关闭游戏并停止服务。</value>
+    <value>自定义联盟相互独立：其父联盟以及专家模式死亡后的目标联盟均为虚空。奖励无法通过联盟转移进入标准联盟。创建前必须关闭游戏并停止服务。</value>
   </data>
   <data name="Text_796ab9431174" xml:space="preserve">
     <value>重新检查</value>
@@ -5938,6 +6385,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_7b76625dcf1e" xml:space="preserve">
     <value>{0} 已复制。</value>
   </data>
+  <data name="Text_7b7914b171ea" xml:space="preserve">
+    <value>独狼专家</value>
+  </data>
   <data name="Text_7ba0dfac7b4a" xml:space="preserve">
     <value>正在等待 Steam 登录…</value>
   </data>
@@ -5952,6 +6402,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_7bdbd5cae518" xml:space="preserve">
     <value>走私者藏匿处</value>
+  </data>
+  <data name="Text_7beb25a9948c" xml:space="preserve">
+    <value>亡城石</value>
   </data>
   <data name="Text_7bf6ecedbcdb" xml:space="preserve">
     <value>迷宫布局</value>
@@ -6002,7 +6455,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>LocalExile {0}</value>
   </data>
   <data name="Text_7cf66d7bafd4" xml:space="preserve">
-    <value>模块是 LocalExile 的游戏系统。使用同一模块的所有赛季共享其设置。</value>
+    <value>模块是 LocalExile 的游戏系统。使用同一模块的所有联盟共享其设置。</value>
   </data>
   <data name="Text_7cf77adcf36c" xml:space="preserve">
     <value>正在启动 dev host …</value>
@@ -6014,7 +6467,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>重新检查所需组件并刷新此安装的设置，包括客户端准备。请先关闭游戏并停止服务器。</value>
   </data>
   <data name="Text_7d457621ab87" xml:space="preserve">
-    <value>此发布版自带的联赛无法在这里隐藏或显示：更新 LocalExile 会撤销该更改。</value>
+    <value>此发布版自带的联盟无法在这里隐藏或显示：更新 LocalExile 会撤销该更改。</value>
   </data>
   <data name="Text_7d465fb9b931" xml:space="preserve">
     <value>紫色</value>
@@ -6066,6 +6519,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_7e7214cd5b49" xml:space="preserve">
     <value>正在安装…</value>
+  </data>
+  <data name="Text_7e85a5d7e379" xml:space="preserve">
+    <value>自动鉴定</value>
   </data>
   <data name="Text_7e9975b1f2e4" xml:space="preserve">
     <value>旗帜外观已保存在 Waypoint 中。LocalExile 未更改。</value>
@@ -6125,7 +6581,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>复制…</value>
   </data>
   <data name="Text_7f762e8224d7" xml:space="preserve">
-    <value>请填写赛季详情以继续。</value>
+    <value>请填写联盟详情以继续。</value>
   </data>
   <data name="Text_7f8ae4a819fb" xml:space="preserve">
     <value>区域内传送</value>
@@ -6166,6 +6622,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_8042721ff5f2" xml:space="preserve">
     <value>此发行版未声明与可下载模组兼容。请使用最新源码副本安装或更新模组。</value>
   </data>
+  <data name="Text_806a49a27afd" xml:space="preserve">
+    <value>禁止提取或植入的传奇词缀（Mods ID）。默认排除服务器不支持的词缀、技术性词缀（插槽、索引、天赋树）、影响附近目标的光环和仅部分生效的词缀。</value>
+  </data>
   <data name="Text_8080d0a3e03b" xml:space="preserve">
     <value>留空时使用 Documents\My Games\Path of Exile\LocalExile。</value>
   </data>
@@ -6178,8 +6637,14 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_808fc010f815" xml:space="preserve">
     <value>{0}：{1}（备份时）</value>
   </data>
+  <data name="Text_8094c07a58ad" xml:space="preserve">
+    <value>这是模组新增的规则。开启后，掉落的魔法咒语可带 1 或 2 条词缀（前缀和后缀各最多 1 条）。关闭后按原赛季及服务器规则只带 1 条。已有咒语不受影响。</value>
+  </data>
   <data name="Text_809765cacb05" xml:space="preserve">
-    <value>此联赛需要该模组。在该模组未安装或已停用时，LocalExile 不会加载此联赛。取消勾选即可将其从列表中移除。</value>
+    <value>此联盟需要该模组。在该模组未安装或已停用时，LocalExile 不会加载此联盟。取消勾选即可将其从列表中移除。</value>
+  </data>
+  <data name="Text_80aad27e1a37" xml:space="preserve">
+    <value>地图和章节首领必掉棺柩</value>
   </data>
   <data name="Text_80d16534322e" xml:space="preserve">
     <value>模组已构建。</value>
@@ -6195,6 +6660,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_810f5015c640" xml:space="preserve">
     <value>圣坛遭遇及其增益效果。</value>
+  </data>
+  <data name="Text_8110c755a013" xml:space="preserve">
+    <value>也拾取其他碎片，包括奉献和凡人碎片、塑界者、异界尊师和终极尊师碎片、伊瑞的钥匙、徽记、印记、裂隙石、释界及其他邀请函、宝库钥匙、余烬与回响。</value>
   </data>
   <data name="Text_81319fb532ca" xml:space="preserve">
     <value>你的本地账号</value>
@@ -6215,7 +6683,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>向下还原</value>
   </data>
   <data name="Text_819282fd4810" xml:space="preserve">
-    <value>以“{1}”模式创建“{0}”？{2} 现有赛季和存档会保留。</value>
+    <value>以“{1}”模式创建“{0}”？{2} 现有联盟和存档会保留。</value>
   </data>
   <data name="Text_81efa8f471e5" xml:space="preserve">
     <value>! 没有 {0} 建议：{1}</value>
@@ -6230,7 +6698,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>原地更新：不需要额外空间，但 {0} 会从这台电脑上移除。</value>
   </data>
   <data name="Text_827f97b449fa" xml:space="preserve">
-    <value>此联赛的父联赛链缺失或存在循环。请先恢复其定义再编辑。</value>
+    <value>此联盟的父联盟链缺失或存在循环。请先恢复其定义再编辑。</value>
   </data>
   <data name="Text_8280fb0ff956" xml:space="preserve">
     <value>安装 / 更新</value>
@@ -6383,7 +6851,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>此源码副本有多个 {0} 进程。</value>
   </data>
   <data name="Text_8520c2f3c841" xml:space="preserve">
-    <value>正在保存赛季配置…</value>
+    <value>正在保存联盟配置…</value>
   </data>
   <data name="Text_85329688700b" xml:space="preserve">
     <value>{0} 的 {2} 分支上没有 {1}</value>
@@ -6394,8 +6862,14 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_853c6a3cc7ff" xml:space="preserve">
     <value>更新并重启</value>
   </data>
+  <data name="Text_85450aea2f77" xml:space="preserve">
+    <value>设为 0 时所有区域均可掉落咒语。设为 68 时仅限 68 级及以上区域。咒语词缀阶级取决于物品等级。</value>
+  </data>
   <data name="Text_8550dd056667" xml:space="preserve">
     <value>尚未发布适用于 Linux 的发行版，因此将从源代码安装 LocalExile。</value>
+  </data>
+  <data name="Text_85844ae2a812" xml:space="preserve">
+    <value>觉醒石</value>
   </data>
   <data name="Text_8590a0fa1259" xml:space="preserve">
     <value>找到的 {0} 客户端（只读取）：</value>
@@ -6417,6 +6891,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_8624ca0fcb3c" xml:space="preserve">
     <value>画笔</value>
+  </data>
+  <data name="Text_865c62766f6b" xml:space="preserve">
+    <value>击杀地图或章节首领时至少掉落 1 个装有尸体的棺柩。</value>
   </data>
   <data name="Text_865fa5f68659" xml:space="preserve">
     <value>未向 Waypoint 提供设置</value>
@@ -6517,6 +6994,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_8876f4fff1c8" xml:space="preserve">
     <value>地图查看器</value>
   </data>
+  <data name="Text_8876fd030af3" xml:space="preserve">
+    <value>传奇虹吸石</value>
+  </data>
   <data name="Text_887d20992895" xml:space="preserve">
     <value>主题红色</value>
   </data>
@@ -6548,7 +7028,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>暂时无法更新 LocalExile。“开始游戏”会启动你现有的版本。</value>
   </data>
   <data name="Text_88e65a6c7315" xml:space="preserve">
-    <value>请先保存或放弃当前草稿，再更改联赛可见性。</value>
+    <value>请先保存或放弃当前草稿，再更改联盟可见性。</value>
   </data>
   <data name="Text_88ebcf1f69a8" xml:space="preserve">
     <value>使用 LocalExile 的 Auth 和 Patch 工具准备现有客户端副本。保留现有登录密钥。经过验证且受支持的 PathOfExile.exe（Steam 版为 PathOfExileSteam.exe）可用于更新过时的 Game.exe 及其修补副本；替换前会备份原有可执行文件。通过链接使用的客户端不会被修改。</value>
@@ -6572,7 +7052,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>正在读取…</value>
   </data>
   <data name="Text_896a0650d1eb" xml:space="preserve">
-    <value>使用模式 {1} 创建 {0} 吗？这将是一个以 Void 为目标的独立联赛，现有联赛和存档将保留。</value>
+    <value>使用模式 {1} 创建 {0} 吗？这将是一个以虚空为目标的独立联盟，现有联盟和存档将保留。</value>
   </data>
   <data name="Text_8978fb951f89" xml:space="preserve">
     <value>超出数量时删除较早的快照。每份快照的大小与数据库相当。</value>
@@ -6645,6 +7125,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_8aae8854ecda" xml:space="preserve">
     <value>无法使用提醒音效：{0}</value>
+  </data>
+  <data name="Text_8ab7f9856f66" xml:space="preserve">
+    <value>专家残酷不灭之火</value>
   </data>
   <data name="Text_8ad2eaa716dc" xml:space="preserve">
     <value>可游玩的联盟必须包含 Game 模块。</value>
@@ -6745,6 +7228,12 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_8c9e70a32535" xml:space="preserve">
     <value>打开迷宫布局</value>
   </data>
+  <data name="Text_8cca99b14074" xml:space="preserve">
+    <value>新增可转移、强化和添加词缀的工艺通货，支持传奇物品、死寂亡城、符文锻造和灾魇词缀，还加入可与虹吸石共存的禁忌虹吸石。</value>
+  </data>
+  <data name="Text_8ce42612009d" xml:space="preserve">
+    <value>设为 0 时沿用游戏的最低等级 20。设为 68 时仅在 68 级及以上区域掉落。词缀阶级仍取决于物品等级。</value>
+  </data>
   <data name="Text_8d099abe78af" xml:space="preserve">
     <value>关闭窗口时</value>
   </data>
@@ -6768,6 +7257,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_8d3a583f047c" xml:space="preserve">
     <value>从浏览中移除 {0} 吗？从中安装的模组会保留。</value>
+  </data>
+  <data name="Text_8d4237838bc2" xml:space="preserve">
+    <value>给予光耀者 5 个生效的小型天赋加成（佣兵和召唤物最大生命 +30%、伤害 +15%，连结技能施放速度 +20%，照亮范围 +25%）。</value>
   </data>
   <data name="Text_8d4aed67f128" xml:space="preserve">
     <value>正在为 LocalExile 准备 {0}…</value>
@@ -6805,6 +7297,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_8de4d4dac04c" xml:space="preserve">
     <value>第 2 代</value>
   </data>
+  <data name="Text_8e0394c4f604" xml:space="preserve">
+    <value>允许小地图传送</value>
+  </data>
   <data name="Text_8e18a81993ce" xml:space="preserve">
     <value>客户端未运行</value>
   </data>
@@ -6816,6 +7311,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_8e3cda3b4f8b" xml:space="preserve">
     <value>本地 HEAD 不可用</value>
+  </data>
+  <data name="Text_8e4399cf425b" xml:space="preserve">
+    <value>禁止添加的符文锻造附魔（Mods ID）。默认排除服务器尚未支持或未经验证的附魔。</value>
   </data>
   <data name="Text_8e5407e6fdc9" xml:space="preserve">
     <value>重命名配置文件</value>
@@ -6858,6 +7356,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_8ef7823ca89b" xml:space="preserve">
     <value>引导式安装</value>
+  </data>
+  <data name="Text_8f025e854de5" xml:space="preserve">
+    <value>禁忌虹吸石</value>
   </data>
   <data name="Text_8f030bdb2aed" xml:space="preserve">
     <value>请在它完成后再关闭 Waypoint。</value>
@@ -6943,6 +7444,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_9158396951bf" xml:space="preserve">
     <value>与“全部停止”相同：停止游戏、行走地图记录器、服务器和账号服务。</value>
   </data>
+  <data name="Text_9181eb9207d3" xml:space="preserve">
+    <value>稀有物品</value>
+  </data>
   <data name="Text_9189afb0e678" xml:space="preserve">
     <value>要从已保存的物品中删除 {0} 吗？</value>
   </data>
@@ -6964,14 +7468,23 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_91ff287c9730" xml:space="preserve">
     <value>商店标签页布局</value>
   </data>
+  <data name="Text_9204c7264f2f" xml:space="preserve">
+    <value>被夺走之物掉落权重</value>
+  </data>
   <data name="Text_9205e0dd7cb5" xml:space="preserve">
     <value>删除所选物品（Delete 键）；按住 Ctrl 或 Shift 可多选</value>
+  </data>
+  <data name="Text_920e413c7d41" xml:space="preserve">
+    <value>启用状态</value>
   </data>
   <data name="Text_920e9e98bd8c" xml:space="preserve">
     <value>选择模式以管理其模块和可用性。每个模式拥有独立的角色和仓库。</value>
   </data>
   <data name="Text_923f66176454" xml:space="preserve">
     <value>正在下载 {0} … {1:N0} KB</value>
+  </data>
+  <data name="Text_92465fc2d5cf" xml:space="preserve">
+    <value>排除地图，使最高阶词缀和数值取满规则对地图无效（/tto_maps）。</value>
   </data>
   <data name="Text_92480377fedd" xml:space="preserve">
     <value>相对击杀提供的常规宝石经验的比例。</value>
@@ -7003,11 +7516,17 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_92d2f77408b3" xml:space="preserve">
     <value>使用高级模式</value>
   </data>
+  <data name="Text_92d61e482090" xml:space="preserve">
+    <value>控制叠加层中从控制台或帮助运行斜杠命令、立即保存及重置数据包计数的功能。不会限制服务器内置聊天命令。</value>
+  </data>
   <data name="Text_92ed295821cb" xml:space="preserve">
     <value>这个游戏客户端与其他 LocalExile 副本共用：切换也会更改它们的设置。</value>
   </data>
   <data name="Text_92f0131f4770" xml:space="preserve">
     <value>将 Waypoint 可编辑的所有设置恢复为默认值吗？</value>
+  </data>
+  <data name="Text_92f1b6df02b9" xml:space="preserve">
+    <value>瓦尔宝石最大化</value>
   </data>
   <data name="Text_92f224a1cae1" xml:space="preserve">
     <value>已跳过 {0} 的 LECE 客户端部分：Client 文件夹是一个链接。</value>
@@ -7050,13 +7569,16 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>两者都保留</value>
   </data>
   <data name="Text_9373ec518492" xml:space="preserve">
-    <value>新联赛名称</value>
+    <value>新联盟名称</value>
   </data>
   <data name="Text_9381b171923f" xml:space="preserve">
     <value>此修订版本没有受支持的模组宿主。较早的 LocalExile 修订版本仍可正常启动。</value>
   </data>
   <data name="Text_93827aab09d1" xml:space="preserve">
     <value>“开始游戏”、模组、备份、账号、日志、控制台和工具。</value>
+  </data>
+  <data name="Text_939fa70c675f" xml:space="preserve">
+    <value>死亡回顾</value>
   </data>
   <data name="Text_93adccb219af" xml:space="preserve">
     <value>LocalExile 仍在运行</value>
@@ -7069,6 +7591,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_93c6b664dce6" xml:space="preserve">
     <value>浏览…</value>
+  </data>
+  <data name="Text_93d7eaf205f2" xml:space="preserve">
+    <value>禁忌圣所</value>
   </data>
   <data name="Text_93f25877bb69" xml:space="preserve">
     <value>安装前设置不可用</value>
@@ -7115,8 +7640,14 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_94b04d14b4fa" xml:space="preserve">
     <value>自动查找…</value>
   </data>
+  <data name="Text_94d1bf05d937" xml:space="preserve">
+    <value>符文石排除的附魔</value>
+  </data>
   <data name="Text_94e14eed87ef" xml:space="preserve">
     <value>客户端（PID {0}）已关闭</value>
+  </data>
+  <data name="Text_94ec0ea50d8d" xml:space="preserve">
+    <value>搜寻沉没的宝藏，掌控不灭之火的力量。独狼模式下不能交易或组队。</value>
   </data>
   <data name="Text_94f14913db82" xml:space="preserve">
     <value>更改 LECE 前请先关闭 Path of Exile。</value>
@@ -7160,6 +7691,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_957d8780ca9b" xml:space="preserve">
     <value>安装包版本与列表不符。请刷新后重试。</value>
   </data>
+  <data name="Text_95971523d400" xml:space="preserve">
+    <value>保留词缀原数值，包括强化效果。关闭后在词缀的数值范围内重骰。</value>
+  </data>
   <data name="Text_95b3615267b8" xml:space="preserve">
     <value>搜索已保存的物品</value>
   </data>
@@ -7200,6 +7734,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
 {4}
 {5}</value>
   </data>
+  <data name="Text_964bdef7b307" xml:space="preserve">
+    <value>强化石达到上限时重骰</value>
+  </data>
   <data name="Text_964cf7280ca9" xml:space="preserve">
     <value>要额外移除的名称（以逗号分隔）</value>
   </data>
@@ -7229,6 +7766,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_969ebdae3c68" xml:space="preserve">
     <value>让服务器和游戏继续运行</value>
+  </data>
+  <data name="Text_96a569317a7a" xml:space="preserve">
+    <value>符文石掉落几率</value>
   </data>
   <data name="Text_96acf3e37ff5" xml:space="preserve">
     <value>要放弃未保存的更改吗？</value>
@@ -7269,6 +7809,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_9753ec53268f" xml:space="preserve">
     <value>启用采集前，请检查 Python 和 Frida。</value>
   </data>
+  <data name="Text_975513c93515" xml:space="preserve">
+    <value>每次合并均要求拾取工具客户端提供过滤器可见的物品 ID，包括自动合并和聊天命令触发的合并。</value>
+  </data>
   <data name="Text_9773db12d339" xml:space="preserve">
     <value>{0} 处未提交的更改</value>
   </data>
@@ -7289,6 +7832,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_97d4be896069" xml:space="preserve">
     <value>条件</value>
+  </data>
+  <data name="Text_980d11504f31" xml:space="preserve">
+    <value>将地面掉落的魔法和稀有物品的词缀数值取满（/tto_drops_maxroll）。</value>
   </data>
   <data name="Text_9814c443a469" xml:space="preserve">
     <value>退出时会先停止此源码副本的服务，再关闭 Waypoint。如果游戏处于打开状态，你可以取消，或让一切保持运行。</value>
@@ -7341,6 +7887,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_98c0ff8a2347" xml:space="preserve">
     <value>模组设置</value>
   </data>
+  <data name="Text_98c45b80e5b4" xml:space="preserve">
+    <value>强化石的强化幅度</value>
+  </data>
   <data name="Text_98c6e5186bba" xml:space="preserve">
     <value>离线进度模拟</value>
   </data>
@@ -7352,6 +7901,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_98d3dd871595" xml:space="preserve">
     <value>最新 {0}</value>
+  </data>
+  <data name="Text_98decedfd769" xml:space="preserve">
+    <value>物品掉落时</value>
   </data>
   <data name="Text_98f334a494f1" xml:space="preserve">
     <value>“发放物品”需要 Waypoint Tools 模组：它把物品交给游戏中的角色。要从官方模组安装它吗？</value>
@@ -7422,6 +7974,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_9a71843838e4" xml:space="preserve">
     <value>从 Microsoft 的下载页面安装适用于 Windows x64 的 .NET 10 SDK，然后点击“再次检查”：Waypoint 会重新读取 PATH，无需重启。</value>
   </data>
+  <data name="Text_9a7ff6fdb1bc" xml:space="preserve">
+    <value>碎片和钥匙</value>
+  </data>
   <data name="Text_9a82f40e3cfb" xml:space="preserve">
     <value>该账号名称已被占用</value>
   </data>
@@ -7433,6 +7988,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_9a939257dd1b" xml:space="preserve">
     <value>添加词缀</value>
+  </data>
+  <data name="Text_9a9715b861a8" xml:space="preserve">
+    <value>用逗号分隔可使用叠加层高级操作和跨玩家快照的账号名。只筛选叠加层界面，不限制服务器聊天。单人本地服务器留空表示允许所有账号。</value>
   </data>
   <data name="Text_9aa6000ef944" xml:space="preserve">
     <value>要恢复 {0:g} 的存档吗？
@@ -7517,7 +8075,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>采集已停止。现有文件已保留。</value>
   </data>
   <data name="Text_9c45a66aeb78" xml:space="preserve">
-    <value>此联赛的列表中有一个未安装的模块。LocalExile 会跳过它。取消勾选即可将其从列表中移除。</value>
+    <value>此联盟的列表中有一个未安装的模块。LocalExile 会跳过它。取消勾选即可将其从列表中移除。</value>
   </data>
   <data name="Text_9c508bc48078" xml:space="preserve">
     <value>准备中</value>
@@ -7658,7 +8216,16 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>启用 LECE 客户端扩展（可选）</value>
   </data>
   <data name="Text_9ee98bd65288" xml:space="preserve">
-    <value>{0} 是为独立联赛制作的，这类联赛的角色和奖励不会进入 Standard。无法在最终通向 Standard 的联赛中启用它。</value>
+    <value>{0} 是为独立联盟制作的，这类联盟的角色和奖励不会进入标准联盟。无法在最终通向标准联盟的联盟中启用它。</value>
+  </data>
+  <data name="Text_9eee3475c918" xml:space="preserve">
+    <value>这颗传奇珠宝可像其他传奇珠宝一样由怪物掉落，带有 4 条随机荒林咒语词缀，限定使用 1 颗。关闭后恢复游戏数据中的限定遭遇掉落。</value>
+  </data>
+  <data name="Text_9ef610d83ca7" xml:space="preserve">
+    <value>只要不超过物品的前缀和后缀上限，已存储的前缀可替换后缀，后缀也可替换前缀。</value>
+  </data>
+  <data name="Text_9f0600e5de05" xml:space="preserve">
+    <value>残酷不灭之火</value>
   </data>
   <data name="Text_9f088dbebd6c" xml:space="preserve">
     <value>高级</value>
@@ -7688,19 +8255,22 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>此处已下载 LocalExile。</value>
   </data>
   <data name="Text_9f9c8a678785" xml:space="preserve">
-    <value>赛季定义玩家可选的旗帜及关联游戏模式。在“赛季”中选择各赛季使用的模块。</value>
+    <value>联盟定义玩家可选的旗帜及关联游戏模式。在“联盟”中选择各联盟使用的模块。</value>
   </data>
   <data name="Text_9fa77e063410" xml:space="preserve">
     <value>版本 {0} 已发布；当前为 {1}。更新期间，服务器和游戏会继续运行。</value>
   </data>
   <data name="Text_9fbb51827afb" xml:space="preserve">
-    <value>保存 {0} 的模块选择吗？更改将在服务器重启后生效，现有角色和其他联赛将保留。</value>
+    <value>保存 {0} 的模块选择吗？更改将在服务器重启后生效，现有角色和其他联盟将保留。</value>
   </data>
   <data name="Text_9fd728c66c9a" xml:space="preserve">
     <value>添加</value>
   </data>
   <data name="Text_9fd8a334357b" xml:space="preserve">
     <value>基础怪物群数量：{0}–{1}</value>
+  </data>
+  <data name="Text_9fecb420d06a" xml:space="preserve">
+    <value>搜寻沉没的宝藏，掌控不灭之火的力量。残酷模式下物品极为稀缺。</value>
   </data>
   <data name="Text_9fef61dcf9c8" xml:space="preserve">
     <value>正在等待你扫描并确认…</value>
@@ -7798,6 +8368,12 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_a209514cda81" xml:space="preserve">
     <value>删除此副本…</value>
   </data>
+  <data name="Text_a22fe62f20bf" xml:space="preserve">
+    <value>专家不灭之火</value>
+  </data>
+  <data name="Text_a230b466f7d6" xml:space="preserve">
+    <value>排除地图</value>
+  </data>
   <data name="Text_a25890814951" xml:space="preserve">
     <value>退出前停止服务</value>
   </data>
@@ -7812,6 +8388,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_a2b0e1cca90c" xml:space="preserve">
     <value>重新加载此已启用的模组及依赖它的模组。</value>
+  </data>
+  <data name="Text_a2c7d9d08ef5" xml:space="preserve">
+    <value>控制整个「仅最高阶词缀」模组的总开关（/tto_toggle）。</value>
   </data>
   <data name="Text_a2ccd3ea028e" xml:space="preserve">
     <value>指向另一个文件夹的链接</value>
@@ -7852,8 +8431,14 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_a34d444917a5" xml:space="preserve">
     <value>无法读取 {0}。请关闭游戏后重试。</value>
   </data>
+  <data name="Text_a35765681b39" xml:space="preserve">
+    <value>每件物品达到此强化词缀数量后便无法继续添加，惊喜装备强化的词缀也计入。</value>
+  </data>
   <data name="Text_a359209c9b61" xml:space="preserve">
     <value>选择 LocalExile 的安装位置</value>
+  </data>
+  <data name="Text_a36b2a220cce" xml:space="preserve">
+    <value>强化石最低区域等级</value>
   </data>
   <data name="Text_a37f0d9d865e" xml:space="preserve">
     <value>采集是可选的。现有文件会保留。</value>
@@ -7914,6 +8499,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_a46403b71ed5" xml:space="preserve">
     <value>已删除 {0} 个分支。</value>
+  </data>
+  <data name="Text_a4946de24b6e" xml:space="preserve">
+    <value>用 /loottools 拉近、拾取和合并附近的掉落物，也可使用可选的 LECE 工具栏按过滤器操作并快速重载过滤器。</value>
   </data>
   <data name="Text_a495d2996fdf" xml:space="preserve">
     <value>正在构建所选的 LocalExile 解决方案。</value>
@@ -7976,7 +8564,10 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>{0} 的 SHA-256 校验不匹配；未安装任何内容。</value>
   </data>
   <data name="Text_a549da446e61" xml:space="preserve">
-    <value>创建联赛</value>
+    <value>创建联盟</value>
+  </data>
+  <data name="Text_a5711a549fa0" xml:space="preserve">
+    <value>被夺走之物（That Which Was Taken）</value>
   </data>
   <data name="Text_a58b335cdd9f" xml:space="preserve">
     <value>安装数据提取所需的依赖项</value>
@@ -7991,10 +8582,13 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>护甲</value>
   </data>
   <data name="Text_a59d7373b9f4" xml:space="preserve">
-    <value>赛季详情与兼容性</value>
+    <value>联盟详情与兼容性</value>
   </data>
   <data name="Text_a5afdc83a791" xml:space="preserve">
     <value>授予 7 个光耀者小型天赋的全部加成。雇佣兵及召唤物最大生命提高 30%、伤害提高 45%，连接技能施法速度提高 20%，照亮范围提高 35%。</value>
+  </data>
+  <data name="Text_a5b1719d85b6" xml:space="preserve">
+    <value>惊喜装备添加的额外固定词缀也计入。</value>
   </data>
   <data name="Text_a5cccbcead7d" xml:space="preserve">
     <value>琥珀</value>
@@ -8038,6 +8632,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_a63d13fd9270" xml:space="preserve">
     <value>已为 {0} 部署 LECE 客户端文件。</value>
   </data>
+  <data name="Text_a63d32aa5b9f" xml:space="preserve">
+    <value>词缀数值取满</value>
+  </data>
   <data name="Text_a64988aa2c93" xml:space="preserve">
     <value>分支</value>
   </data>
@@ -8076,6 +8673,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_a704d8d4a818" xml:space="preserve">
     <value>账号名</value>
+  </data>
+  <data name="Text_a709b1d3efa9" xml:space="preserve">
+    <value>项链</value>
   </data>
   <data name="Text_a70c8d2c85f4" xml:space="preserve">
     <value>找不到托管宿主目录「{0}」。</value>
@@ -8134,11 +8734,17 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_a7edf82e783a" xml:space="preserve">
     <value>音效 {0}</value>
   </data>
+  <data name="Text_a7ee0e757c44" xml:space="preserve">
+    <value>合理模式仅限同类传奇物品拥有的词缀</value>
+  </data>
   <data name="Text_a80983dbe5df" xml:space="preserve">
     <value>需要 Gateway 正在运行、一个已启用且已构建的模组，以及位于可游玩区域的客户端（Python + Frida）。</value>
   </data>
   <data name="Text_a81c1cd77e8e" xml:space="preserve">
     <value>此文件夹与另一个 LocalExile 文件夹共用游戏客户端：那边的更改也会影响这里。</value>
+  </data>
+  <data name="Text_a81da5143b75" xml:space="preserve">
+    <value>拾取前稍作等待，先显示掉落标签、光柱并播放音效。关闭后立即拾取。</value>
   </data>
   <data name="Text_a8233259d1a0" xml:space="preserve">
     <value>物品等级 {0}</value>
@@ -8151,6 +8757,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_a89b896cdcfb" xml:space="preserve">
     <value>包含此文本的行（不区分大小写）</value>
+  </data>
+  <data name="Text_a8aefbf4fc38" xml:space="preserve">
+    <value>无限制模式按词缀自身权重选择，可用于该词缀能生效的任意装备</value>
   </data>
   <data name="Text_a8c6b33d9bb9" xml:space="preserve">
     <value>使用此客户端</value>
@@ -8201,7 +8810,7 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>无法选择源码副本：</value>
   </data>
   <data name="Text_aa3410e05ed5" xml:space="preserve">
-    <value>无法更改此联赛在角色创建界面的可见性。</value>
+    <value>无法更改此联盟在角色创建界面的可见性。</value>
   </data>
   <data name="Text_aa41e07a88cc" xml:space="preserve">
     <value>祛魔速度</value>
@@ -8215,6 +8824,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_aaa73ac77213" xml:space="preserve">
     <value>蛇</value>
   </data>
+  <data name="Text_aabff8b58455" xml:space="preserve">
+    <value>费西亚</value>
+  </data>
   <data name="Text_aac89777241c" xml:space="preserve">
     <value>{0} 正在运行；请在其完成后再更新。</value>
   </data>
@@ -8224,8 +8836,11 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_aaebb3beb0a2" xml:space="preserve">
     <value>模块路径无效。</value>
   </data>
+  <data name="Text_aafc7b0e9b9e" xml:space="preserve">
+    <value>武器</value>
+  </data>
   <data name="Text_aaffde82ab98" xml:space="preserve">
-    <value>以现有赛季为基础，选择其模式，然后为自定义赛季命名。</value>
+    <value>以现有联盟为基础，选择其模式，然后为自定义联盟命名。</value>
   </data>
   <data name="Text_ab04a325f523" xml:space="preserve">
     <value>查询版本时它没有响应。仍然使用它吗？</value>
@@ -8235,6 +8850,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_ab297e6421bb" xml:space="preserve">
     <value>粘贴 Path of Building 3.29 导出代码、原始 XML 或 pobb.in / poe.ninja / maxroll.gg 链接</value>
+  </data>
+  <data name="Text_ab3295eb20db" xml:space="preserve">
+    <value>禁止添加的闹鬼词缀（Mods ID）。默认排除服务器尚未支持的全抗、插槽颜色、抗性无法被穿透、秘能波动、按敏捷提高命中等词缀，以及尚未验证的避免点燃、避免感电两条词缀。</value>
   </data>
   <data name="Text_ab4657748d92" xml:space="preserve">
     <value>LocalExile 需要这些端口，但另一个程序正在监听它们。它可能是另一个 LocalExile 文件夹中的服务器，也可能是完全无关的程序。Waypoint 可以结束它，你也可以先查看一下。服务器在被结束前有机会保存；其他程序可能会丢失未保存的工作。</value>
@@ -8284,6 +8902,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_ac00cc972e64" xml:space="preserve">
     <value>{0}：值不符合设置声明</value>
   </data>
+  <data name="Text_ac064df8bde5" xml:space="preserve">
+    <value>灾魇石达到上限时的操作</value>
+  </data>
   <data name="Text_ac1488c5ec24" xml:space="preserve">
     <value>备份并创建</value>
   </data>
@@ -8294,10 +8915,13 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
     <value>隐藏</value>
   </data>
   <data name="Text_ac23ab480ba3" xml:space="preserve">
-    <value>启用时，专家残暴模式角色死亡后会进入虚空，无法继续游玩。关闭时，角色会转入上级赛季。</value>
+    <value>启用时，专家残酷模式角色死亡后会进入虚空，无法继续游玩。关闭时，角色会转入上级联盟。</value>
   </data>
   <data name="Text_ac287aa6c2e5" xml:space="preserve">
     <value>城镇停留点数</value>
+  </data>
+  <data name="Text_ac35b037e318" xml:space="preserve">
+    <value>物品基础防御百分位</value>
   </data>
   <data name="Text_ac4f361600ac" xml:space="preserve">
     <value>Waypoint 无法读取 {0} 中副本的版本。</value>
@@ -8319,6 +8943,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_acdf0279481b" xml:space="preserve">
     <value>导入到角色之前，请先在设置中检查工作区。</value>
+  </data>
+  <data name="Text_acf4224fe3b7" xml:space="preserve">
+    <value>工艺台</value>
   </data>
   <data name="Text_ad050d3449ef" xml:space="preserve">
     <value>已跟踪文件有修改</value>
@@ -8346,6 +8973,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_ad6e2a06e006" xml:space="preserve">
     <value>基础旗帜</value>
+  </data>
+  <data name="Text_ad8878cc2cd0" xml:space="preserve">
+    <value>天赋树方案</value>
   </data>
   <data name="Text_ad909a80eb9a" xml:space="preserve">
     <value>没有打开的拉取请求。</value>
@@ -8475,6 +9105,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_b006f64653aa" xml:space="preserve">
     <value>导入本地 zip…</value>
   </data>
+  <data name="Text_b0091a2b9dfe" xml:space="preserve">
+    <value>怪物 AI 更新方式</value>
+  </data>
   <data name="Text_b0091e7175aa" xml:space="preserve">
     <value>订单所需金币的倍率。</value>
   </data>
@@ -8489,6 +9122,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_b02009e44201" xml:space="preserve">
     <value>未声明</value>
+  </data>
+  <data name="Text_b026626ae1b2" xml:space="preserve">
+    <value>箭袋</value>
   </data>
   <data name="Text_b02714ee3224" xml:space="preserve">
     <value>可掉落的怪物稀有度</value>
@@ -8679,6 +9315,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_b41ab46bc5b4" xml:space="preserve">
     <value>默认关闭。为 PoE 3.29.3c/3.29.3d 加载客户端 LECE 覆盖层和插件，且不修改原版 Game.exe 或游戏资源包。</value>
   </data>
+  <data name="Text_b431c6a393cd" xml:space="preserve">
+    <value>首次登录时完成普通、残酷和无情难度的升华试炼，同步迷宫任务追踪和赛季试炼标记，并发放这三座迷宫的 6 点升华点数。升华职业仍需在迷宫中选择。</value>
+  </data>
   <data name="Text_b43c089ad433" xml:space="preserve">
     <value>在发行版中找不到 LocalExile {0}。</value>
   </data>
@@ -8706,6 +9345,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_b4ac6880ab69" xml:space="preserve">
     <value>聊天服务器的 IP 地址或主机名。</value>
   </data>
+  <data name="Text_b4b76bfbcecb" xml:space="preserve">
+    <value>传奇虹吸石最低区域等级</value>
+  </data>
   <data name="Text_b4bb971e7efe" xml:space="preserve">
     <value>增加服务器、分支和拉取请求、备份、性能、日志和控制台。此后 Waypoint 不会再自行更新 LocalExile。</value>
   </data>
@@ -8719,7 +9361,7 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
     <value>地心</value>
   </data>
   <data name="Text_b4fe28945512" xml:space="preserve">
-    <value>联赛可见性已保存，将在下次启动服务器后生效。</value>
+    <value>联盟可见性已保存，将在下次启动服务器后生效。</value>
   </data>
   <data name="Text_b5022456bffb" xml:space="preserve">
     <value>滚动到每一条新行</value>
@@ -8743,7 +9385,7 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
     <value>已保存</value>
   </data>
   <data name="Text_b61789ae5217" xml:space="preserve">
-    <value>请至少保留一个可供新角色选择的可玩联赛卡片。</value>
+    <value>请至少保留一个可供新角色选择的可玩联盟卡片。</value>
   </data>
   <data name="Text_b61d4817d0f1" xml:space="preserve">
     <value>按照 Agents/GettingStarted.md 第 4-5 步准备 Game.patched.exe</value>
@@ -8757,6 +9399,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_b63f1f48f79d" xml:space="preserve">
     <value>60 分钟</value>
   </data>
+  <data name="Text_b63f2d60d4b9" xml:space="preserve">
+    <value>允许掉落和使用。从传奇物品移除一条非固定词缀，存入充能传奇虹吸石，再将其作为非固定词缀添加到魔法或稀有物品上。保留原数值，不占用前缀或后缀。</value>
+  </data>
   <data name="Text_b63f548e775a" xml:space="preserve">
     <value>新副本能正常使用后，Waypoint 会先询问你，再删除旧的那份。</value>
   </data>
@@ -8765,6 +9410,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_b6578325df01" xml:space="preserve">
     <value>模组更改的工作方式</value>
+  </data>
+  <data name="Text_b6585392c740" xml:space="preserve">
+    <value>独狼专家残酷不灭之火</value>
   </data>
   <data name="Text_b65ffe0cec61" xml:space="preserve">
     <value>传送门</value>
@@ -8798,6 +9446,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_b6e2f62d6ea6" xml:space="preserve">
     <value>Waypoint 应将文件保存在哪里？</value>
+  </data>
+  <data name="Text_b713ed1c3da4" xml:space="preserve">
+    <value>显示藏身处棺柩图标</value>
   </data>
   <data name="Text_b7149c86d85e" xml:space="preserve">
     <value>已关闭的联盟和模式（{0}）</value>
@@ -8919,8 +9570,11 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_b8f6fa5921eb" xml:space="preserve">
     <value>“发放物品”需要 Frida，这是一个与正在运行的游戏通信的工具。Waypoint 可以将它安装到此 LocalExile 文件夹中。它大约占用 180 MB，部分杀毒软件会将其标记为可疑。</value>
   </data>
+  <data name="Text_b8f7c363043d" xml:space="preserve">
+    <value>搜寻沉没的宝藏，掌控不灭之火的力量。</value>
+  </data>
   <data name="Text_b8f92dd32433" xml:space="preserve">
-    <value>以“{1}”模式创建“{0}”？{2} 现有赛季和存档会保留。</value>
+    <value>以“{1}”模式创建“{0}”？{2} 现有联盟和存档会保留。</value>
   </data>
   <data name="Text_b8fc6d11809c" xml:space="preserve">
     <value>在 GitHub 上未找到 LECE 发行版（{0}）。</value>
@@ -8939,6 +9593,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_b9957b371d80" xml:space="preserve">
     <value>正在选择本地网关</value>
+  </data>
+  <data name="Text_b9a23dd2480b" xml:space="preserve">
+    <value>重骰一条灾魇词缀</value>
   </data>
   <data name="Text_b9bd06a6286b" xml:space="preserve">
     <value>安装 Node.js，然后运行：cd Tools\ooz; npm install</value>
@@ -9000,8 +9657,11 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_baaf468928e9" xml:space="preserve">
     <value>检查服务器端口</value>
   </data>
+  <data name="Text_bab4c75d0722" xml:space="preserve">
+    <value>戒指</value>
+  </data>
   <data name="Text_bac82328e0cd" xml:space="preserve">
-    <value>此联赛和模式未定义这一模块组合。未知组合已被阻止。</value>
+    <value>此联盟和模式未定义这一模块组合。未知组合已被阻止。</value>
   </data>
   <data name="Text_bad2b893e5a4" xml:space="preserve">
     <value>赛季</value>
@@ -9022,13 +9682,13 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
     <value>正在通过所选源码副本的原生客户端辅助程序发送 /game_data reload；正在等待 Gateway 确认。</value>
   </data>
   <data name="Text_bb213b706609" xml:space="preserve">
-    <value>目前没有联赛使用此模块。</value>
+    <value>目前没有联盟使用此模块。</value>
   </data>
   <data name="Text_bb4f5d64a99b" xml:space="preserve">
     <value>编辑器不认识基础类型 “{0}”；过滤器按原文处理。</value>
   </data>
   <data name="Text_bb5e603fa102" xml:space="preserve">
-    <value>接下来请选择模块并确认赛季配置。</value>
+    <value>接下来请选择模块并确认联盟配置。</value>
   </data>
   <data name="Text_bb5e6ee5e7fd" xml:space="preserve">
     <value>不保存并关闭</value>
@@ -9045,6 +9705,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_bb839f09f727" xml:space="preserve">
     <value>一键存仓</value>
   </data>
+  <data name="Text_bb9d2b720432" xml:space="preserve">
+    <value>觉醒石降低稀有传奇物品词缀的出现几率</value>
+  </data>
   <data name="Text_bbab9192a19e" xml:space="preserve">
     <value>无法加载设置</value>
   </data>
@@ -9059,6 +9722,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_bbdc5622633e" xml:space="preserve">
     <value>一切就绪。在 Waypoint 中点击“开始游戏”即可启动服务器和游戏。</value>
+  </data>
+  <data name="Text_bbe13c7cbfb7" xml:space="preserve">
+    <value>允许编辑角色</value>
   </data>
   <data name="Text_bbe8574175ab" xml:space="preserve">
     <value>正在停止…</value>
@@ -9084,6 +9750,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_bc4c25e7fa02" xml:space="preserve">
     <value>小地图图标和光柱</value>
   </data>
+  <data name="Text_bc4c9c3db99d" xml:space="preserve">
+    <value>为 PoE1 提供类似《流放之路 2》的死亡总结。死亡后可查看承伤总量和速度、各类型伤害的承受量与减免量及对应的持续伤害、可滚动的攻击者编号列表、异常状态、减益和致命一击。按 Alt+D 切换面板（需 LECE），或用 /recap 在聊天中查看。模组轻量，已在实际客户端进行性能测试。</value>
+  </data>
   <data name="Text_bc5cf0efe679" xml:space="preserve">
     <value>连线模式为预测模式</value>
   </data>
@@ -9105,6 +9774,12 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_bca5f64eb6ea" xml:space="preserve">
     <value>拉取请求 #{0}</value>
   </data>
+  <data name="Text_bcb29a2d0427" xml:space="preserve">
+    <value>禁忌虹吸石掉落来源</value>
+  </data>
+  <data name="Text_bd0a6d79fcb3" xml:space="preserve">
+    <value>咒语最多有两条词缀（模组新增）</value>
+  </data>
   <data name="Text_bd12187abc3e" xml:space="preserve">
     <value>稍后删除旧的那份</value>
   </data>
@@ -9113,6 +9788,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_bd19f1c3f750" xml:space="preserve">
     <value>游戏设置配置文件</value>
+  </data>
+  <data name="Text_bd2456c0c6c8" xml:space="preserve">
+    <value>创建角色时可勾选跳过剧情（需 LECE），也可使用 /skipcampaign。符合条件的角色直接从卡鲁海岸开始，应用剧情任务标记、万神殿神祇、莉莉·罗斯解锁项、天赋与返还书、奇塔弗惩罚、传送点、返还点和升华试炼进度。</value>
   </data>
   <data name="Text_bd32489f9253" xml:space="preserve">
     <value>玩家社交功能，包括组队和好友。</value>
@@ -9180,6 +9858,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_bea0d2e14dfa" xml:space="preserve">
     <value>外部控制无操作达到此秒数后，机器人恢复常规 AI。</value>
   </data>
+  <data name="Text_bea6deeb1782" xml:space="preserve">
+    <value>控制叠加层「角色」中的等级、金币、天赋返还点和属性刷新操作。仅影响界面，不限制全服权限。</value>
+  </data>
   <data name="Text_beb8194bc458" xml:space="preserve">
     <value>移至</value>
   </data>
@@ -9210,6 +9891,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_bf364a87ff5b" xml:space="preserve">
     <value>玩家每次选择魔力时获得的最大魔力值。</value>
   </data>
+  <data name="Text_bf46505e8162" xml:space="preserve">
+    <value>与虹吸石模组一样，虹吸石可从世界通货掉落池中掉落。</value>
+  </data>
   <data name="Text_bf6124f24491" xml:space="preserve">
     <value>严格程度</value>
   </data>
@@ -9223,7 +9907,7 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
     <value>限时挑战</value>
   </data>
   <data name="Text_bfce30bdebb8" xml:space="preserve">
-    <value>只要所需的模块已启用，这里可以启用任何已安装的模块。此联赛自身的模块组保持启用，为独立联赛制作的模块只能用于独立联赛。</value>
+    <value>只要所需的模块已启用，这里可以启用任何已安装的模块。此联盟自身的模块组保持启用，为独立联盟制作的模块只能用于独立联盟。</value>
   </data>
   <data name="Text_bffd26352bd5" xml:space="preserve">
     <value>保存关闭偏好前会询问你一次。</value>
@@ -9242,6 +9926,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_c032d8c45d13" xml:space="preserve">
     <value>选择安装</value>
+  </data>
+  <data name="Text_c0421deed267" xml:space="preserve">
+    <value>独狼标准</value>
   </data>
   <data name="Text_c04278c627e5" xml:space="preserve">
     <value>请点击“停止游戏”，然后再切换。</value>
@@ -9295,7 +9982,7 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
     <value>发行版会覆盖存有你自己数据的 {0}；未做任何更改</value>
   </data>
   <data name="Text_c11f5de55114" xml:space="preserve">
-    <value>仅允许此联赛和模式中已定义的组合。专用玩法模块组必须保持完整；兼容性未知的组合会被阻止。</value>
+    <value>仅允许此联盟和模式中已定义的组合。专用玩法模块组必须保持完整；兼容性未知的组合会被阻止。</value>
   </data>
   <data name="Text_c12805c5fe6e" xml:space="preserve">
     <value>品质：+{0}%</value>
@@ -9384,6 +10071,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_c2ce3224739f" xml:space="preserve">
     <value>{0}：{1}。显示服务详情。</value>
   </data>
+  <data name="Text_c2da45688271" xml:space="preserve">
+    <value>传奇虹吸石掉落几率</value>
+  </data>
   <data name="Text_c2e0c347e274" xml:space="preserve">
     <value>联盟模组</value>
   </data>
@@ -9404,6 +10094,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_c34b0f2c4589" xml:space="preserve">
     <value>银色财宝</value>
+  </data>
+  <data name="Text_c3594092faf5" xml:space="preserve">
+    <value>仅最高阶词缀</value>
   </data>
   <data name="Text_c35c701a7673" xml:space="preserve">
     <value>在 Waypoint 中，此模块始终使用同一个图标。</value>
@@ -9459,6 +10152,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_c4f598c6c316" xml:space="preserve">
     <value>第 2 步，共 2 步 · 模块与确认</value>
   </data>
+  <data name="Text_c4f7a200b0da" xml:space="preserve">
+    <value>替换一条额外固定词缀</value>
+  </data>
   <data name="Text_c4fd0e46ae2d" xml:space="preserve">
     <value>已略过，此游戏没有：{0}</value>
   </data>
@@ -9492,6 +10188,12 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   <data name="Text_c587c2601ccf" xml:space="preserve">
     <value>视野</value>
   </data>
+  <data name="Text_c5a7ade29a6e" xml:space="preserve">
+    <value>强化石适用范围</value>
+  </data>
+  <data name="Text_c5b3f4711eeb" xml:space="preserve">
+    <value>强制最高等级 +1（21 级）</value>
+  </data>
   <data name="Text_c5bb39f523b4" xml:space="preserve">
     <value>正在安装 Frida…</value>
   </data>
@@ -9509,6 +10211,9 @@ Waypoint 会先创建存档备份，然后创建包含全部导入装备、药�
   </data>
   <data name="Text_c64f7b6b537a" xml:space="preserve">
     <value>跳过剧情的角色首次登录时至少获得此数量的天赋重置点。</value>
+  </data>
+  <data name="Text_c650c67a222f" xml:space="preserve">
+    <value>允许永久佣兵穿戴已鉴定的传奇胸甲。关闭后已装备的胸甲仍生效。没有 LECE 或有临时佣兵时可使用 /merc326 equip。</value>
   </data>
   <data name="Text_c651e0a3c2c6" xml:space="preserve">
     <value>仅最高阶</value>
@@ -9589,6 +10294,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_c7c78e5406ce" xml:space="preserve">
     <value>使用独立的游戏设置…</value>
   </data>
+  <data name="Text_c7d39a39bab0" xml:space="preserve">
+    <value>亡城石最低区域等级</value>
+  </data>
   <data name="Text_c7e19845a7df" xml:space="preserve">
     <value>这是来自 Steam 的客户端，而此 LocalExile 版本太旧，无法使用它。请先更新 LocalExile，或选择独立客户端。</value>
   </data>
@@ -9617,13 +10325,13 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>这不是物品：请在 Path of Building 或游戏中用 Ctrl+C 复制一件物品。</value>
   </data>
   <data name="Text_c86ca7b723e9" xml:space="preserve">
-    <value>在所有联赛中运行的模组。取消勾选即可将其从列表中移除。</value>
+    <value>在所有联盟中运行的模组。取消勾选即可将其从列表中移除。</value>
   </data>
   <data name="Text_c87d285421d0" xml:space="preserve">
     <value>无法选择经过测试的版本（git 退出代码 {0}）。</value>
   </data>
   <data name="Text_c881ce2fb9a6" xml:space="preserve">
-    <value>{0} 包含一种游戏模式的规则。可以为在 Waypoint 中创建、并以下列之一为基础的联赛启用：{1}。</value>
+    <value>{0} 包含一种游戏模式的规则。可以为在 Waypoint 中创建、并以下列之一为基础的联盟启用：{1}。</value>
   </data>
   <data name="Text_c888f98938da" xml:space="preserve">
     <value>{0} 天前</value>
@@ -9682,8 +10390,11 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_c9665c96a867" xml:space="preserve">
     <value>青柠</value>
   </data>
+  <data name="Text_c96f66ca6398" xml:space="preserve">
+    <value>在魔法或稀有物品上使用炼金石、改造石、蜕变石、混沌石、富豪石、崇高石等通货时，词缀必为物品等级允许的最高阶（/tto_items）。</value>
+  </data>
   <data name="Text_c9aea31b5411" xml:space="preserve">
-    <value>此联赛包含自定义代码，或没有可复用的源码模板，无法安全复制。</value>
+    <value>此联盟包含自定义代码，或没有可复用的源码模板，无法安全复制。</value>
   </data>
   <data name="Text_c9b2c9b72ddd" xml:space="preserve">
     <value>关闭窗口时要执行什么操作？</value>
@@ -9706,6 +10417,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_c9efab217fdd" xml:space="preserve">
     <value>无法从 GitHub 下载 {0}；请稍后重试。</value>
   </data>
+  <data name="Text_c9f69bc8c283" xml:space="preserve">
+    <value>胸甲</value>
+  </data>
   <data name="Text_ca0a76c99b1e" xml:space="preserve">
     <value>安装向导会从源码新装一份 LocalExile。你现有的那份要如何处理？</value>
   </data>
@@ -9717,6 +10431,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_ca4e5268289a" xml:space="preserve">
     <value>{1} 的 {0} 个备份</value>
+  </data>
+  <data name="Text_ca60a187a854" xml:space="preserve">
+    <value>搜寻沉没的宝藏，掌控不灭之火的力量。独狼残酷模式下物品极为稀缺。</value>
   </data>
   <data name="Text_ca6482a42bab" xml:space="preserve">
     <value>爆炸</value>
@@ -9734,6 +10451,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_ca895d35b3b0" xml:space="preserve">
     <value>此驱动器可用空间为 {0:0.#} GB；LocalExile 及其客户端约需 {1:0} GB。</value>
+  </data>
+  <data name="Text_cae662172fd4" xml:space="preserve">
+    <value>基础模式</value>
   </data>
   <data name="Text_cae7d57bc067" xml:space="preserve">
     <value>停止</value>
@@ -9778,7 +10498,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>更改玩家账号前，请停止本地账号服务。</value>
   </data>
   <data name="Text_cba975052fbd" xml:space="preserve">
-    <value>请先保存赛季设置，再应用模块选择。</value>
+    <value>请先保存联盟设置，再应用模块选择。</value>
   </data>
   <data name="Text_cbbc27bb2e5d" xml:space="preserve">
     <value>发布版本或文件已变更。请在“浏览”中核对来源。</value>
@@ -9798,17 +10518,20 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_cc2162d992f4" xml:space="preserve">
     <value>客户端在准备过程中发生了更改。请关闭其官方启动器后重试。</value>
   </data>
+  <data name="Text_cc46dee328ee" xml:space="preserve">
+    <value>调整地图中每只熔炉怪物掉落火炎精晶和水晶精晶的几率（区域等级 68 以上）。物品数量也会影响几率。设为 0 禁用精晶掉落。</value>
+  </data>
   <data name="Text_cc490cdeff7b" xml:space="preserve">
     <value>依赖项已安装。</value>
   </data>
   <data name="Text_cc4a7b5f5a97" xml:space="preserve">
-    <value>此赛季仅定义了“{0}”模式，无法选择其他模式。</value>
+    <value>此联盟仅定义了“{0}”模式，无法选择其他模式。</value>
   </data>
   <data name="Text_cc51fa5b015a" xml:space="preserve">
     <value>Waypoint 无法为这个 LocalExile 下载游戏。</value>
   </data>
   <data name="Text_cc60bacb8e65" xml:space="preserve">
-    <value>由运行此模组的所有联赛共用。</value>
+    <value>由运行此模组的所有联盟共用。</value>
   </data>
   <data name="Text_cc813a147bc7" xml:space="preserve">
     <value>由编辑器未显示的规则决定：{0}</value>
@@ -9915,11 +10638,14 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_cebea94648e1" xml:space="preserve">
     <value>陷阱与谜题</value>
   </data>
+  <data name="Text_cec08e5daf3a" xml:space="preserve">
+    <value>经典模式仅限同类物品，例如武器词缀可转移到任意武器，腰带词缀仅可转移到腰带</value>
+  </data>
   <data name="Text_cec3a9b89b2e" xml:space="preserve">
     <value>数据</value>
   </data>
   <data name="Text_cee432038152" xml:space="preserve">
-    <value>已结束或不可玩的联赛定义为只读。</value>
+    <value>已结束或不可玩的联盟定义为只读。</value>
   </data>
   <data name="Text_cef20f906175" xml:space="preserve">
     <value>{0} 行</value>
@@ -9946,7 +10672,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>熔火冥狱（3.21）。在区域内引导熔炉，揭示并升级武器和盾牌的熔火天赋树。支持出售奖励、精晶、史前遗迹和泰坦族的熔炉合成台。可选 LECE 客户端插件恢复原生熔炉弹窗、天赋分支选择、经验预览条、按住鼠标引导、完成高亮，以及键鼠模式下用重铸石取消天赋点。</value>
   </data>
   <data name="Text_cf53cb353693" xml:space="preserve">
-    <value>没有 {0}，新联赛会沿用“{1}”的模式，但不包含其规则或内容。</value>
+    <value>没有 {0}，新联盟会沿用“{1}”的模式，但不包含其规则或内容。</value>
   </data>
   <data name="Text_cf5c6c0d1737" xml:space="preserve">
     <value>退出 Waypoint 时服务会继续运行。</value>
@@ -9960,8 +10686,14 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_cfa63e97e7e5" xml:space="preserve">
     <value>启用模组</value>
   </data>
+  <data name="Text_cfaf4e935ebf" xml:space="preserve">
+    <value>新增虹吸石和充能虹吸石，通过类似重组器的原生词缀选择界面，从一件魔法或稀有物品提取一条非固定词缀并赋予另一件物品。</value>
+  </data>
   <data name="Text_cfc1d283500c" xml:space="preserve">
     <value>已保留，{0:0.#} GB</value>
+  </data>
+  <data name="Text_cfd1c3e31c2e" xml:space="preserve">
+    <value>传奇虹吸石可赋予传奇词缀的物品</value>
   </data>
   <data name="Text_cfdbaf444ec1" xml:space="preserve">
     <value>本地其他赛季（含专家模式）采用哪个国际服赛季的价格。</value>
@@ -10020,11 +10752,17 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d16948e73a68" xml:space="preserve">
     <value>未检查</value>
   </data>
+  <data name="Text_d17849e1864b" xml:space="preserve">
+    <value>有至少一个叠加层客户端连接时，统计服务器发往客户端的操作码。</value>
+  </data>
   <data name="Text_d17cf3164169" xml:space="preserve">
     <value>使用我已有的 LocalExile 文件夹</value>
   </data>
   <data name="Text_d198ed30d09b" xml:space="preserve">
     <value>拓印</value>
+  </data>
+  <data name="Text_d19c7cb315f1" xml:space="preserve">
+    <value>开启后，同一赛季中须至少有一个存活角色满足以下任一条件，达到通关等级、位于卡鲁海岸或位于终局地图（MapWorlds*）。独狼和专家模式的死亡隔离规则仍生效。</value>
   </data>
   <data name="Text_d1a0b329a72b" xml:space="preserve">
     <value>添加物品</value>
@@ -10062,6 +10800,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d22e9e7b8580" xml:space="preserve">
     <value>未构建</value>
   </data>
+  <data name="Text_d2300d50db3c" xml:space="preserve">
+    <value>在 Gateway 控制台记录死寂亡城目录加载和棺柩掉落情况。</value>
+  </data>
   <data name="Text_d239f70bf53f" xml:space="preserve">
     <value>正在检查采集依赖项</value>
   </data>
@@ -10074,6 +10815,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d25b4f9d54c0" xml:space="preserve">
     <value>传奇物品</value>
   </data>
+  <data name="Text_d28667d78ece" xml:space="preserve">
+    <value>觉醒石掉落几率</value>
+  </data>
   <data name="Text_d28ba9543395" xml:space="preserve">
     <value>代理模式（version.dll）需要有效的 ProxyVersionDllSourcePath。</value>
   </data>
@@ -10082,6 +10826,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_d2b98fb53714" xml:space="preserve">
     <value>旅行</value>
+  </data>
+  <data name="Text_d2eb642e6489" xml:space="preserve">
+    <value>独狼残酷模式下物品极为稀缺。角色死亡后会转移到独狼残酷联盟。</value>
   </data>
   <data name="Text_d31a3f2d75d3" xml:space="preserve">
     <value>开启后，通过掉落数据覆盖将未充能的虹吸石加入 LocalExile 的通货掉落池。</value>
@@ -10116,6 +10863,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d36be6494248" xml:space="preserve">
     <value>排队</value>
   </data>
+  <data name="Text_d37e8c2c790f" xml:space="preserve">
+    <value>服务器向已连接的叠加层客户端发送权威位置和角色同步信息的频率。</value>
+  </data>
   <data name="Text_d3b65b039981" xml:space="preserve">
     <value>{0} 尚未构建：请先启动一次服务器（live.ps1 会构建它）</value>
   </data>
@@ -10125,6 +10875,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d3c3517c3d57" xml:space="preserve">
     <value>此处已安装 LocalExile {0}。</value>
   </data>
+  <data name="Text_d3cc06aec68c" xml:space="preserve">
+    <value>灾魇石可选词缀</value>
+  </data>
   <data name="Text_d3d8d0a92084" xml:space="preserve">
     <value>联盟设置</value>
   </data>
@@ -10132,7 +10885,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>超级严格+</value>
   </data>
   <data name="Text_d40afb35e5e4" xml:space="preserve">
-    <value>属于此联赛自身的模块组。停用前会先询问。</value>
+    <value>属于此联盟自身的模块组。停用前会先询问。</value>
   </data>
   <data name="Text_d40fa4bb924b" xml:space="preserve">
     <value>切换到代理模式前还原 Game.patched.exe 失败：{0}</value>
@@ -10144,10 +10897,13 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>所选模式：{0}</value>
   </data>
   <data name="Text_d44e7c1b6628" xml:space="preserve">
-    <value>请选择基础赛季。</value>
+    <value>请选择基础联盟。</value>
   </data>
   <data name="Text_d452583a74d0" xml:space="preserve">
     <value>按钮</value>
+  </data>
+  <data name="Text_d4528ea1685a" xml:space="preserve">
+    <value>物品掉落或首次进入约一屏范围后，等待多久再拾取，步长为 0.5 秒。</value>
   </data>
   <data name="Text_d46497f64e95" xml:space="preserve">
     <value>未切换：{0}</value>
@@ -10170,6 +10926,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d4a9af8b6322" xml:space="preserve">
     <value>已略去 {0} 个灌注辅助：LocalExile 启动过一次后，此存档才能保存它们。请启动后再停止，然后重新导入。</value>
   </data>
+  <data name="Text_d4ab13158e64" xml:space="preserve">
+    <value>地图佣兵等级跟随玩家等级</value>
+  </data>
   <data name="Text_d4ac58091b02" xml:space="preserve">
     <value>灰色</value>
   </data>
@@ -10191,6 +10950,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d505316d6f5f" xml:space="preserve">
     <value>退出会完全关闭 Waypoint。无论哪种方式，服务器和游戏都会继续运行。</value>
   </data>
+  <data name="Text_d50f7d8768f4" xml:space="preserve">
+    <value>魔法或稀有物品可拥有的传奇词缀数量。这些词缀不计入前后缀。</value>
+  </data>
   <data name="Text_d560cfcd35da" xml:space="preserve">
     <value>简体中文</value>
   </data>
@@ -10207,7 +10969,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>毒素</value>
   </data>
   <data name="Text_d5b3d9ec5cda" xml:space="preserve">
-    <value>正在刷新赛季和模块…</value>
+    <value>正在刷新联盟和模块…</value>
   </data>
   <data name="Text_d5b898262c7c" xml:space="preserve">
     <value>将要进行的操作</value>
@@ -10257,14 +11019,14 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d6c2db9f9f44" xml:space="preserve">
     <value>建造与外观</value>
   </data>
-  <data name="Text_d6cad96724fa" xml:space="preserve">
-    <value>Waypoint 无法移动链接文件或文件夹。</value>
-  </data>
   <data name="Text_d6d6be81ee89" xml:space="preserve">
     <value>{0} 已是最新。“重启服务器”（或“开始游戏”）会构建它。</value>
   </data>
   <data name="Text_d6e2428f2f31" xml:space="preserve">
     <value>{0} 宝石</value>
+  </data>
+  <data name="Text_d6eaec65e742" xml:space="preserve">
+    <value>装备</value>
   </data>
   <data name="Text_d6eafe823591" xml:space="preserve">
     <value>下载</value>
@@ -10299,6 +11061,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d762e323adff" xml:space="preserve">
     <value>玩法模块</value>
   </data>
+  <data name="Text_d77b7eaf1151" xml:space="preserve">
+    <value>觉醒石每件物品的额外固定词缀上限</value>
+  </data>
   <data name="Text_d7967cfaaec9" xml:space="preserve">
     <value>选择一个新的或空的文件夹，或你已安装的发行版。你的游戏客户端也会复制到这里。</value>
   </data>
@@ -10318,7 +11083,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>使用方：{0}</value>
   </data>
   <data name="Text_d7e4d0635215" xml:space="preserve">
-    <value>请为赛季命名以继续。</value>
+    <value>请为联盟命名以继续。</value>
   </data>
   <data name="Text_d8161e94c679" xml:space="preserve">
     <value>来源不可用。已暂停更新。</value>
@@ -10336,7 +11101,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>GitHub PR 列表不可用。本地/已获取的分支仍可使用；输入 PR 编号可直接尝试。</value>
   </data>
   <data name="Text_d8216570a4e4" xml:space="preserve">
-    <value>仅限独立联赛</value>
+    <value>仅限独立联盟</value>
   </data>
   <data name="Text_d82d265d278c" xml:space="preserve">
     <value>安装或打开 LocalExile 的正式发布版。它有自己的角色；你在这里的角色会保留在此文件夹中。</value>
@@ -10383,6 +11148,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d8fa281be888" xml:space="preserve">
     <value>每阶递增等级</value>
   </data>
+  <data name="Text_d9010aef6d4d" xml:space="preserve">
+    <value>允许掉落和使用。为魔法、稀有或传奇武器添加随机拓荒赛季符文锻造附魔，替换此前由此石添加的附魔。</value>
+  </data>
   <data name="Text_d905a1b69dbd" xml:space="preserve">
     <value>高于物品等级</value>
   </data>
@@ -10390,7 +11158,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>Frida 已安装。请再次点击“发放物品”。</value>
   </data>
   <data name="Text_d921a507c60b" xml:space="preserve">
-    <value>模块图标已保存在 Waypoint 中，由“模块”和“联赛”面板共用；LocalExile 未被修改。</value>
+    <value>模块图标已保存在 Waypoint 中，由“模块”和“联盟”面板共用；LocalExile 未被修改。</value>
   </data>
   <data name="Text_d925d14bd40e" xml:space="preserve">
     <value>未保存 — 将在服务器重启后生效。</value>
@@ -10412,6 +11180,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_d958fa43d8ce" xml:space="preserve">
     <value>未切换：没有备份。</value>
+  </data>
+  <data name="Text_d96e71451f0f" xml:space="preserve">
+    <value>灾魇石掉落几率</value>
   </data>
   <data name="Text_d9728860666f" xml:space="preserve">
     <value>同时拾取命运卡。</value>
@@ -10446,11 +11217,14 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
 {3}
 {4}</value>
   </data>
+  <data name="Text_da64fd4c6663" xml:space="preserve">
+    <value>残酷模式下物品极为稀缺。角色死亡后会转移到残酷联盟。</value>
+  </data>
   <data name="Text_da79ad6da3cf" xml:space="preserve">
     <value>盗贼流放者</value>
   </data>
   <data name="Text_da86bbbc05e9" xml:space="preserve">
-    <value>关于模组、模块和赛季</value>
+    <value>关于模组、模块和联盟</value>
   </data>
   <data name="Text_dacfa5546a95" xml:space="preserve">
     <value>像拾取金币一样自动拾取附近的通货，包括宝珠、卷轴、精华、化石、油瓶和裂片，也可选拾取命运卡和圣甲虫。可调整范围并指定排除项目。装备、药剂和宝石始终留在地上。</value>
@@ -10502,6 +11276,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_db4cea7c5a2c" xml:space="preserve">
     <value>流放之路，已为本地服务器修补</value>
   </data>
+  <data name="Text_db58922c2c0f" xml:space="preserve">
+    <value>独狼专家残酷</value>
+  </data>
   <data name="Text_db6fbf13e454" xml:space="preserve">
     <value>便携</value>
   </data>
@@ -10510,6 +11287,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_db9a4c7d4c19" xml:space="preserve">
     <value>CPU</value>
+  </data>
+  <data name="Text_dbadff6f3a45" xml:space="preserve">
+    <value>将工艺台上同一件物品新出现的工艺词缀数值取满（/tto_bench）。</value>
   </data>
   <data name="Text_dbb7746cb50c" xml:space="preserve">
     <value>无法导入构筑</value>
@@ -10528,6 +11308,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_dc0a0a26052e" xml:space="preserve">
     <value>浏览其他位置…</value>
+  </data>
+  <data name="Text_dc20b3d5d2cd" xml:space="preserve">
+    <value>幽魂库</value>
   </data>
   <data name="Text_dc4341a35952" xml:space="preserve">
     <value>新增虹吸石和充能虹吸石。可通过类似重组器的原生词缀选择界面，或使用聊天命令 /siphon，从一件魔法或稀有物品提取显式词缀，再将它转移到另一件物品。</value>
@@ -10589,6 +11372,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_dd0abeaace42" xml:space="preserve">
     <value>工艺前缀</value>
   </data>
+  <data name="Text_dd0db4b4df47" xml:space="preserve">
+    <value>经典模式按原赛季的物品类型限制和权重选择词缀</value>
+  </data>
   <data name="Text_dd3db6ac0dfb" xml:space="preserve">
     <value>添加条目</value>
   </data>
@@ -10597,6 +11383,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_bb2849d48097" xml:space="preserve">
     <value>确定要卸载 {0} 吗？移除的文件将移至 {1}。设置将保留。</value>
+  </data>
+  <data name="Text_dd481b1f4bc5" xml:space="preserve">
+    <value>允许世界旅行和任务操作</value>
   </data>
   <data name="Text_dd543c81626e" xml:space="preserve">
     <value>Frida 是可选组件；Linux 暂不支持其游戏控制功能。</value>
@@ -10610,8 +11399,14 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_dd78b6f9dc9e" xml:space="preserve">
     <value>模式选项：{0}</value>
   </data>
+  <data name="Text_dd8ac2b504dc" xml:space="preserve">
+    <value>觉醒石可选词缀</value>
+  </data>
   <data name="Text_ddbbe6445504" xml:space="preserve">
     <value>将 {0} 快进到 LocalExile 的版本；如果它有自己的提交，则会拒绝</value>
+  </data>
+  <data name="Text_ddbc21ff64fa" xml:space="preserve">
+    <value>无限制模式可转移到任意装备，仅对物品本身生效的词缀（局部属性、插槽等）仍限同类物品</value>
   </data>
   <data name="Text_ddc95fd087c9" xml:space="preserve">
     <value>使用 LocalExile 的 Auth 和 Patch 工具准备现有的客户端副本。现有密钥会保留。会创建缺失的密钥和 Game.patched.exe，并将该副本的网关列表设为 localhost。绝不会覆盖已有的已准备可执行文件。</value>
@@ -10656,7 +11451,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>已保存启用：{0}</value>
   </data>
   <data name="Text_de86c9b49a36" xml:space="preserve">
-    <value>此自定义赛季中，专家模式下的死亡是永久的。</value>
+    <value>此自定义联盟中，专家模式下的死亡是永久的。</value>
   </data>
   <data name="Text_de8ce4325230" xml:space="preserve">
     <value>新副本可以正常使用后，删除旧副本前先询问。</value>
@@ -10843,7 +11638,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>就绪。</value>
   </data>
   <data name="Text_e20fabf6c46b" xml:space="preserve">
-    <value>所选赛季定义：{0}</value>
+    <value>所选联盟定义：{0}</value>
   </data>
   <data name="Text_e21cbdbe5596" xml:space="preserve">
     <value>在 LocalExile 上</value>
@@ -10897,7 +11692,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>LocalExile 根目录不支持重定向路径。</value>
   </data>
   <data name="Text_e2d7e028d41a" xml:space="preserve">
-    <value>新建联赛</value>
+    <value>新建联盟</value>
   </data>
   <data name="Text_e2db0b44df99" xml:space="preserve">
     <value>房间预设锚点；实际怪物及其位置可能不同。</value>
@@ -10945,7 +11740,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>已发布的 LocalExile：经过测试，在你同意时更新。</value>
   </data>
   <data name="Text_e3ba7472396e" xml:space="preserve">
-    <value>{0} 包含一种游戏模式的规则。在此启用后，这些规则将从下次服务器启动起对此联赛的所有角色生效，但不包含该模式自身的技能、商人和任务奖励，游戏仍按原样显示此联赛。取消勾选即可恢复。</value>
+    <value>{0} 包含一种游戏模式的规则。在此启用后，这些规则将从下次服务器启动起对此联盟的所有角色生效，但不包含该模式自身的技能、商人和任务奖励，游戏仍按原样显示此联盟。取消勾选即可恢复。</value>
   </data>
   <data name="Text_e3c125b0b8e9" xml:space="preserve">
     <value>自然掉落来源</value>
@@ -10953,11 +11748,17 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_e3e6dafb5393" xml:space="preserve">
     <value>这个 LocalExile 中的游戏版本：从 Steam 获取、保留多个、在它们之间切换</value>
   </data>
+  <data name="Text_e3eb3e0b471d" xml:space="preserve">
+    <value>两种模式都按原赛季规则依物品等级开放阶级。1 级起可出现第 1 阶，45 级起第 2 阶，68 级起第 3 和第 4 阶。</value>
+  </data>
   <data name="Text_e3ebaa16dd9d" xml:space="preserve">
     <value>未找到</value>
   </data>
   <data name="Text_e3f02e617e2c" xml:space="preserve">
     <value>3–32 个字母、数字、下划线或连字符。</value>
+  </data>
+  <data name="Text_e3fe35ff9f58" xml:space="preserve">
+    <value>跳过剧情的角色首次登录时保证拥有的最低天赋返还点数。</value>
   </data>
   <data name="Text_e40f307a9136" xml:space="preserve">
     <value>HEAD 与最新上游一致</value>
@@ -11027,6 +11828,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_e6128fcc2b1e" xml:space="preserve">
     <value>使用独立设置</value>
+  </data>
+  <data name="Text_e616a2301df6" xml:space="preserve">
+    <value>被夺走之物额外掉落几率</value>
   </data>
   <data name="Text_e61ca9b03292" xml:space="preserve">
     <value>此发布版没有说明它是由哪个版本的 LocalExile 代码构建的，因此 Waypoint 无法判断你的角色是否适用于它。</value>
@@ -11115,6 +11919,12 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_e813bed21649" xml:space="preserve">
     <value>请选择此 LocalExile 文件夹之外的客户端。</value>
   </data>
+  <data name="Text_e814cb5c8958" xml:space="preserve">
+    <value>残酷模式下物品极为稀缺。</value>
+  </data>
+  <data name="Text_e824a8d9932b" xml:space="preserve">
+    <value>默认游戏模式。独狼模式下不能交易或组队。</value>
+  </data>
   <data name="Text_e8353f44f2c9" xml:space="preserve">
     <value>与另一个 LocalExile 文件夹共用客户端</value>
   </data>
@@ -11145,6 +11955,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_e8af77073006" xml:space="preserve">
     <value>替换进度标签页</value>
   </data>
+  <data name="Text_e8be8aff7d00" xml:space="preserve">
+    <value>基于 LECE 1.5.0+（DX12 和 Vulkan）的 Dear ImGui 与 ImPlot 游戏内叠加层及共享模组标签页中心。提供实时状态、玩家、实体、模组标签页、控制台、帮助命令表单、世界与旅行、角色工具、可右键传送的服务器可行走区域小地图、同步偏差与耗时图表、数据包计数、带鼠标穿透 HUD 条的采集清单、日志和设置。按 Insert 切换，无 LECE 时可用 /overlay 在聊天中查看摘要。</value>
+  </data>
   <data name="Text_e8c6f5fd769e" xml:space="preserve">
     <value>正在将此安装的存档移至别处；不会删除任何内容。</value>
   </data>
@@ -11166,6 +11979,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_e945c22b369d" xml:space="preserve">
     <value>机器人离开视野后完成任务的耗时，在此范围内随机选取。</value>
   </data>
+  <data name="Text_e95294eeb9f3" xml:space="preserve">
+    <value>对达到此额外固定词缀数量的物品使用充能石时，由你选择一条进行替换。</value>
+  </data>
   <data name="Text_e95bb222e07f" xml:space="preserve">
     <value>青色</value>
   </data>
@@ -11176,10 +11992,10 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>enable</value>
   </data>
   <data name="Text_e97e124e30fa" xml:space="preserve">
-    <value>已保存的启用选项与实时加载状态分开显示。联赛模块选项在“联赛”面板中管理。</value>
+    <value>已保存的启用选项与实时加载状态分开显示。联盟模块选项在“联盟”面板中管理。</value>
   </data>
   <data name="Text_e984e8f6d556" xml:space="preserve">
-    <value>此赛季拥有独立的角色和仓库，不会迁移至 Standard。</value>
+    <value>此联盟拥有独立的角色和仓库，不会迁移至标准联盟。</value>
   </data>
   <data name="Text_e9942a60b429" xml:space="preserve">
     <value>发行版安装不支持导入表补丁（.nmimp）模式，因为 LocalExile.exe 会检查 Game.patched.exe 的文件大小并将其重置。请改用代理（version.dll）模式。</value>
@@ -11213,6 +12029,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_e9e895e3c405" xml:space="preserve">
     <value>进入可游玩区域以使用实时控制，或停止 Gateway 以保存启用设置。</value>
+  </data>
+  <data name="Text_e9f5a27fda50" xml:space="preserve">
+    <value>觉醒石适用范围</value>
   </data>
   <data name="Text_e9ff4eed6056" xml:space="preserve">
     <value>父联盟：{0}</value>
@@ -11313,6 +12132,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_eb8fbe66aae3" xml:space="preserve">
     <value>机器人死亡后会重试任务。</value>
   </data>
+  <data name="Text_eb9581bd5d90" xml:space="preserve">
+    <value>强化石也可选中灾魇石添加的灾魇词缀。</value>
+  </data>
   <data name="Text_eb9a7331b71c" xml:space="preserve">
     <value>机器人玩家</value>
   </data>
@@ -11362,7 +12184,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>也列出所需物品等级高于此物品的词缀</value>
   </data>
   <data name="Text_ecd6c716704c" xml:space="preserve">
-    <value>新赛季：{0}</value>
+    <value>新联盟：{0}</value>
   </data>
   <data name="Text_ed059fe4e0d0" xml:space="preserve">
     <value>已复制</value>
@@ -11372,6 +12194,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_ed1a5a81b812" xml:space="preserve">
     <value>魔法</value>
+  </data>
+  <data name="Text_ed3ef38eda05" xml:space="preserve">
+    <value>允许掉落和使用。与惊喜装备一样，随机强化魔法、稀有或传奇物品上的一条非固定词缀。</value>
   </data>
   <data name="Text_ed4afa1606a0" xml:space="preserve">
     <value>设置必须为 JSON 对象。</value>
@@ -11421,6 +12246,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_ee597f010c9c" xml:space="preserve">
     <value>{0}/{1} 个服务器运行中</value>
   </data>
+  <data name="Text_ee732e1e691c" xml:space="preserve">
+    <value>模组基本设置</value>
+  </data>
   <data name="Text_ee80fc3f5cc0" xml:space="preserve">
     <value>尚无存档数据库。创建第一个账号即可初始化 LocalExile。</value>
   </data>
@@ -11444,6 +12272,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_eeb569895a88" xml:space="preserve">
     <value>这个副本是在切换到另一个版本的中途被保留的，因此并不完整，无法使用。</value>
+  </data>
+  <data name="Text_eeccaefffaae" xml:space="preserve">
+    <value>咒语最低区域等级</value>
   </data>
   <data name="Text_eecd85f698cf" xml:space="preserve">
     <value>更改玩家账号前，请关闭游戏并停止 LocalExile 服务。</value>
@@ -11529,6 +12360,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_f03cfd6cfde8" xml:space="preserve">
     <value>正在刷新远程分支</value>
   </data>
+  <data name="Text_f043cc15523b" xml:space="preserve">
+    <value>咒语掉落几率</value>
+  </data>
   <data name="Text_f067a8bafce9" xml:space="preserve">
     <value>蘑菇</value>
   </data>
@@ -11581,7 +12415,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>使用独立的游戏设置</value>
   </data>
   <data name="Text_f1959987d67e" xml:space="preserve">
-    <value>模组带来的联赛无法在这里隐藏或显示：更新该模组会撤销该更改。</value>
+    <value>模组带来的联盟无法在这里隐藏或显示：更新该模组会撤销该更改。</value>
   </data>
   <data name="Text_f1b7505afa5c" xml:space="preserve">
     <value>社交</value>
@@ -11673,7 +12507,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>此模组通过覆盖层替换 {0} 个原版游戏路径。</value>
   </data>
   <data name="Text_f2faba4b22de" xml:space="preserve">
-    <value>模组、模块和赛季</value>
+    <value>模组、模块和联盟</value>
   </data>
   <data name="Text_f2fcd3f7dcca" xml:space="preserve">
     <value>能量</value>
@@ -11694,7 +12528,13 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>发行版安装不支持导入表补丁（.nmimp）模式，因为 LocalExile.exe 会检查 Game.patched.exe 的文件大小并将其重置。请切换到代理（version.dll）模式。</value>
   </data>
   <data name="Text_f38938ee1db3" xml:space="preserve">
-    <value>更改影响使用此模块的所有赛季。</value>
+    <value>更改将应用到所有使用此模块的联盟。</value>
+  </data>
+  <data name="Text_f3d08b9489a1" xml:space="preserve">
+    <value>强化石每件物品的强化词缀上限</value>
+  </data>
+  <data name="Text_f3d2d264fea9" xml:space="preserve">
+    <value>允许掉落和使用。类似崇高石，为有空余前缀或后缀的魔法或稀有头盔、胸甲、手套或靴子添加一条随机死寂亡城闹鬼词缀。</value>
   </data>
   <data name="Text_f3ec74792130" xml:space="preserve">
     <value>服务保持停止状态。即使构建失败，存档数据库也会保留。</value>
@@ -11730,6 +12570,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_f4ba436410ce" xml:space="preserve">
     <value>凋落</value>
   </data>
+  <data name="Text_f4bb385af267" xml:space="preserve">
+    <value>专家模式下死亡的角色会转移到标准联盟。</value>
+  </data>
   <data name="Text_f4bfa9a07c59" xml:space="preserve">
     <value>此操作会使用 npm ci 在 Tools/ooz 中安装源码副本锁定版本的 Node 依赖项。不会全局安装任何软件。必须先安装 Node.js。</value>
   </data>
@@ -11749,7 +12592,7 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>惊悸迷雾</value>
   </data>
   <data name="Text_f4f3bad65021" xml:space="preserve">
-    <value>{0} 包含一种游戏模式的规则，用于该模式的联赛。</value>
+    <value>{0} 包含一种游戏模式的规则，用于该模式的联盟。</value>
   </data>
   <data name="Text_f4f5dca37b59" xml:space="preserve">
     <value>{0} / {1} 个账号</value>
@@ -11757,8 +12600,14 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_f50927a27948" xml:space="preserve">
     <value>1.  检查 LocalExile 所需的工具</value>
   </data>
+  <data name="Text_f50b809d0858" xml:space="preserve">
+    <value>荒林咒语</value>
+  </data>
   <data name="Text_f50bc20748e3" xml:space="preserve">
     <value>此源码副本有多个 Gateway 监视进程。</value>
+  </data>
+  <data name="Text_f50c719354c9" xml:space="preserve">
+    <value>标准联盟</value>
   </data>
   <data name="Text_f5387f9bb6ed" xml:space="preserve">
     <value>类型</value>
@@ -11770,13 +12619,13 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
     <value>堆叠 {0}</value>
   </data>
   <data name="Text_f549a65bb648" xml:space="preserve">
-    <value>所选赛季：{0} · {1}</value>
+    <value>所选联盟：{0} · {1}</value>
   </data>
   <data name="Text_f5520488718f" xml:space="preserve">
     <value>正在替换游戏客户端</value>
   </data>
   <data name="Text_f55c33b0abbd" xml:space="preserve">
-    <value>按角色创建配置显示赛季旗帜与模式选项。</value>
+    <value>按角色创建配置显示联盟旗帜与模式选项。</value>
   </data>
   <data name="Text_f5603df3efde" xml:space="preserve">
     <value>地图掉落几率</value>
@@ -11952,6 +12801,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_f97f4364e0c1" xml:space="preserve">
     <value>可堆叠地图碎片</value>
   </data>
+  <data name="Text_f9a20ff80d63" xml:space="preserve">
+    <value>拒绝操作（无消耗）</value>
+  </data>
   <data name="Text_f9a56c85fda5" xml:space="preserve">
     <value>游戏状态</value>
   </data>
@@ -12015,6 +12867,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_faa0f28e0c5b" xml:space="preserve">
     <value>不再提示</value>
   </data>
+  <data name="Text_faa14920b5d7" xml:space="preserve">
+    <value>狂野模式可选任意传奇词缀，限定装备栏位的词缀只用于同类物品</value>
+  </data>
   <data name="Text_faa6d163b29d" xml:space="preserve">
     <value>配色方案、自定义颜色、阅读字体、文字大小和辅助功能选项。</value>
   </data>
@@ -12066,6 +12921,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_fb26532d9c38" xml:space="preserve">
     <value>选择包含 GameServer.slnx 的文件夹。启动器会将自身设置保存在仓库之外。</value>
   </data>
+  <data name="Text_fb27a41f12a1" xml:space="preserve">
+    <value>默认关闭，充能虹吸石仅能用于物品类别、领域和标签兼容的目标。开启后跳过这三项检查，物品等级、词缀组、工艺限制及词缀数量上限仍生效。</value>
+  </data>
   <data name="Text_fb29df05ab2c" xml:space="preserve">
     <value>选中项</value>
   </data>
@@ -12074,6 +12932,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_fb42d9b4075f" xml:space="preserve">
     <value>上游 HEAD 不可用。</value>
+  </data>
+  <data name="Text_fb538f199129" xml:space="preserve">
+    <value>简单模式下也可提取物品原有的固定词缀，包括基底和传奇物品自带的词缀。</value>
   </data>
   <data name="Text_fb5829adf0ff" xml:space="preserve">
     <value>打开当前客户端</value>
@@ -12110,6 +12971,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_fbcaf64adc92" xml:space="preserve">
     <value>我们会检查上游的最新提交，并在常用本地文件夹中查找。你随时可以选择其他位置。已保存的源码副本将保持选中。</value>
+  </data>
+  <data name="Text_fbda8fc9affb" xml:space="preserve">
+    <value>传奇虹吸石词缀的转移范围</value>
   </data>
   <data name="Text_fbf247e43d37" xml:space="preserve">
     <value>门</value>
@@ -12150,6 +13014,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_fca92520cdbe" xml:space="preserve">
     <value>当前使用：默认文件夹 {0} 和 {1}</value>
   </data>
+  <data name="Text_fccddfc326a8" xml:space="preserve">
+    <value>熊族、狼族和乌鸦咒语可从怪物、宝箱和保险箱掉落，均为魔法物品，带 1 或 2 条词缀。可放入荒林原力使的咒语插槽。</value>
+  </data>
   <data name="Text_fcd4fe1982a4" xml:space="preserve">
     <value>在此源码副本的 Tools/ooz 目录中执行 npm ci</value>
   </data>
@@ -12176,6 +13043,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_fd609750643a" xml:space="preserve">
     <value>至少 4 个字符</value>
+  </data>
+  <data name="Text_fd6a285055fc" xml:space="preserve">
+    <value>自动收集棺柩时弹出提示的持续秒数。0.0 禁用提示。与 ImGui 同步。</value>
   </data>
   <data name="Text_fd8223669ded" xml:space="preserve">
     <value>导入过程中的警告和错误将显示在此处。</value>
@@ -12249,6 +13119,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_fef63c5ce56d" xml:space="preserve">
     <value>发布版有自己的角色。你的角色留在最新版中，等你切换回来。</value>
   </data>
+  <data name="Text_fefa7d678ebd" xml:space="preserve">
+    <value>搜寻沉没的宝藏，掌控不灭之火的力量。独狼残酷模式下物品极为稀缺。角色死亡后会转移到独狼残酷不灭之火联盟。</value>
+  </data>
   <data name="Text_fefcc7a6858a" xml:space="preserve">
     <value>正在安装 Waypoint Tools …</value>
   </data>
@@ -12260,6 +13133,12 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_ff6eed8b5074" xml:space="preserve">
     <value>（当前）</value>
+  </data>
+  <data name="Text_ff72ae940d74" xml:space="preserve">
+    <value>角色等级高于地图等级时，将地图中自然遭遇的佣兵提升至角色等级。不影响通缉令，也不会增加遭遇。</value>
+  </data>
+  <data name="Text_ff75aaaa0e4d" xml:space="preserve">
+    <value>调整熔炉给予的武器天赋树经验倍率。岩矿仍提供其中储存的经验。</value>
   </data>
   <data name="Text_ff783f45ecd6" xml:space="preserve">
     <value>物品制作器</value>
@@ -12285,5 +13164,11 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_ffd7f7c8013d" xml:space="preserve">
     <value>领先 LocalExile {0} 个提交</value>
+  </data>
+  <data name="Text_d6cad96724fa" xml:space="preserve">
+    <value>Waypoint 无法移动链接文件或文件夹。</value>
+  </data>
+  <data name="Text_080600f319d5" xml:space="preserve">
+    <value>更改数据目录前请取消设置 WAYPOINT_DATA。当前数据文件夹：{0}</value>
   </data>
 </root>

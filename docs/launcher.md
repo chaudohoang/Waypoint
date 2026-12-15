@@ -1289,7 +1289,10 @@ inspection updates the summary without rebuilding an unsaved league form. Existi
 **Leagues** lists the separate flags declared for the game's character-creation screen. Only explicit `entryOf` / `entryKind`
 links make another definition a mode option on that flag. Sharing a game base, migration destination or Hardcore death
 destination never merges flags: Hardcore Allflame remains separate from Allflame when its definition has no `entryOf`.
-The flag count and order follow the checkout's startup catalogue (Standard first). Names and descriptions come from the
+The flag count and order follow the checkout's startup catalogue (Standard first). Known league names and descriptions
+follow Waypoint's language on flag cards, mode links, module usage lists and the turned-off league controls. Saved
+choices and links keep the original league names. Custom leagues made in Waypoint retain the text you entered.
+Names and descriptions come from the
 definitions; a description beginning with `#` is identified as a game text key rather than pretending to resolve client text.
 The list uses selectable flag tiles with the native Standard/Hardcore banner artwork when it can be verified from the
 selected client. The flag image is literal; surrounding controls do not attempt to copy the whole character-creation screen.

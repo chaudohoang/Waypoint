@@ -1434,7 +1434,7 @@ static class ModsText
         if (kind.Length > 0 && kind != "?") tags.Add(L.Text(kind));
         if (item?.Listing.HasSettings == true || installed?.SettingsFile.Length > 0) tags.Add(L.Text("Settings"));
         if (installed?.Listed ?? item?.Listing.Listed == true) tags.Add(L.Text("League content"));
-        foreach (string league in installed?.Leagues ?? []) tags.Add(L.Text("Adds league {0}", league));
+        foreach (string league in installed?.Leagues ?? []) tags.Add(L.Text("Adds league {0}", GameLeague.LocalizeName(league)));
         if ((installed?.NativeClient ?? item?.NativeClient) is { } nc)
         {
             tags.Add(nc.Required ? L.Text("Requires LECE") : L.Text("LECE"));
