@@ -386,6 +386,9 @@
   <data name="Text_07e9e8fac2d4" xml:space="preserve">
     <value>Показать при создании персонажей</value>
   </data>
+  <data name="Text_080600f319d5" xml:space="preserve">
+    <value>Перед изменением каталога данных удалите переменную WAYPOINT_DATA. Текущая папка данных: {0}</value>
+  </data>
   <data name="Text_080f331c01a0" xml:space="preserve">
     <value>Завершить переключение</value>
   </data>
@@ -10104,6 +10107,9 @@ Waypoint сначала создаст резервную копию сохра�
   <data name="Text_d4a64eb66e6c" xml:space="preserve">
     <value>Отключить инструмент сейчас. Пока опция включена, запись возобновится при следующем нажатии «Играть».</value>
   </data>
+  <data name="Text_d4a9af8b6322" xml:space="preserve">
+    <value>Не удалось сохранить вложенные поддержки: {0}. Это сохранение сможет хранить их только после первого запуска LocalExile. Запустите его, остановите и импортируйте снова.</value>
+  </data>
   <data name="Text_d4ac58091b02" xml:space="preserve">
     <value>Серый</value>
   </data>
@@ -10190,6 +10196,9 @@ Waypoint сначала создаст резервную копию сохра�
   </data>
   <data name="Text_d6c2db9f9f44" xml:space="preserve">
     <value>Строительство и внешний вид</value>
+  </data>
+  <data name="Text_d6cad96724fa" xml:space="preserve">
+    <value>Waypoint не может перемещать связанные файлы или папки.</value>
   </data>
   <data name="Text_d6d6be81ee89" xml:space="preserve">
     <value>{0}: обновлено. «Перезапустить серверы» (или «Играть») соберёт новую версию.</value>
@@ -12204,11 +12213,5 @@ Waypoint сначала создаст резервную копию сохра�
   </data>
   <data name="Text_ffd7f7c8013d" xml:space="preserve">
     <value>опережает LocalExile на {0} коммит(ов)</value>
-  </data>
-  <data name="Text_d6cad96724fa" xml:space="preserve">
-    <value>Waypoint не может перемещать связанные файлы или папки.</value>
-  </data>
-  <data name="Text_080600f319d5" xml:space="preserve">
-    <value>Перед изменением каталога данных удалите переменную WAYPOINT_DATA. Текущая папка данных: {0}</value>
   </data>
 </root>

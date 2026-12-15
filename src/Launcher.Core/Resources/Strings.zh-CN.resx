@@ -386,6 +386,9 @@
   <data name="Text_07e9e8fac2d4" xml:space="preserve">
     <value>在新角色创建界面显示</value>
   </data>
+  <data name="Text_080600f319d5" xml:space="preserve">
+    <value>更改数据目录前请取消设置 WAYPOINT_DATA。当前数据文件夹：{0}</value>
+  </data>
   <data name="Text_080f331c01a0" xml:space="preserve">
     <value>完成切换</value>
   </data>
@@ -10104,6 +10107,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d4a64eb66e6c" xml:space="preserve">
     <value>立即断开采集器。该选项启用期间，下次“开始游戏”时会重新开始采集。</value>
   </data>
+  <data name="Text_d4a9af8b6322" xml:space="preserve">
+    <value>已略去 {0} 个灌注辅助：LocalExile 启动过一次后，此存档才能保存它们。请启动后再停止，然后重新导入。</value>
+  </data>
   <data name="Text_d4ac58091b02" xml:space="preserve">
     <value>灰色</value>
   </data>
@@ -10190,6 +10196,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_d6c2db9f9f44" xml:space="preserve">
     <value>建造与外观</value>
+  </data>
+  <data name="Text_d6cad96724fa" xml:space="preserve">
+    <value>Waypoint 无法移动链接文件或文件夹。</value>
   </data>
   <data name="Text_d6d6be81ee89" xml:space="preserve">
     <value>{0} 已是最新。“重启服务器”（或“开始游戏”）会构建它。</value>
@@ -12204,11 +12213,5 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_ffd7f7c8013d" xml:space="preserve">
     <value>领先 LocalExile {0} 个提交</value>
-  </data>
-  <data name="Text_d6cad96724fa" xml:space="preserve">
-    <value>Waypoint 无法移动链接文件或文件夹。</value>
-  </data>
-  <data name="Text_080600f319d5" xml:space="preserve">
-    <value>更改数据目录前请取消设置 WAYPOINT_DATA。当前数据文件夹：{0}</value>
   </data>
 </root>

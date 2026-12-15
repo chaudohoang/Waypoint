@@ -409,6 +409,13 @@ public partial class PobImportWindow : FormWindow
                     preview.Level, role, preview.EquippedItemCount, preview.SocketedGemCount, preview.PassiveCount, preview.Warnings.Count)
                 : L.Text("Level {0} {1} · {2} items · {3} gems · {4} passives. Backup saved.",
                     preview.Level, role, preview.EquippedItemCount, preview.SocketedGemCount, preview.PassiveCount);
+            if (applyResult.ImbuesLeftOut > 0)
+            {
+                string lost = L.Text("{0} imbued support(s) were left out: this save can't hold them until LocalExile has started once. Start it, stop it, then import again.", applyResult.ImbuesLeftOut);
+                _shared.Logs.Write($"PoB import left out {applyResult.ImbuesLeftOut} imbued support(s): items.support_gem_index is missing.", Severity.Warning);
+                SetIssues(BuildIssueRows([], [.. preview.Warnings, lost]), L.Text("No warnings or errors."));
+                detail += " " + lost;
+            }
             ShowToast(title, detail, ToastKind.Success);
         }
         catch (OperationCanceledException)

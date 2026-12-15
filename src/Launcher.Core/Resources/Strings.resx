@@ -386,6 +386,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_07e9e8fac2d4" xml:space="preserve">
     <value>Show for new characters</value>
   </data>
+  <data name="Text_080600f319d5" xml:space="preserve">
+    <value>Unset WAYPOINT_DATA before changing the data directory. Current data folder: {0}</value>
+  </data>
   <data name="Text_080f331c01a0" xml:space="preserve">
     <value>Finish the switch</value>
   </data>
@@ -10104,6 +10107,9 @@ Client: {2}</value>
   <data name="Text_d4a64eb66e6c" xml:space="preserve">
     <value>Detach the recorder now. Capture starts again with the next Play while the option is enabled.</value>
   </data>
+  <data name="Text_d4a9af8b6322" xml:space="preserve">
+    <value>{0} imbued support(s) were left out: this save can't hold them until LocalExile has started once. Start it, stop it, then import again.</value>
+  </data>
   <data name="Text_d4ac58091b02" xml:space="preserve">
     <value>Grey</value>
   </data>
@@ -10190,6 +10196,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d6c2db9f9f44" xml:space="preserve">
     <value>Building and appearance</value>
+  </data>
+  <data name="Text_d6cad96724fa" xml:space="preserve">
+    <value>Waypoint cannot move linked files or folders.</value>
   </data>
   <data name="Text_d6d6be81ee89" xml:space="preserve">
     <value>{0} is up to date. Restart servers (or Play) builds it.</value>
@@ -12204,11 +12213,5 @@ This replaces the saved choices only. Mod DLLs and saves are not restored. The c
   </data>
   <data name="Text_ffd7f7c8013d" xml:space="preserve">
     <value>{0} commit(s) ahead of LocalExile</value>
-  </data>
-  <data name="Text_d6cad96724fa" xml:space="preserve">
-    <value>Waypoint cannot move linked files or folders.</value>
-  </data>
-  <data name="Text_080600f319d5" xml:space="preserve">
-    <value>Unset WAYPOINT_DATA before changing the data directory. Current data folder: {0}</value>
   </data>
 </root>

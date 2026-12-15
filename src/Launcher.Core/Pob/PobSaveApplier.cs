@@ -400,7 +400,8 @@ public static class PobSaveApplier
                 Message: $"Created character '{charName}' ({targetLeague}) on account '{accountName.Trim()}' with {build.Summary}.",
                 BackupKey: backupKey,
                 DatabasePath: mainDb,
-                IsRelational: relational);
+                IsRelational: relational,
+                ImbuesLeftOut: ImbuesLeftOut(conn, relational, build));
         }
         catch
         {
@@ -471,7 +472,8 @@ public static class PobSaveApplier
                 Message: $"Imported {build.Summary} onto '{characterName.Trim()}' (account '{accountName.Trim()}').",
                 BackupKey: backupKey,
                 DatabasePath: mainDb,
-                IsRelational: relational);
+                IsRelational: relational,
+                ImbuesLeftOut: ImbuesLeftOut(conn, relational, build));
         }
         catch
         {
@@ -756,6 +758,7 @@ public static class PobSaveApplier
             ("has_mods", item.Mods is not null ? 1L : 0L),
             ("name", item.Name is not null ? JsonSerializer.Serialize(item.Name, JsonOpts) : DBNull.Value),
             ("gem_variant", (long)item.GemVariant),
+            ("support_gem_index", (long)item.SupportGemIndex),
             ("corrupted", item.Corrupted ? 1L : 0L),
             ("fractured", (long)item.Fractured),
             ("mirrored", item.Mirrored ? 1L : 0L),
@@ -1099,6 +1102,20 @@ public static class PobSaveApplier
         cmd.CommandText = $"SELECT 1 FROM {Quote(schema)}.sqlite_master WHERE type = 'table' AND name = $name";
         cmd.Parameters.AddWithValue("$name", table);
         return cmd.ExecuteScalar() is not null;
+    }
+
+    /// <summary>
+    /// Imbued supports the save could not keep: a checkout whose Gateway has not yet run the update that adds
+    /// <c>items.support_gem_index</c> writes the gems without them.
+    /// </summary>
+    static int ImbuesLeftOut(SqliteConnection conn, bool relational, PobPreparedBuild build)
+    {
+        if (!relational || GetColumns(conn, "main", "items").Contains("support_gem_index"))
+            return 0;
+        static int Count(PobSavedItem item) =>
+            (item.SupportGemIndex > 0 ? 1 : 0)
+            + (item.Sockets?.Sum(s => s.Gem is { } gem ? Count(gem) : 0) ?? 0);
+        return build.Inventories.Values.Sum(placements => placements.Sum(p => Count(p.Item)));
     }
 
     static HashSet<string> GetColumns(SqliteConnection conn, string schema, string table)

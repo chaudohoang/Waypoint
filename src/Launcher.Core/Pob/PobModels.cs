@@ -109,7 +109,8 @@ public sealed record PobApplyResult(
     string Message,
     string? BackupKey,
     string? DatabasePath,
-    bool IsRelational);
+    bool IsRelational,
+    int ImbuesLeftOut = 0);
 
 public sealed record PobBackupResult(
     string BackupDirectory,
@@ -164,6 +165,8 @@ public sealed record PobSavedItem(
     public byte? RelicStyle { get; init; }
     public bool Vestigial { get; init; }
     public int? RequiredLevel { get; init; }
+    /// <summary>A skill gem's imbued support: its IndexableSupportGems index, 0 for none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public ushort SupportGemIndex { get; init; }
 }
 
 public sealed record PobSavedPlacement(uint Id, byte X, byte Y, PobSavedItem Item);
@@ -214,6 +217,7 @@ internal sealed record NativeItem(uint TypeHash, IReadOnlyList<string> Component
     public IReadOnlyList<byte>? Links { get; init; }
     public int GemExperience { get; init; }
     public int GemVariant { get; init; }
+    public ushort SupportGemIndex { get; init; }
     public byte GemFlags { get; init; }
     public PobItemRarity Rarity { get; init; }
     public bool Identified { get; init; } = true;
@@ -336,5 +340,6 @@ internal static class PobSaveConverter
             RelicStyle = item.RelicStyle,
             Vestigial = item.Vestigial,
             Foulborn = item.Foulborn,
+            SupportGemIndex = item.SupportGemIndex,
         };
 }

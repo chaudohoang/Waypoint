@@ -122,6 +122,8 @@ internal static class PobItemBuilder
         var offsets = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var skillSummaries = new List<PobSkillSummary>();
         int key = 1;
+        // A 3.28 (Mirage league) export: its imbued supports are written as ordinary level 1 supports.
+        bool mirage = build.Tree.Version?.StartsWith("3_28", StringComparison.Ordinal) == true;
 
         foreach (var group in build.Skills)
         {
@@ -133,24 +135,7 @@ internal static class PobItemBuilder
                 group.Source,
                 group.ImbuedSupport));
 
-            // 3.29 imbuedSupport attribute: emit clear English warning; fail in strict mode, skip imbued attribute in non-strict.
-            if (!string.IsNullOrWhiteSpace(group.ImbuedSupport))
-            {
-                string msg = $"Skipped 3.29 imbued support '{group.ImbuedSupport}' in {slotDisplay}: imbued support gems are not supported yet.";
-                if (strict)
-                {
-                    warnings.Add($"Skipped skill group in {slotDisplay}: imbued support '{group.ImbuedSupport}' is not supported yet.");
-                    continue;
-                }
-                warnings.Add(msg);
-            }
-
-            int offset = 0;
-            if (group.Slot is { } slot)
-            {
-                offset = offsets.GetValueOrDefault(slot);
-                offsets[slot] = offset + group.Gems.Count;
-            }
+            int offset = group.Slot is { } slot ? offsets.GetValueOrDefault(slot) : 0;
 
             if (group.Gems.Count == 0) continue;
 
@@ -161,32 +146,85 @@ internal static class PobItemBuilder
                 if (group.Slot is not { Length: > 0 } slotName || !equipped.TryGetValue(slotName, out var host))
                     throw new PobUnsupportedException("its equipment slot is unspecified, unsupported, or was skipped");
 
-                var gems = group.Gems.Select(g =>
+                // A skipped gem takes no socket.
+                var resolved = group.Gems.Select(g =>
                 {
-                    try { return CreateGem(g, ctx); }
+                    try { return (Parsed: g, Gem: (NativeItem?)CreateGem(g, ctx)); }
                     catch (PobUnsupportedException e)
                     {
                         warnings.Add($"Skipped gem '{g.Name}' in {slotName}: {e.Message}.");
-                        return null;
+                        return (Parsed: g, Gem: null);
                     }
-                }).ToArray();
+                }).Where(x => x.Gem is not null).ToList();
 
-                if (gems.All(g => g is null)) continue;
+                static bool IsSupport(ParsedPobGem g) =>
+                    (g.GemId ?? "").Contains("/SupportGem", StringComparison.OrdinalIgnoreCase)
+                    || (g.SkillId ?? "").StartsWith("Support", StringComparison.Ordinal);
+                static bool LooksImbued(ParsedPobGem g) => IsSupport(g) && g.Level <= 1 && g.Quality == 0;
+
+                // Imbued supports: the 3.29 imbuedSupport attribute names one; a 3.28 (Mirage) build writes it as one more
+                // support at level 1 and quality 0 (a Cast when Damage Taken group keeps its level 1 supports: there they
+                // are socketed on purpose). Each is imbued into the group's skill gems in order (SupportGemIndex, an
+                // IndexableSupportGems index) and takes no socket.
+                var imbues = new List<(string Name, string? GemId)>();
+                if (group.ImbuedSupport is { Length: > 0 } attribute)
+                    imbues.Add((attribute, ImbuedGemId(attribute, ctx)));
+                if (mirage && !resolved.Any(x => (x.Parsed.GemId ?? "").EndsWith("/SupportGemCastOnDamageTaken", StringComparison.OrdinalIgnoreCase)))
+                {
+                    var levelOne = resolved.Where(x => LooksImbued(x.Parsed)).ToList();
+                    if (levelOne.Count > 0 && levelOne.Count < resolved.Count)
+                    {
+                        resolved.RemoveAll(levelOne.Contains);
+                        imbues.AddRange(levelOne.Select(x => (x.Parsed.Name, x.Parsed.GemId)));
+                    }
+                }
+                if (imbues.Count > 0)
+                {
+                    var indexes = LoadImbueIndexes(ctx);
+                    var targets = Enumerable.Range(0, resolved.Count).Where(i => !IsSupport(resolved[i].Parsed)).ToList();
+                    int nextTarget = 0;
+                    foreach (var (name, gemId) in imbues)
+                    {
+                        if (gemId is null || !indexes.TryGetValue(gemId, out int index))
+                            warnings.Add($"{slotName}: left out the imbued support {name}: this client cannot imbue it.");
+                        else if (nextTarget >= targets.Count)
+                            warnings.Add($"{slotName}: left out the imbued support {name}: the group has no skill gem to imbue it into.");
+                        else
+                        {
+                            int at = targets[nextTarget++];
+                            resolved[at] = resolved[at] with { Gem = resolved[at].Gem! with { SupportGemIndex = (ushort)index } };
+                        }
+                    }
+                }
+
+                if (resolved.Count == 0) continue;
 
                 var sockets = host.Item.Sockets.ToArray();
                 if (offset >= sockets.Length)
                     throw new PobUnsupportedException($"{host.Type.Name} has no free socket for this group");
-                if (offset + gems.Length > sockets.Length)
-                    throw new PobUnsupportedException($"{host.Type.Name} has insufficient sockets for all {gems.Length} gems in this group");
+                int free = sockets.Length - offset;
+                if (resolved.Count > free)
+                {
+                    // More gems than sockets: keep the active gems, then the supports in order, as many as fit, and name
+                    // the ones left out.
+                    var keep = resolved.Where(x => !IsSupport(x.Parsed)).Take(free).ToList();
+                    keep.AddRange(resolved.Where(x => IsSupport(x.Parsed)).Take(free - keep.Count));
+                    var dropped = resolved.Where(x => !keep.Contains(x)).Select(x => x.Parsed.Name).ToArray();
+                    int total = resolved.Count;
+                    resolved = [.. resolved.Where(keep.Contains)];
+                    warnings.Add($"{slotName}: {host.Type.Name} has {free} free socket(s) for {total} gems; left out {string.Join(", ", dropped)}.");
+                }
+                var gems = resolved.Select(x => x.Gem!).ToArray();
 
                 for (int i = 0; i < gems.Length; i++)
                 {
-                    if (gems[i] is not null && sockets[offset + i].Colour == PobSocketColour.Abyss)
+                    if (sockets[offset + i].Colour == PobSocketColour.Abyss)
                         throw new ArgumentException("a skill gem cannot be placed in an Abyss socket");
                     sockets[offset + i] = sockets[offset + i] with { Gem = gems[i] };
                 }
 
                 equipped[slotName] = host with { Item = host.Item with { Sockets = sockets } };
+                offsets[slotName] = offset + gems.Length;
 
                 bool inactiveWeapon = host.Row is 14 or 15;
                 if (build.UseSecondWeaponSet) inactiveWeapon = host.Row is 2 or 3;
@@ -240,6 +278,34 @@ internal static class PobItemBuilder
         return new Result(inventories, summaries, skillSummaries, warnings.Distinct().ToArray(), skillBar);
     }
 
+    /// <summary>The support gems the client can imbue, by base type id: IndexableSupportGems' Index (1-based) for its
+    /// SkillGems row.</summary>
+    static Dictionary<string, int> LoadImbueIndexes(PobDataContext ctx) => ctx.Shared("imbue-indexes", static c =>
+    {
+        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        if (!c.HasTable("IndexableSupportGems") || !c.HasTable("SkillGems") || !c.HasTable("BaseItemTypes")) return result;
+        var gems = c.Table("SkillGems");
+        var bases = c.Table("BaseItemTypes");
+        foreach (var row in c.Table("IndexableSupportGems"))
+            if (row.IntOrNull("SupportGem") is int gem && gem >= 0 && gem < gems.Count
+                && gems[gem].IntOrNull("BaseItemTypesKey") is int b && b >= 0 && b < bases.Count
+                && bases[b].Text("Id") is { Length: > 0 } id && row.IntOrNull("Index") is int index and > 0 and <= ushort.MaxValue)
+                result.TryAdd(id, index);
+        return result;
+    });
+
+    /// <summary>The support gem a 3.29 imbuedSupport attribute names: by its skill id (SupportSwiftAffliction) or its name.</summary>
+    static string? ImbuedGemId(string value, PobDataContext ctx)
+    {
+        var effects = LoadEffectIds(ctx);
+        foreach (var (type, variant) in ctx.Items.ObtainableGems)
+            if (string.Equals(variant.Name, value, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(variant.Name, value + " Support", StringComparison.OrdinalIgnoreCase)
+                || new[] { variant.Effect, variant.Effect2 }.Any(e => e >= 0 && e < effects.Length && effects[e] == value))
+                return type.Id;
+        return null;
+    }
+
     static string[] LoadEffectIds(PobDataContext ctx) => ctx.Shared<string[]>("granted-effect-ids", static c =>
         c.HasTable("GrantedEffects")
             ? [.. c.Table("GrantedEffects").Select(r => r.Text("Id") ?? "")]
@@ -268,9 +334,16 @@ internal static class PobItemBuilder
                 || string.Equals(x.Variant.Name, gem.Name + " Support", StringComparison.OrdinalIgnoreCase))
             .ToArray();
 
+        bool renamed = false;
         if (gem.GemId is { Length: > 0 } id)
         {
             var byId = matches.Where(x => string.Equals(x.Type.Id, id, StringComparison.OrdinalIgnoreCase)).ToArray();
+            if (byId.Length == 0 && !string.IsNullOrWhiteSpace(gem.Name))
+            {
+                // A gem the client renamed keeps its metadata id (3.29: Minion Pact is Communion Support).
+                byId = [.. catalog.ObtainableGems.Where(x => string.Equals(x.Type.Id, id, StringComparison.OrdinalIgnoreCase))];
+                renamed = byId.Length > 0;
+            }
             if (byId.Length == 0)
                 throw new PobUnsupportedException($"gem '{gem.Name}' does not match '{id}' in this client's obtainable gem catalogue");
             matches = byId;
@@ -280,8 +353,12 @@ internal static class PobItemBuilder
 
         var effects = LoadEffectIds(ctx);
         if (gem.SkillId is { Length: > 0 } requiredSkill)
-            matches = matches.Where(x => new[] { x.Variant.Effect, x.Variant.Effect2 }
+        {
+            var bySkill = matches.Where(x => new[] { x.Variant.Effect, x.Variant.Effect2 }
                 .Any(e => e >= 0 && e < effects.Length && effects[e] == requiredSkill)).ToArray();
+            // A renamed gem's effect may be renamed too: its metadata id already chose it.
+            if (bySkill.Length > 0 || !renamed) matches = bySkill;
+        }
 
         if (matches.Length == 0)
             throw new PobUnsupportedException($"gem '{gem.Name}' is unavailable in this client's obtainable gem catalogue");
@@ -417,6 +494,22 @@ internal static class PobItemBuilder
 
         foreach (string raw in lines.Skip(pos))
         {
+            // Unique variants can carry the item flags too: "{variant:2}Corrupted" applies only to variant 2.
+            if (raw.StartsWith('{') && ReadTags(raw, selectedVariant) is { Text: "Corrupted" or "Mirrored" } flagLine)
+            {
+                if (!flagLine.Flags.Contains("excluded"))
+                    item = flagLine.Text == "Corrupted" ? item with { Corrupted = true } : item with { Mirrored = true };
+                continue;
+            }
+            // Display-only lines: the catalyst's effect (its identity comes from Catalyst/CatalystQuality), the
+            // Abyss jewel class tag, a tincture's base properties (written with the exporter's decimal separator) and a
+            // flask's (duration, charges used and held).
+            // Path of Building numbers them with the modifiers, so each keeps a disabled place for ModRange ids.
+            if (raw == "Abyss" || DisplayOnly.IsMatch(raw))
+            {
+                rawMods.Add(new ParsedMod("", PobModSection.Explicit, false, false, false, 1, Enabled: false));
+                continue;
+            }
             if (raw == "Corrupted") { item = item with { Corrupted = true }; continue; }
             if (raw == "Mirrored") { item = item with { Mirrored = true }; continue; }
             if (raw.StartsWith("Requires Class ", StringComparison.Ordinal))
@@ -1455,10 +1548,20 @@ internal static class PobItemBuilder
         throw new PobUnsupportedException($"{name}: the native base is ambiguous ({string.Join(", ", bases.Select(b => b.Id))})");
     }
 
-    static string RollText(string text, double roll) => Ranges.Replace(text, m => Math.Floor(
-        double.Parse(m.Groups[1].Value, Invariant)
-        + (double.Parse(m.Groups[2].Value, Invariant) - double.Parse(m.Groups[1].Value, Invariant)) * roll + 0.5)
-        .ToString(Invariant));
+    static readonly Regex DisplayOnly = new(@"^(?:Quality \([A-Za-z ]+ Modifiers\): \+\d+%"
+        + @"|Inflicts Mana Burn every \d+(?:[.,]\d+)? Seconds?"
+        + @"|\d+(?:[.,]\d+)? Seconds? Cooldown when Deactivated"
+        + @"|Lasts \d+(?:[.,]\d+)? Seconds?|Consumes \d+ of \d+ Charges on use|Currently has \d+ Charges?)$", RegexOptions.CultureInvariant);
+
+    // A leading "+" belongs to the rolled value: "+(-80--70)%" rolls to "-71%", never "+-71%".
+    static readonly Regex SignedRanges = new(@"(\+?)\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)", RegexOptions.CultureInvariant);
+
+    static string RollText(string text, double roll) => SignedRanges.Replace(text, m =>
+    {
+        double min = double.Parse(m.Groups[2].Value, Invariant), max = double.Parse(m.Groups[3].Value, Invariant);
+        double value = Math.Floor(min + (max - min) * roll + 0.5);
+        return (value < 0 ? "" : m.Groups[1].Value) + value.ToString(Invariant);
+    });
 
     // PR #114: {crafted} inside Implicits: N is an enchantment (e.g. 3.29 talisman enchantments).
     static PobModSection Section(HashSet<string> tags, bool implicitSection) =>

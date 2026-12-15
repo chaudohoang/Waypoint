@@ -258,6 +258,27 @@ public static class PobBuildImporter
         if (descendancy is < 0 or > 255)
             throw new InvalidDataException($"Invalid secondary ascendancy ID {descendancy}.");
 
+        var secondaryRows = ctx.Shared("secondary-ascendancy-rows", static c =>
+        {
+            var map = new Dictionary<uint, (int Key, bool Start)>();
+            var ps = c.Table("PassiveSkills");
+            if (!ps.HasColumn("DescendancyKey")) return map;
+            foreach (var r in ps)
+                if (r.IntOrNull("DescendancyKey") is int dk)
+                    map.TryAdd(r.UInt("PassiveSkillGraphId"), (dk, r.BoolOrFalse("IsAscendancyStartingNode")));
+            return map;
+        });
+
+        // PoB can export a character's bloodline passives with secondaryAscendClassId="nil" (an import from the game): when
+        // the build names none and its bloodline passives all belong to one, that one is the bloodline.
+        bool inferredBloodline = false;
+        if (descendancy == 0
+            && build.Tree.Nodes.Where(secondaryRows.ContainsKey).Select(n => secondaryRows[n].Key).Distinct().ToList() is [int only and > 0])
+        {
+            descendancy = only;
+            inferredBloodline = true;
+        }
+
         if (ctx.HasTable("Descendancy"))
         {
             var descTable = ctx.Table("Descendancy");
@@ -272,17 +293,8 @@ public static class PobBuildImporter
         {
             throw new InvalidDataException("Secondary ascendancy table 'Descendancy' is missing from data/client.db.");
         }
-
-        var secondaryRows = ctx.Shared("secondary-ascendancy-rows", static c =>
-        {
-            var map = new Dictionary<uint, (int Key, bool Start)>();
-            var ps = c.Table("PassiveSkills");
-            if (!ps.HasColumn("DescendancyKey")) return map;
-            foreach (var r in ps)
-                if (r.IntOrNull("DescendancyKey") is int dk)
-                    map.TryAdd(r.UInt("PassiveSkillGraphId"), (dk, r.BoolOrFalse("IsAscendancyStartingNode")));
-            return map;
-        });
+        if (inferredBloodline)
+            warnings.Add($"The build names no secondary ascendancy; took {(bloodlineDisplay.Length > 0 ? bloodlineDisplay : $"#{descendancy}")} from its passives.");
 
         foreach (uint node in build.Tree.Nodes)
         {

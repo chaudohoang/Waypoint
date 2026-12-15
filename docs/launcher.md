@@ -1654,6 +1654,9 @@ from `client.db` from v0.4.0-beta.
 The importer accepts a Path of Building share code or XML and previews it before saving the character.
 For rare Cluster Jewels exported by poe.ninja, it reads the small-passive theme from the item's enchantment text
 when the export omits the theme ID, and writes a single modifier for the passive count and theme.
+A build that names no bloodline (`secondaryAscendClassId="nil"`, as PoB exports a character imported from the game)
+but has bloodline passives all of one bloodline gets that bloodline, with a warning; passives of two bloodlines still
+refuse the import.
 
 The build preview uses each exported modifier's section, crafting tags, and the local game's unique-item catalogue to
 choose its native modifier. It reads Eldritch influence headers, Foulborn replacements, anointed passives, and jewel
@@ -1698,6 +1701,25 @@ is worded as the item shows it: a stat fixed at zero has no line, a `local_displ
 stat it describes, and the client's value handlers (per-minute, millisecond and the `divide_by_…` ones) are applied. The
 Hungry Loop's consumed supports, a Foulborn unique whose artwork id ends in `_`, "Global" in a cluster jewel theme and
 Path of Building's "This item can be anointed by Cassia" are recognized. Jewel corruption implicits fit cluster jewels.
+A negative range keeps one sign when rolled (`+(-80--70)%` becomes `-71%`). `Corrupted` and `Mirrored` lines honour a
+`{variant:N}` tag, so only the selected variant is flagged. Path of Building's display-only lines, the catalyst's
+`Quality (… Modifiers): +N%` (the catalyst itself comes from `Catalyst:` and `CatalystQuality:`), an Abyss jewel's
+`Abyss`, a tincture's `Inflicts Mana Burn every N Seconds` and `N Second Cooldown when Deactivated` (with either
+decimal separator) and a flask's `Lasts N Seconds`, `Consumes N of M Charges on use` and `Currently has N Charges`, are
+skipped without a warning; they keep their place in the `ModRange` numbering.
+
+A gem the client renamed is found by the metadata id Path of Building writes (`gemId`): 3.29's Communion Support is
+PoB's Minion Pact. A gem that cannot be imported takes no socket. A skill group with more gems than its item has free
+sockets keeps its active gems, then its supports in order, as many as fit, and names the ones left out instead of
+skipping the whole group.
+
+Imbued supports are imbued into the gem rather than socketed: the 3.29 `imbuedSupport` attribute names one, and a build
+on the 3.28 (Mirage) tree writes one as an extra support at level 1 and quality 0 (a Cast when Damage Taken group keeps
+its level 1 supports). Each goes into the group's skill gems in order, saved as the gem's `support_gem_index` (its
+`IndexableSupportGems` index; the server applies it when it builds the skill). A support the client cannot imbue, or a
+group without a skill gem, is named in the warnings. The column comes with the server's update that adds it: start the
+Gateway once after updating before importing. A save without the column gets the gems without their imbues, and the
+import says how many it left out, in its toast, its warnings and the log.
 
 Pearl of Tsoatha keeps its selected one-support or two-support variant. When `world.db` lists random modifiers for a
 unique and its base, the importer prefers those matches. It can still use the fixed modifiers and base information

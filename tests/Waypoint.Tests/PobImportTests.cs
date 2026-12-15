@@ -294,7 +294,8 @@ public sealed class PobImportTests : IDisposable
             </PathOfBuilding>
             """;
 
-        // Non-strict mode: Graft 1, Tincture, imbuedSupport emit clear English warnings and skip cleanly.
+        // Non-strict mode: Graft 1, Tincture and an imbuedSupport this client cannot imbue emit clear English warnings
+        // and skip cleanly.
         var preview = PobBuildImporter.Preview(xml, repo, strict: false);
         Assert.True(preview.Success, string.Join("; ", preview.Errors));
         Assert.NotNull(preview.PreparedBuild);
@@ -1062,6 +1063,40 @@ public sealed class PobImportTests : IDisposable
         Assert.Equal(variant, item.Mods!.Count);
         Assert.Equal(5, Assert.Single(item.Mods, m => m.Id == "UniquePearlSupportOne").Values[0]);
         if (variant == 2) Assert.Equal(4, Assert.Single(item.Mods, m => m.Id == "UniquePearlSupportTwo").Values[0]);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void Preview_RollsNegativeRangesAndReadsVariantFlagsAndDisplayLines(int variant)
+    {
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max) VALUES
+                (8,'UniqueNegativeLife',109,1,3,1,0,-80,-70);
+            """);
+        AddImportData(repo, "world.db", "UPDATE unique_item_mods SET mod='UniqueNegativeLife';");
+        var item = PreviewItem(repo, $$"""
+            Rarity: UNIQUE
+            Eyes of the Greatwolf
+            Greatwolf Talisman
+            Selected Variant: {{variant}}
+            Implicits: 0
+            Quality (Attribute Modifiers): +20%
+            Inflicts Mana Burn every 0,42 Seconds
+            +(-80--70) to maximum Life
+            Lasts 6.90 Seconds
+            Consumes 40 of 60 Charges on use
+            Currently has 60 Charges
+            {variant:2}Corrupted
+            <ModRange id="1" range="0.9"/>
+            <ModRange id="2" range="0.9"/>
+            <ModRange id="3" range="0.1"/>
+            """, "Amulet", 5, out var warnings);
+
+        Assert.Empty(warnings);
+        Assert.Equal(-79, Assert.Single(item.Mods!, m => m.Id == "UniqueNegativeLife").Values[0]);
+        Assert.Equal(variant == 2, item.Corrupted);
     }
 
     [Theory]
@@ -1919,10 +1954,17 @@ public sealed class PobImportTests : IDisposable
         Assert.True(File.Exists(Path.Combine(backupDir, "characters.db")));
         Assert.True(File.Exists(Path.Combine(backupDir, "auth.db")));
 
-        // 5. Apply build transactionally.
-        var apply = PobSaveApplier.Apply(repo, "TestAccount", "HeroOne", prepared);
+        // 5. Apply build transactionally. This save has no support_gem_index column, so the imbue on Fireball is counted
+        // as left out.
+        var imbued = prepared with
+        {
+            Inventories = prepared.Inventories.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<PobSavedPlacement>)[.. kv.Value.Select(p =>
+                p with { Item = p.Item with { Sockets = p.Item.Sockets?.Select(s => s with { Gem = s.Gem is null ? null : s.Gem with { SupportGemIndex = 7 } }).ToList() } })]),
+        };
+        var apply = PobSaveApplier.Apply(repo, "TestAccount", "HeroOne", imbued);
         Assert.True(apply.Ok);
         Assert.True(apply.IsRelational);
+        Assert.Equal(1, apply.ImbuesLeftOut);
         Assert.StartsWith($"character-build-backup/{Guid.Parse(charId):N}/", apply.BackupKey);
 
         // 6. Verify DB state directly.
@@ -2070,6 +2112,130 @@ public sealed class PobImportTests : IDisposable
             c.Parameters.AddWithValue("$k", apply.BackupKey!);
             Assert.NotNull(c.ExecuteScalar());
         }
+    }
+
+    [Fact]
+    public void Preview_FindsRenamedGemsByIdAndFitsOverfullGroupsIntoTheSockets()
+    {
+        string repo = CreateSyntheticRepo();
+        string xml = """
+            <PathOfBuilding>
+              <Build className="Witch" ascendClassName="Elementalist" level="90" />
+              <Tree activeSpec="1">
+                <Spec treeVersion="3_29" classId="3" ascendClassId="1" nodes="100" />
+              </Tree>
+              <Items activeItemSet="1">
+                <Item id="1">
+            Rarity: RARE
+            Dread Shell
+            Vaal Regalia
+            Item Level: 86
+            Sockets: B-B
+            Implicits: 0
+            +80 to maximum Life
+                </Item>
+                <ItemSet id="1">
+                  <Slot name="Body Armour" itemId="1" />
+                </ItemSet>
+              </Items>
+              <Skills activeSkillSet="1">
+                <SkillSet id="1">
+                  <Skill slot="Body Armour" enabled="true">
+                    <Gem nameSpec="Unknown Gem" gemId="Metadata/Items/Gems/SkillGemUnknown" level="20" quality="0" enabled="true" />
+                    <Gem nameSpec="Old Fireball Name" gemId="Metadata/Items/Gems/SkillGemFireball" level="20" quality="0" enabled="true" />
+                    <Gem nameSpec="Fireball" level="20" quality="0" enabled="true" />
+                    <Gem nameSpec="Fireball" level="19" quality="0" enabled="true" />
+                  </Skill>
+                </SkillSet>
+              </Skills>
+            </PathOfBuilding>
+            """;
+
+        var preview = PobBuildImporter.Preview(xml, repo);
+
+        Assert.True(preview.Success, string.Join("; ", preview.Errors));
+        // The unknown gem takes no socket; the renamed one is found by its id; the third Fireball does not fit.
+        Assert.Contains(preview.Warnings, w => w.StartsWith("Skipped gem 'Unknown Gem'", StringComparison.Ordinal));
+        Assert.Contains(preview.Warnings, w => w.Contains("has 2 free socket(s) for 3 gems; left out Fireball", StringComparison.Ordinal));
+        Assert.DoesNotContain(preview.Warnings, w => w.StartsWith("Skipped skill group", StringComparison.Ordinal));
+        var body = Assert.Single(preview.PreparedBuild!.Inventories[1]).Item;
+        Assert.Equal(2, body.Sockets!.Count(s => s.Gem is not null));
+    }
+
+    [Fact]
+    public void Preview_TakesTheBloodlineFromItsPassivesWhenTheBuildNamesNone()
+    {
+        string repo = CreateSyntheticRepo();
+        // PoB exports a character imported from the game with secondaryAscendClassId="nil" but its bloodline passives.
+        AddImportData(repo, "client.db", """
+            INSERT INTO Descendancy VALUES (1, 'Aul', 'Aul Bloodline');
+            INSERT INTO PassiveSkills VALUES
+                (10, 'AulStart', 'Aul Bloodline', 542, '[]', 0, 0, NULL, 1, '[]', NULL, 0, 0, 0, 0, 0, 0, 0, 1),
+                (11, 'Aul1', 'Precursor''s Release', 9437, '[]', 0, 0, NULL, 0, '[]', NULL, 1, 0, 0, 0, 0, 0, 0, 1);
+            """);
+        string xml = """
+            <PathOfBuilding>
+              <Build className="Witch" ascendClassName="Elementalist" level="90" />
+              <Tree activeSpec="1">
+                <Spec treeVersion="3_29" classId="3" ascendClassId="1" secondaryAscendClassId="nil" nodes="100,101,542,9437" />
+              </Tree>
+            </PathOfBuilding>
+            """;
+
+        var preview = PobBuildImporter.Preview(xml, repo);
+
+        Assert.True(preview.Success, string.Join("; ", preview.Errors));
+        Assert.Equal((byte)1, preview.PreparedBuild!.Descendancy);
+        Assert.Equal([(ushort)9437], preview.PreparedBuild.DescendancyNodes!);
+        Assert.Contains(preview.Warnings, w => w.Contains("took Aul Bloodline from its passives", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Preview_ImbuesTheSupportTheImbuedSupportAttributeNamesIntoTheSkillGem()
+    {
+        string repo = CreateSyntheticRepo();
+        // Any SkillGems row serves the lookup: IndexableSupportGems names it by row and gives its 1-based Index.
+        AddImportData(repo, "client.db", """
+            CREATE TABLE IndexableSupportGems (_row INTEGER PRIMARY KEY, "Index" INTEGER, SupportGem INTEGER, Name TEXT);
+            INSERT INTO IndexableSupportGems VALUES (0, 7, 0, 'Fireball');
+            """);
+        string xml = """
+            <PathOfBuilding>
+              <Build className="Witch" ascendClassName="Elementalist" level="90" />
+              <Tree activeSpec="1">
+                <Spec treeVersion="3_29" classId="3" ascendClassId="1" nodes="100" />
+              </Tree>
+              <Items activeItemSet="1">
+                <Item id="1">
+            Rarity: RARE
+            Dread Shell
+            Vaal Regalia
+            Item Level: 86
+            Sockets: B-B
+            Implicits: 0
+            +80 to maximum Life
+                </Item>
+                <ItemSet id="1">
+                  <Slot name="Body Armour" itemId="1" />
+                </ItemSet>
+              </Items>
+              <Skills activeSkillSet="1">
+                <SkillSet id="1">
+                  <Skill slot="Body Armour" enabled="true" imbuedSupport="Fireball">
+                    <Gem nameSpec="Fireball" level="20" quality="0" enabled="true" />
+                  </Skill>
+                </SkillSet>
+              </Skills>
+            </PathOfBuilding>
+            """;
+
+        var preview = PobBuildImporter.Preview(xml, repo);
+
+        Assert.True(preview.Success, string.Join("; ", preview.Errors));
+        Assert.DoesNotContain(preview.Warnings, w => w.Contains("imbued support", StringComparison.OrdinalIgnoreCase));
+        var body = Assert.Single(preview.PreparedBuild!.Inventories[1]).Item;
+        var gem = Assert.Single(body.Sockets!, s => s.Gem is not null).Gem!;
+        Assert.Equal((ushort)7, gem.SupportGemIndex);
     }
 
     // -----------------------------------------------------------------------
