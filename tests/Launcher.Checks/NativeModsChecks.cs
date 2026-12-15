@@ -286,7 +286,7 @@ static class NativeModsChecks
                 && !Directory.Exists(Path.Combine(serverOnly, "client")),
                 "Split staging strips client assembly and payloadDir from server staging folder");
 
-            // Simulate ModBridge.ps1 deploying the server half + user having turned the mod off before an update.
+            // Simulate ModBridge.ps1 deploying the server half.
             Directory.CreateDirectory(serverTarget);
             foreach (string file in Directory.EnumerateFiles(serverOnly, "*", SearchOption.AllDirectories))
             {
@@ -295,14 +295,77 @@ static class NativeModsChecks
                 File.Copy(file, dest, overwrite: true);
             }
             File.WriteAllText(Path.Combine(serverTarget, "README.md"), "keep-me");
-            ModCatalog.WriteChoice(Path.Combine(checkout, "Mods", "Binaries"), "garden", enabled: false);
         }
         finally
         {
             Directory.Delete(Path.GetDirectoryName(serverOnly)!, recursive: true);
         }
 
+        var work = Path.Combine(nmRoot, "split-transaction");
+        var captured = NativeModsClientStore.PrepareClientChanges(checkout, work, "garden", pkgDir, false);
+        string shadow = Path.Combine(work, NativeModsClientStore.NativeStageFolder);
+        check(captured.Ledger == "-" && !File.Exists(WaypointModInstaller.GetLedgerPath(checkout))
+            && File.Exists(Path.Combine(shadow, "Client", "Mods", "garden", "garden.Client.dll"))
+            && File.Exists(NativeModsClientStore.GetClientModStatePath(shadow))
+            && WaypointModInstaller.ReadLedger(shadow).Mods.Single().Id == "garden",
+            "Preparing a dual-side transaction stages the client, ledger and choices without touching the active install");
+
+        // Update All can audit both downloads before either client change is committed. Use the first
+        // staged checkout as the installed state seen by the second, with only the append key in common.
+        string grove = Path.Combine(nmRoot, "pkg-grove");
+        Directory.CreateDirectory(Path.Combine(grove, "client"));
+        File.WriteAllText(Path.Combine(grove, "mod.json"), """
+            {
+              "id": "grove", "name": "Grove", "version": "1.0.0", "kind": "feature",
+              "compatibleClientVersions": ["0.5.2-beta"],
+              "nativeClient": { "payloadDir": "client", "datPatches": ["grove.datpatch.json"] }
+            }
+            """);
+        File.WriteAllText(Path.Combine(grove, "client", "grove.datpatch.json"),
+            File.ReadAllText(Path.Combine(pkgDir, "client", "garden.datpatch.json"))
+                .Replace("garden", "grove", StringComparison.Ordinal)
+                .Replace("Mods/Garden/", "Mods/Grove/", StringComparison.Ordinal));
+        check(NativeModsClientStore.AuditPackage(grove, checkout).Succeeded
+            && NativeModsClientStore.AuditPackage(grove, shadow).Conflicts.Single().Code == "CNF007",
+            "An earlier client install introduces a duplicate ClientStrings key after preflight");
+        bool blocked = false;
+        try { NativeModsClientStore.PrepareClientChanges(shadow, Path.Combine(nmRoot, "second"), "grove", grove, false); }
+        catch (InvalidDataException) { blocked = true; }
+        check(blocked && WaypointModInstaller.ReadLedger(shadow).Mods.Single().Id == "garden"
+            && !Directory.Exists(Path.Combine(WaypointModInstaller.GetClientModsRoot(shadow), "grove")),
+            "A queued update rechecks installed patch files before staging a conflicting client half");
+
+        // Custom Game_MODS_FOLDER disabled choice survives dual-side staging even when manifest defaults enabled:true.
+        string customMods = Path.Combine(nmRoot, "custom-mods-folder");
+        Directory.CreateDirectory(customMods);
+        Directory.CreateDirectory(Path.Combine(customMods, "garden"));
+        File.Copy(Path.Combine(serverTarget, "mod.json"), Path.Combine(customMods, "garden", "mod.json"));
+        File.WriteAllText(Path.Combine(customMods, "mod-state.txt"), "garden off\n");
+        string customWork = Path.Combine(nmRoot, "custom-choice-transaction");
+        Directory.CreateDirectory(Path.Combine(customWork, "native"));
+        _ = NativeModsClientStore.PrepareClientChanges(checkout, customWork, "garden", pkgDir, false, customMods);
+        string customShadow = Path.Combine(customWork, NativeModsClientStore.NativeStageFolder);
+        check(!NativeModsClientStore.ReadClientModStates(customShadow)["garden"]
+            && Directory.GetFileSystemEntries(Path.Combine(customWork, "native")).Length == 0,
+            "Custom mod folder disabled choices are preserved and a 'native' server folder stays separate from client staging");
+
+        // Simulate interruption between removal of the client directory and the ledger refresh.
+        string orphan = Path.Combine(nmRoot, "interrupted-uninstall");
+        string ledger = WaypointModInstaller.GetLedgerPath(orphan);
+        Directory.CreateDirectory(Path.GetDirectoryName(ledger)!);
+        File.Copy(WaypointModInstaller.GetLedgerPath(shadow), ledger);
+        string replacement = Path.Combine(nmRoot, "replacement");
+        var stale = NativeModsClientStore.PrepareClientChanges(orphan, replacement, "garden", null, false);
+        string stage = Directory.CreateDirectory(Path.Combine(replacement, "garden")).FullName;
+        var origin = new ModOrigin(1, ModOrigins.ServerKey(orphan), "garden", "1.0.0", "Binaries", "folder", null, null);
+        ModOrigins.Stage(Path.Combine(nmRoot, "profile"), orphan, Path.Combine(orphan, "Mods", "Binaries"), stage, origin, null, client: stale);
+        check(!stale.Present && File.Exists(Path.Combine(replacement, ModOrigins.InstallPlan)) &&
+            WaypointModInstaller.ReadLedger(Path.Combine(replacement, NativeModsClientStore.NativeStageFolder)).Mods.Count == 0 &&
+            WaypointModInstaller.ReadLedger(orphan).Mods.Count == 1,
+            "An interrupted uninstall leaves no occupied client directory and retires the stale ledger at reinstall");
+
         // Deploy client half while mod is disabled -> preserves Mods/Binaries/garden and mod-state.txt choice
+        ModCatalog.WriteChoice(Path.Combine(checkout, "Mods", "Binaries"), "garden", enabled: false);
         var deployedOff = NativeModsClientStore.DeployClientHalf(pkgDir, checkout, enableOverride: null);
         string rowMapPath = Path.Combine(WaypointModInstaller.GetMergedCacheDirectory(checkout), "content-row-map.json");
         var choicesAfterDeploy = ModCatalog.ReadChoices(Path.Combine(checkout, "Mods", "Binaries"));
@@ -367,6 +430,24 @@ static class NativeModsChecks
         check(NativeModsClientStore.RebuildMergedCacheForEnabledMods(checkout) is { Rebuilt: true } && NativeModsClientStore.IsMergedCacheCurrent(checkout)
             && NativeModsClientStore.RebuildMergedCacheForEnabledMods(checkout) is { Rebuilt: false, Diagnostic: null },
             "The cache rebuilds after the failure, and an unchanged cache is not rebuilt again");
+
+        string emptyMods = Directory.CreateDirectory(Path.Combine(nmRoot, "empty-mods")).FullName;
+        check(NativeModsClientStore.SyncClientHalves(checkout, emptyMods).Count == 0 && !ClientHalfOn()
+            && NativeModsSdkCompatibility.CollectEnabledRequirements(checkout, modFolder: emptyMods).Count == 0
+            && !NativeModsClientStore.IsMergedCacheCurrent(checkout, emptyMods),
+            "An empty mod folder excludes a different folder's dual-side mod from the client, SDK and cache");
+
+        // Custom Game_MODS_FOLDER disabled choice overrides default Mods/Binaries (garden on) across sync, cache rebuild and SDK checks.
+        check(NativeModsClientStore.SyncClientHalves(checkout, customMods).Count == 0 && !ClientHalfOn()
+            && NativeModsClientStore.RebuildMergedCacheForEnabledMods(checkout, modFolder: customMods) is { Removed: true }
+            && NativeModsClientStore.IsMergedCacheCurrent(checkout, customMods)
+            && NativeModsSdkCompatibility.CollectEnabledRequirements(checkout, modFolder: customMods).Count == 0,
+            "Custom mod folder disabled choice survives SyncClientHalves, .merged-cache rebuild and SDK requirement collection even when default Mods/Binaries enables the mod");
+        check(!NativeModsClientStore.IsMergedCacheCurrent(checkout),
+            "Before launch restores parked files, the returning folder's patch cache already reads as stale");
+        check(NativeModsClientStore.SyncClientHalves(checkout).Count == 0 && ClientHalfOn()
+            && NativeModsClientStore.RebuildMergedCacheForEnabledMods(checkout) is { Rebuilt: true },
+            "Default mod folder re-enables the client half and rebuilds .merged-cache when selected again");
 
         // ModCatalog reads nativeClient metadata and RestartToApply
         var snap = new RuntimeSnapshot(checkout, "test", "", "", "", "", [], [], [],
@@ -1000,6 +1081,8 @@ static class NativeModsChecks
             "SpritePatches dual-side mod with Button draw_mode/normal_image passes Waypoint audit"
             + (audit.Succeeded ? "" : $" ({audit.FailureReason}; {string.Join("; ", audit.Validation.Errors.Select(e => $"{e.Code}:{e.Message}"))})"));
 
+        string spriteServer = Directory.CreateDirectory(Path.Combine(spriteRoot, "Mods", "Binaries", "spritemod")).FullName;
+        File.Copy(Path.Combine(spritePkg, "mod.json"), Path.Combine(spriteServer, "mod.json"));
         ModCatalog.WriteChoice(Path.Combine(spriteRoot, "Mods", "Binaries"), "spritemod", enabled: true);
         var deployed = NativeModsClientStore.DeployClientHalf(spritePkg, spriteRoot, enableOverride: true);
         string mergedUiImages = Path.Combine(WaypointModInstaller.GetMergedCacheDirectory(spriteRoot), "art", "uiimages1.txt");

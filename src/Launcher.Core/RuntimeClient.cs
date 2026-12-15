@@ -96,7 +96,7 @@ public sealed class RuntimeClient
                 List("-ModTargets", m => m.Target);
             }
             if (mod.Staged.Length > 0) { start.ArgumentList.Add("-ModStaged"); start.ArgumentList.Add(mod.Staged); }
-            if (mod.Target is "Binaries" or "Source" or "Modules" or "Leagues") { start.ArgumentList.Add("-ModTarget"); start.ArgumentList.Add(mod.Target); }
+            if (mod.Target is "Origin" or "Binaries" or "Source" or "Modules" or "Leagues") { start.ArgumentList.Add("-ModTarget"); start.ArgumentList.Add(mod.Target); }
             if (mod.ExpectedHash.Length > 0) { start.ArgumentList.Add("-ModExpectedHash"); start.ArgumentList.Add(mod.ExpectedHash); }
         }
         // Never inherit a developer shell's Game_* overrides into an unrelated checkout.

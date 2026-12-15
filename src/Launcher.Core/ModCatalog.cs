@@ -17,6 +17,10 @@ public sealed record ModEntry(string Id, string Version, string Kind, string[] D
     string Detail, string Folder, string Project, string Fingerprint, string Name = "", string Description = "", string Author = "",
     bool IsScript = false, IReadOnlyList<string>? ClientVersions = null)
 {
+    public string? AssemblyFile { get; init; }
+    public string? SourceStamp { get; init; }
+    public string? InstallStamp { get; init; }
+    public ModOrigin? Origin { get; init; }
     /// <summary>The manifest's name, or the id for a mod without one.</summary>
     public string Title => Name.Length > 0 ? Name : Id;
     public string DisplayTitle => Name.Length > 0 ? L.Text(Name) : Id;
@@ -71,7 +75,7 @@ public static class ModCatalog
         if (new FileInfo(path).Length > 128 * 1024) throw new IOException("Mod metadata exceeds 128 KB.");
         return File.ReadAllText(path);
     }
-    static string Fingerprint(string path)
+    internal static string Fingerprint(string path)
     {
         var info = new FileInfo(path);
         if (Fingerprints.TryGetValue(path, out var previous) && previous.Length == info.Length && previous.Written == info.LastWriteTimeUtc) return previous.Hash;
@@ -191,7 +195,7 @@ public static class ModCatalog
         var entries = new Dictionary<string, ModEntry>(StringComparer.Ordinal);
         var source = new Dictionary<string, string>(StringComparer.Ordinal);
         string sourceRoot = Path.Combine(snapshot.Root, "Mods", "Source");
-        if (Directory.Exists(sourceRoot) && Physical(sourceRoot))
+        if (ModOrigins.UsesDefaultBinaries(snapshot.Root, environment.Folder) && Directory.Exists(sourceRoot) && Physical(sourceRoot))
         {
             foreach (string folder in Directory.EnumerateDirectories(sourceRoot).Take(512))
             {
@@ -245,6 +249,7 @@ public static class ModCatalog
                         manifest.Name, manifest.Description, manifest.Author, script, manifest.ClientVersions)
                     {
                         Listed = manifest.Listed,
+                        AssemblyFile = manifest.Assembly,
                         Leagues = LeaguesIn(folder),
                         RestartToApply = RestartToApply(folder),
                         NativeClient = manifest.NativeClient,
@@ -276,7 +281,8 @@ public static class ModCatalog
             }
             entries[entry.Id] = entry with { Status = status, Detail = detail };
         }
-        return entries.Values.OrderBy(e => e.Id, StringComparer.Ordinal).Select(e => e with { IconFile = FindIcon(e, snapshot.Root) }).ToArray();
+        return entries.Values.OrderBy(e => e.Id, StringComparer.Ordinal)
+            .Select(e => ModOrigins.Inspect(snapshot.Root, e) with { IconFile = FindIcon(e, snapshot.Root) }).ToArray();
     }
     /// <summary>The mod's root folder from a relative source project path (handles both legacy <c>Mods/Source/&lt;id&gt;/&lt;Name&gt;.csproj</c>
     /// and <c>Mods/Source/&lt;id&gt;/Server/&lt;Name&gt;.csproj</c>).</summary>

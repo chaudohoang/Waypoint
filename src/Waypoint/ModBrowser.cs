@@ -28,9 +28,38 @@ sealed record BrowseItem(ModSource Source, ModListing Listing, ModRelease? Relea
 {
     /// <summary>The version Browse would install: the release's when there is one, the index's otherwise.</summary>
     public ReleaseVersion? Offered => Release?.Version ?? Listing.ParsedVersion;
-    public ReleaseVersion? InstalledVersion => Installed is null ? null : ReleaseVersion.Parse(Installed.Version);
+    public ReleaseVersion? InstalledReleaseVersion { get; init; }
+    public ReleaseVersion? InstalledVersion => Installed is null ? null
+        : ReleaseVersion.Parse(Installed.Version) ?? (Trust == ModTrust.Ready ? InstalledReleaseVersion : null);
 
-    public ModOffer Offer => Installed is null ? ModOffer.Install
+    public ModPublisher? Publisher { get; init; }
+    public ModTrust Trust { get; init; }
+    // Installed is the occupant of the runtime slot. Only a verified listing owns its controls.
+    public ModSource Canonical => Publisher?.Source ?? Source;
+    public ModEntry? MatchingInstallation => Trust == ModTrust.Ready ? Installed : null;
+    public ReleaseEvidence? ReviewedRelease { get; init; }
+    static string Evidence(ReleaseEvidence? evidence) => evidence is null ? L.Text("No verified release")
+        : L.Text("Release #{0} · asset #{1}", evidence.ReleaseId, evidence.AssetId)
+            + (evidence.Sha256 is { } hash ? $"\nSHA-256 {hash}" : $" · SHA-256 #{evidence.HashAssetId}");
+    public bool NeedsChoice => Trust is ModTrust.Choose or ModTrust.PublisherChanged or ModTrust.ReleaseChanged;
+    public string SourceStatus => Trust switch
+    {
+        ModTrust.Choose => L.Text("Choose update source"),
+        ModTrust.PublisherChanged => L.Text("Repository or publisher changed. Review the source in Browse."),
+        ModTrust.ReleaseChanged => L.Text("Release or asset changed. Review the source in Browse."),
+        ModTrust.Conflict => L.Text("Another publisher or branch already uses this mod ID."),
+        ModTrust.Unavailable => L.Text("Source unavailable. Updates paused."),
+        _ => "",
+    };
+    public string ChoiceQuestion => L.Text("Use {0} for future updates to {1}? This changes trust without replacing files.", Publisher!.Details, Listing.Id)
+        + (Installed?.Origin?.Publisher is { } old ? "\n" + L.Text("Previous source: {0}", old.Details) : "")
+        + "\n" + SourceStatus
+        + (Trust == ModTrust.ReleaseChanged
+            ? "\n" + L.Text("Previously recorded for {0}", Installed!.Version) + "\n" + Evidence(Installed.Origin?.Release)
+                + "\n" + L.Text("Now listed for {0}", Installed.Version) + "\n" + Evidence(ReviewedRelease)
+            : "");
+
+    public ModOffer Offer => Trust != ModTrust.Ready ? ModOffer.Installed : Installed is null ? ModOffer.Install
         : Offered is { } offered && (InstalledVersion is null || offered.IsNewerThan(InstalledVersion)) ? ModOffer.Update : ModOffer.Installed;
 
     /// <summary>A project without a release installs as source, built later with the .NET 10 SDK.</summary>
@@ -41,33 +70,33 @@ sealed record BrowseItem(ModSource Source, ModListing Listing, ModRelease? Relea
     public bool HasDownloadCount => TotalDownloads.HasValue;
     public string DownloadText => ModsText.Downloads(TotalDownloads);
     public string Byline => L.Text("by {0}", Listing.Author.Length > 0 ? Listing.Author : Source.Owner);
-    public string VersionText => Offer switch
+    public string VersionText => MatchingInstallation is null ? Offered?.ToString() ?? Listing.Version : Offer switch
     {
-        ModOffer.Update => L.Text("{0} → {1}", Installed!.Version, Offered?.ToString() ?? Listing.Version),
-        ModOffer.Installed => L.Text("{0} installed", Installed!.Version),
+        ModOffer.Update => L.Text("{0} → {1}", InstalledVersion?.ToString() ?? Installed!.Version, Offered?.ToString() ?? Listing.Version),
+        ModOffer.Installed => L.Text("{0} installed", InstalledVersion?.ToString() ?? Installed!.Version),
         _ => Offered?.ToString() ?? Listing.Version,
     };
     /// <summary>The install or update running for this mod, shown in place of its button.</summary>
     public ModJob? Job { get; init; }
     public bool HasJob => Job is not null;
     public bool ShowButton => Job is null;
-    public bool CanAct => !Repo.LegacyReleaseMods && Offer != ModOffer.Installed && Job is null;
-    public string ActionText => Offer switch { ModOffer.Install => L.Text("Install"), ModOffer.Update => L.Text("Update"), _ => L.Text("Installed") };
+    public bool CanAct => !Repo.LegacyReleaseMods && (NeedsChoice || Offer != ModOffer.Installed) && Job is null;
+    public string ActionText => NeedsChoice ? L.Text("Source…") : Offer switch { ModOffer.Install => L.Text("Install"), ModOffer.Update => L.Text("Update"), _ => L.Text("Installed") };
     /// <summary>Its button is an Update: drawn green.</summary>
     public bool IsUpdate => Offer == ModOffer.Update;
     public string Origin => Release is not null ? L.Text("Release {0}", Release.Tag)
         : Listing.IsProject ? L.Text("No release: installs the source") : L.Text("Scripts: no build needed");
-    public string SearchText => $"{Listing.Id} {Listing.Name} {Listing.Author} {Listing.Description} {Title} {Description}";
+    public string SearchText => $"{Publisher?.Label} {Listing.Id} {Listing.Name} {Listing.Author} {Listing.Description} {Title} {Description}";
     public string Initial => ModsText.Initial(Title);
     public ModIconKind Icon => ModsText.Icon(Listing.Id);
     /// <summary>The installed mod's own icon.png, else the repository's.</summary>
-    public string IconFile => Installed?.IconFile is { Length: > 0 } own ? own : ModRepository.IconFile(Source, Listing.Id);
+    public string IconFile => MatchingInstallation?.IconFile is { Length: > 0 } own ? own : ModRepository.IconFile(Canonical, Listing.Id);
     public ModIconImage? IconImage => ModsText.IconImage(IconFile);
     /// <summary>Without an icon.png of its own, a mod shows its symbol.</summary>
     public bool ShowSymbol => IconImage is null;
     public string Description => L.Text(Listing.Description);
     public bool HasDescription => Description.Length > 0;
-    public string Metadata => string.Join(" · ", new[] { Author, NativeModsBadgeText }.Where(s => s.Length > 0));
+    public string Metadata => string.Join(" · ", new[] { Publisher?.Label ?? Source.Selection, Author, NativeModsBadgeText }.Where(s => s.Length > 0));
     /// <summary>The LocalExile versions it declares; the list shows these, not the mod's own version.</summary>
     public IReadOnlyList<string> ClientVersions => Listing.ClientVersions ?? [];
     public string ClientText => ModsText.ClientText(ClientVersions);
@@ -77,16 +106,16 @@ sealed record BrowseItem(ModSource Source, ModListing Listing, ModRelease? Relea
     /// <summary>Under the package status: the version change of an update.</summary>
     public string VersionChange => Offer == ModOffer.Update ? VersionText : "";
     public bool HasVersionChange => VersionChange.Length > 0;
-    public string PackageStatus => Offer == ModOffer.Update ? L.Text("Update available") : Offer == ModOffer.Installed ? L.Text("Installed")
+    public string PackageStatus => Trust != ModTrust.Ready ? SourceStatus : Offer == ModOffer.Update ? L.Text("Update available") : Offer == ModOffer.Installed ? L.Text("Installed")
         : NeedsBuild ? L.Text("Source project") : Release is not null ? L.Text("Release") : L.Text("Scripts");
-    public bool ShowOfferAction => Job is null && Offer != ModOffer.Installed;
-    public bool ShowDetails => Job is null && Offer == ModOffer.Installed;
+    public bool ShowOfferAction => Job is null && (NeedsChoice || Offer != ModOffer.Installed);
+    public bool ShowDetails => Job is null && !NeedsChoice && Offer == ModOffer.Installed;
     public string Author => Listing.Author.Length > 0 ? Listing.Author : Source.Owner;
     public string Latest => Offered?.ToString() ?? Listing.Version;
     /// <summary>Under the name: what an install takes (a release, scripts, or a build) .</summary>
     public string Subtitle => Release is not null ? Release.ZipName : Listing.IsProject ? L.Text("Source project") : L.Text("Scripts");
     public string TypeText => Listing.IsProject ? L.Text("Project") : L.Text("Scripts");
-    public NativeClientSummary? NativeClient => Listing.NativeClient ?? Installed?.NativeClient;
+    public NativeClientSummary? NativeClient => Listing.NativeClient ?? MatchingInstallation?.NativeClient;
     public bool HasNativeClient => NativeClient is not null;
     public bool RequiresNativeMods => NativeClient?.Required == true;
     public bool NativeModsDisabled { get; init; }
@@ -115,8 +144,8 @@ sealed record VersionRow(BrowseItem Item, ModRelease Release)
             return text.Length > 300 ? text[..300] + "…" : text;
         }
     }
-    public bool IsInstalled => Item.InstalledVersion is { } installed && !installed.IsNewerThan(Release.Version) && !Release.Version.IsNewerThan(installed);
-    public bool CanAct => !Repo.LegacyReleaseMods && !IsInstalled;
+    public bool IsInstalled => Item.Trust == ModTrust.Ready && Item.InstalledVersion is { } installed && !installed.IsNewerThan(Release.Version) && !Release.Version.IsNewerThan(installed);
+    public bool CanAct => !Repo.LegacyReleaseMods && Item.Trust == ModTrust.Ready && Release.Identified && !IsInstalled;
     public string ActionText => IsInstalled ? L.Text("Installed") : L.Text("Install");
 }
 
@@ -223,7 +252,12 @@ sealed record InstalledRow(ModEntry Entry, BrowseItem? Offer)
     public bool ShowSymbol => IconImage is null;
     public string Description => Entry.Description.Length > 0 ? Entry.DisplayDescription : Offer?.Description ?? "";
     public bool HasDescription => Description.Length > 0;
-    public string Metadata => string.Join(" · ", new[] { Author, Entry.IsScript ? L.Text("Script mod") : "", NativeModsBadgeText }.Where(s => s.Length > 0));
+    public string? SourceProblem { get; init; }
+    public string SourceLabel => Entry.Origin?.Publisher is { } known
+        ? (Offer?.Publisher ?? known).Label + (Offer is null ? " · " + (SourceProblem ?? L.Text("Source unavailable. Updates paused.")) : "")
+        : Entry.Origin?.Kind == "folder" ? L.Text("Local folder · Choose update source in Browse")
+        : L.Text("Unknown source · Choose update source in Browse");
+    public string Metadata => string.Join(" · ", new[] { SourceLabel, Author, Entry.IsScript ? L.Text("Script mod") : "", NativeModsBadgeText }.Where(s => s.Length > 0));
     public NativeClientSummary? NativeClient => Entry.NativeClient ?? Offer?.NativeClient;
     public bool HasNativeClient => NativeClient is not null;
     public bool RequiresNativeMods => NativeClient?.Required == true;
@@ -248,7 +282,7 @@ sealed record InstalledRow(ModEntry Entry, BrowseItem? Offer)
     public string PackageStatus => HasUpdate ? L.Text("Update available") : !IsBuilt ? L.Text("Not built")
         : MissingClientPayload ? (Entry.Project.Length > 0 && !Repo.IsInstall ? L.Text("LECE client half not built") : L.Text("LECE client half missing"))
         : Offer is null ? L.Text("Installed") : L.Text("Up to date");
-    public string VersionChange => HasUpdate ? L.Text("{0} → {1}", Entry.Version, Latest) : "";
+    public string VersionChange => HasUpdate ? L.Text("{0} → {1}", Offer?.InstalledVersion?.ToString() ?? Entry.Version, Latest) : "";
     public bool ShowDetails => Job is null && !HasButton;
     public bool CanToggle => IsBuilt && Job is null;
     public bool Enabled => Entry.Enabled;
@@ -306,7 +340,7 @@ sealed record InstalledRow(ModEntry Entry, BrowseItem? Offer)
             : "";
     public bool HasProblem => Problem.Length > 0;
     public string? ProblemTip => HasProblem ? Problem : null;
-    public string SearchText => $"{Entry.SearchText} {Title} {Description} {Author}";
+    public string SearchText => $"{SourceLabel} {Entry.SearchText} {Title} {Description} {Author}";
 }
 
 /// <summary>What the running Gateway last said about each mod in its log (logs/live-gateway.log, written anew at each
@@ -383,26 +417,34 @@ static class GatewayMods
 sealed class ModBrowser(Shared shared)
 {
     readonly HttpClient _http = Updates.Client();
-    readonly Dictionary<string, ModRepositoryView> _views = new(StringComparer.OrdinalIgnoreCase);
-    readonly Dictionary<string, string> _errors = new(StringComparer.OrdinalIgnoreCase);
-    readonly Dictionary<string, Task<ModRepositoryView?>> _reads = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, ModRepositoryView> _views = new(StringComparer.Ordinal);
+    readonly Dictionary<string, string> _errors = new(StringComparer.Ordinal);
+    readonly Dictionary<string, Task<ModRepositoryView?>> _reads = new(StringComparer.Ordinal);
 
     /// <summary>The official repository, then the player's own, in the order they were added.</summary>
     public IReadOnlyList<ModSource> Sources =>
-        [ModSource.Official, .. shared.Settings.ModRepositories.Select(ModSource.Parse).OfType<ModSource>().Where(s => !s.IsOfficial)];
+        Configured(shared.Settings.ModRepositories);
 
-    public ModRepositoryView? View(ModSource source) => _views.GetValueOrDefault(source.Key);
-    public string? Error(ModSource source) => _errors.GetValueOrDefault(source.Key);
+    internal static ModSource[] Configured(IEnumerable<string> repositories) =>
+        [.. repositories.Select(ModSource.Parse).OfType<ModSource>().Prepend(ModSource.Official).DistinctBy(s => s.CacheKey)];
+
+    // Different URLs may now resolve to the same GitHub repository. Retain the user's configuration for removal.
+    public string ListingKey(ModSource s) => View(s)?.Publisher is { } p && Error(s) is null
+        ? $"{p.RepositoryId}:{p.OwnerId}:{s.Channel}" : s.CacheKey;
+    public IEnumerable<ModSource> Listings => Sources.DistinctBy(ListingKey);
+
+    public ModRepositoryView? View(ModSource source) => _views.GetValueOrDefault(source.CacheKey);
+    public string? Error(ModSource source) => _errors.GetValueOrDefault(source.CacheKey);
 
     /// <summary>Reads a repository's index and releases; with <paramref name="again"/> false, only the first time.</summary>
     public async Task<ModRepositoryView?> ReadAsync(ModSource source, bool again)
     {
         // Opening Browse during My Mods' refresh shares the same release pages and icon refresh.
-        if (_reads.TryGetValue(source.Key, out var reading)) return await reading;
-        if (!again && _views.TryGetValue(source.Key, out var known)) return known;
-        var refresh = _reads[source.Key] = ReadSourceAsync(source);
+        if (_reads.TryGetValue(source.CacheKey, out var reading)) return await reading;
+        if (!again && _views.TryGetValue(source.CacheKey, out var known)) return known;
+        var refresh = _reads[source.CacheKey] = ReadSourceAsync(source);
         try { return await refresh; }
-        finally { _reads.Remove(source.Key); }
+        finally { _reads.Remove(source.CacheKey); }
     }
 
     async Task<ModRepositoryView?> ReadSourceAsync(ModSource source)
@@ -410,15 +452,15 @@ sealed class ModBrowser(Shared shared)
         try
         {
             var view = await ModRepository.ReadAsync(_http, source);
-            _views[source.Key] = view;
-            _errors.Remove(source.Key);
+            _views[source.CacheKey] = view;
+            _errors.Remove(source.CacheKey);
             _ = RefreshIconsAsync(view);
             return view;
         }
-        catch (Exception e) when (e is HttpRequestException or InvalidDataException or System.Text.Json.JsonException or TaskCanceledException)
+        catch (Exception e) when (e is HttpRequestException or InvalidDataException or System.Text.Json.JsonException or IOException or InvalidOperationException or TaskCanceledException)
         {
-            _errors[source.Key] = e.Message;
-            return _views.GetValueOrDefault(source.Key);
+            _errors[source.CacheKey] = e.Message;
+            return _views.GetValueOrDefault(source.CacheKey);
         }
     }
 
@@ -492,7 +534,7 @@ sealed class ModBrowser(Shared shared)
         if (View(source) is not { } view) return [];
         var byId = installed.ToDictionary(e => e.Id, StringComparer.Ordinal);
         bool disabled = !NativeModsEnabled;
-        return view.Mods.Select(m => new BrowseItem(source, m, view.Releases.GetValueOrDefault(m.Id), byId.GetValueOrDefault(m.Id))
+        return view.Mods.Select(m => Resolve(source, view, m, byId.GetValueOrDefault(m.Id), Error(source) is null) with
             { Job = Job(m.Id), NativeModsDisabled = disabled, TotalDownloads = view.TotalDownloads(m.Id) })
             .OrderBy(i => i.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
@@ -503,22 +545,41 @@ sealed class ModBrowser(Shared shared)
         foreach (var source in Sources) await ReadAsync(source, again);
     }
 
-    /// <summary>What the repositories read so far offer for each installed mod, by id: the official repository first.</summary>
+    internal static BrowseItem Resolve(ModSource source, ModRepositoryView view, ModListing listing, ModEntry? installed, bool available = true)
+    {
+        var release = view.Releases.GetValueOrDefault(listing.Id);
+        var prior = installed is not null ? ModOrigins.InstalledRelease(view, installed) : null;
+        return new(source, listing, release, installed)
+        {
+            Publisher = view.Publisher,
+            ReviewedRelease = prior is not null ? ReleaseEvidence.From(prior) : null,
+            InstalledReleaseVersion = prior?.Version,
+            Trust = available ? ModOrigins.Evaluate(view, installed, release) : ModTrust.Unavailable,
+        };
+    }
+
+    readonly Dictionary<string, string> _problems = new(StringComparer.Ordinal);
+    public string? SourceProblem(string id) => _problems.GetValueOrDefault(id);
+
     public IReadOnlyDictionary<string, BrowseItem> Offers(IReadOnlyList<ModEntry> installed)
     {
-        var offers = new Dictionary<string, BrowseItem>(StringComparer.Ordinal);
-        foreach (var source in Sources)
-            foreach (var item in Items(source, installed))
-                if (item.Installed is not null) offers.TryAdd(item.Listing.Id, item);
-        return offers;
+        _problems.Clear();
+        var items = Listings.SelectMany(source => Items(source, installed)).ToList();
+        foreach (var item in items.Where(i => i.Trust is ModTrust.ReleaseChanged or ModTrust.PublisherChanged))
+            _problems[item.Listing.Id] = item.SourceStatus;
+        return UpdatesFor(items);
     }
+
+    internal static IReadOnlyDictionary<string, BrowseItem> UpdatesFor(IEnumerable<BrowseItem> items) =>
+        items.Where(i => i.Installed is not null && i.Trust == ModTrust.Ready)
+            .DistinctBy(i => i.Listing.Id).ToDictionary(i => i.Listing.Id, StringComparer.Ordinal);
 
     /// <summary>A mod's README: from its repository for a listed mod, from its folder (or source project) otherwise.</summary>
     public async Task<string> ReadmeAsync(BrowseItem? item, ModEntry? installed)
     {
         if (item is not null)
         {
-            try { if (await ModRepository.ReadmeAsync(_http, item.Source, item.Listing) is { Length: > 0 } text) return text; }
+            try { if (await ModRepository.ReadmeAsync(_http, item.Canonical, item.Listing) is { Length: > 0 } text) return text; }
             catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { }
         }
         foreach (string folder in new[] { installed?.Folder ?? "", installed?.Project is { Length: > 0 } p && shared.Workspace.Latest is { } state ? ModCatalog.SourceModRoot(state.Root, p) : "" })
@@ -546,7 +607,7 @@ sealed class ModBrowser(Shared shared)
         if (mod.HasNativeClient)
         {
             string root = Environment.CurrentDirectory;
-            var cache = await Task.Run(() => NativeModsClientStore.OnModEnabledChanged(root, mod.Id, enabled));
+            var cache = await Task.Run(() => NativeModsClientStore.OnModEnabledChanged(root, mod.Id, enabled, modFolder: environment.Folder));
             if (cache is { Rebuilt: true })
                 shared.Logs.Write($"[nativemods] rebuilt .merged-cache ({cache.MergedTables.Count} tables, digest {cache.Digest}).", Severity.Info);
             else if (!string.IsNullOrWhiteSpace(cache?.Diagnostic))
@@ -558,7 +619,7 @@ sealed class ModBrowser(Shared shared)
         NoteRestart(mod.RestartToApply);
     });
 
-    /// <summary>Uninstalls a mod: the adapter's UninstallMod moves its folders to Mods/.replaced/, and updates LECE ledger/.merged-cache.</summary>
+    /// <summary>Uninstalls a mod: the adapter's UninstallMod archives its folders, and updates LECE ledger/.merged-cache.</summary>
     public async Task<BridgeResult?> UninstallAsync(ModEntry mod)
     {
         RequireModernMods();
@@ -570,9 +631,10 @@ sealed class ModBrowser(Shared shared)
             if (result?.Ok == true)
             {
                 string root = Environment.CurrentDirectory;
+                string? modFolder = shared.Workspace.Latest?.ModEnvironment?.Folder;
                 await RunExclusiveWaitingAsync(L.Text("Update LECE cache"), async () =>
                 {
-                    var cache = await Task.Run(() => NativeModsClientStore.OnModUninstalled(root, mod.Id));
+                    var cache = await Task.Run(() => NativeModsClientStore.OnModUninstalled(root, mod.Id, modFolder: modFolder));
                     if (cache is { Rebuilt: true })
                         shared.Logs.Write($"[nativemods] rebuilt .merged-cache after uninstall ({cache.MergedTables.Count} tables).", Severity.Info);
                     else if (!string.IsNullOrWhiteSpace(cache?.Diagnostic))
@@ -811,7 +873,8 @@ sealed class ModBrowser(Shared shared)
     }
 
     /// <summary>An adapter operation waiting its turn on the checkout.</summary>
-    sealed record Pending(ModJob? Job, string Action, string Name, ModRequest Mod, string Running, TaskCompletionSource<BridgeResult?> Done);
+    sealed record Pending(ModJob? Job, string Action, string Name, ModRequest Mod, string Running, TaskCompletionSource<BridgeResult?> Done,
+        BrowseItem? Source, CancellationToken Stop);
 
     // Operations wait here, in order; the UI thread adds and takes them.
     readonly List<Pending> _pending = [];
@@ -820,10 +883,11 @@ sealed class ModBrowser(Shared shared)
     /// <summary>Runs an adapter operation after the mods' others and whatever else Waypoint runs on the checkout (it runs one
     /// at a time, and refuses one more): waits its turn instead of being refused. Installs, uninstalls, and builds that wait
     /// together run as one operation of their kind over all their mods: one backup, and builds in parallel.</summary>
-    Task<BridgeResult?> QueuedAsync(ModJob? job, string action, string name, ModRequest mod, string running)
+    Task<BridgeResult?> QueuedAsync(ModJob? job, string action, string name, ModRequest mod, string running,
+        BrowseItem? source = null, CancellationToken stop = default)
     {
         job?.Show(L.Text("Waiting…"), 0, indeterminate: true);
-        var pending = new Pending(job, action, name, mod, running, new(TaskCreationOptions.RunContinuationsAsynchronously));
+        var pending = new Pending(job, action, name, mod, running, new(TaskCreationOptions.RunContinuationsAsynchronously), source, stop);
         _pending.Add(pending);
         if (!_pumping) _ = PumpAsync();
         return pending.Done.Task;
@@ -837,14 +901,36 @@ sealed class ModBrowser(Shared shared)
             while (_pending.Count > 0)
             {
                 var first = _pending[0];
-                List<Pending> batch = first.Action is "InstallMod" or "UninstallMod" or "BuildMod" ? _pending.Where(p => p.Action == first.Action).ToList() : [first];
+                List<Pending> batch = first.Mod.Target != "Origin" && first.Action is ("InstallMod" or "UninstallMod" or "BuildMod")
+                    ? _pending.Where(p => p.Action == first.Action && p.Mod.Target != "Origin").ToList() : [first];
                 foreach (var p in batch) _pending.Remove(p);
-                var request = batch.Count == 1 ? first.Mod : new ModRequest(Batch: batch.Select(p => p.Mod).ToList());
-                string name = batch.Count == 1 ? first.Name : L.Text("{0} ({1} mods)", first.Name, batch.Count);
                 try
                 {
                     var result = await WaitForWorkspaceAsync(
-                        () => shared.Workspace.OperateAsync(first.Action, name, mod: request), waiting =>
+                        () =>
+                        {
+                            foreach (var p in batch.ToArray())
+                            {
+                                try
+                                {
+                                    p.Stop.ThrowIfCancellationRequested();
+                                    if (p.Source is { } item)
+                                    {
+                                        RequireConfigured(item);
+                                        CheckOffer(View(item.Source)!, item, p.Mod.Target == "Origin");
+                                    }
+                                }
+                                catch (Exception e) when (e is OperationCanceledException or InvalidOperationException or InvalidDataException)
+                                {
+                                    batch.Remove(p);
+                                    p.Done.TrySetException(e);
+                                }
+                            }
+                            if (batch.Count == 0) return Task.FromResult<BridgeResult?>(new(false, "", null, Cancelled: true));
+                            var request = batch.Count == 1 ? batch[0].Mod : new ModRequest(Batch: batch.Select(p => p.Mod).ToList());
+                            string name = batch.Count == 1 ? batch[0].Name : L.Text("{0} ({1} mods)", first.Name, batch.Count);
+                            return shared.Workspace.OperateAsync(first.Action, name, mod: request);
+                        }, waiting =>
                     {
                         foreach (var p in batch) p.Job?.Show(waiting ? L.Text("Waiting…") : p.Running, 0, indeterminate: true);
                     });
@@ -890,31 +976,50 @@ sealed class ModBrowser(Shared shared)
     public bool Add(string text, out ModSource? source)
     {
         var parsed = source = ModSource.Parse(text);
-        if (parsed is null || Sources.Any(s => s.Key.Equals(parsed.Key, StringComparison.OrdinalIgnoreCase))) return false;
-        shared.Settings.ModRepositories.Add(parsed.Branch == "main" ? parsed.Key : $"{parsed.Key}/tree/{parsed.Branch}");
+        if (parsed is null || Sources.Any(s => s.CacheKey == parsed.CacheKey)) return false;
+        shared.Settings.ModRepositories.Add(parsed.Selection);
         shared.Settings.Save();
         return true;
     }
 
-    public void Remove(ModSource source)
+    internal static HashSet<string> RemovalKeys(ModSource source, IEnumerable<ModSource> configured,
+        Func<ModSource, string> listingKey, bool aliases)
     {
-        if (source.IsOfficial) return;
-        shared.Settings.ModRepositories.RemoveAll(t => ModSource.Parse(t)?.Key.Equals(source.Key, StringComparison.OrdinalIgnoreCase) == true);
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        if (source.IsOfficial) return keys;
+        keys.Add(source.CacheKey);
+        if (!aliases) return keys;
+        string group = listingKey(source);
+        foreach (var other in configured)
+            if (!other.IsOfficial && listingKey(other) == group) keys.Add(other.CacheKey);
+        return keys;
+    }
+
+    public void Remove(ModSource source, bool aliases = true)
+    {
+        var keys = RemovalKeys(source, Sources, ListingKey, aliases);
+        if (keys.Count == 0) return;
+        shared.Settings.ModRepositories.RemoveAll(t => ModSource.Parse(t) is { } parsed && keys.Contains(parsed.CacheKey));
         shared.Settings.Save();
-        _views.Remove(source.Key);
-        _errors.Remove(source.Key);
+        foreach (string key in keys)
+        {
+            _views.Remove(key);
+            _errors.Remove(key);
+        }
     }
 
     /// <summary>Why this checkout cannot take a mod's source, or null when it can: a release install has no SDK and no
-    /// GameServer.Modding to build it against.</summary>
-    public static string? CannotInstallSource() => Repo.IsInstall
+    /// GameServer.Modding to build it against, and a custom mod folder does not match Mods/Source build output.</summary>
+    public static string? CannotInstallSource(RuntimeSnapshot? state = null) => Repo.IsInstall
         ? L.Text("This mod has no release, and a LocalExile release cannot build mods from source. Use a source checkout of LocalExile to build it, or wait for a release of the mod.")
-        : null;
+        : state?.ModEnvironment is { Folder.Length: > 0 } environment && !ModOrigins.UsesDefaultBinaries(state.Root, environment.Folder)
+            ? L.Text("Source mods build into Mods/Binaries. Select the normal mod folder before installing source mods.")
+            : null;
 
     /// <summary>Why this checkout cannot build a mod now, or null when it can: building needs the .NET 10 SDK.</summary>
     public string? CannotBuild()
     {
-        if (CannotInstallSource() is { } reason) return reason;
+        if (CannotInstallSource(shared.Workspace.Latest) is { } reason) return reason;
         bool sdk = shared.Workspace.Latest?.Requirements.FirstOrDefault(r => r.Name == ".NET 10 SDK")?.Ready == true;
         return sdk ? null : L.Text("Building a mod needs the .NET 10 SDK. Install it (Setup lists what the checkout needs), then try again.");
     }
@@ -922,6 +1027,91 @@ sealed class ModBrowser(Shared shared)
     /// <summary>The warning shown before installing a mod's source: it is installed, not built.</summary>
     public static string SourceWarning(BrowseItem item) =>
         L.Text("{0} has no release, so Waypoint installs its source project. Press Build in My Mods to compile it; building needs the .NET 10 SDK and this checkout's build tools. Continue?", item.Title);
+
+    // Only downloads pinned by a GitHub digest may share verification. A sidecar or
+    // branch can change in flight and needs its own post-download repository read.
+    internal static bool CanShareVerification(BrowseItem item) => item.Release?.Sha256 is not null;
+    readonly Dictionary<string, Task<ModRepositoryView>> _verifying = new(StringComparer.Ordinal);
+
+    internal static void CheckOffer(ModRepositoryView view, BrowseItem item, bool choose)
+    {
+        var listing = view.Mods.FirstOrDefault(m => m.Id == item.Listing.Id);
+        var current = item.Release is null ? null : view.History.GetValueOrDefault(item.Listing.Id)?
+            .FirstOrDefault(r => r.Version == item.Release.Version);
+        if (!view.HistoryComplete) throw new InvalidDataException(L.Text("Source unavailable. Updates paused.") + " " + view.ReleasesError);
+        if (view.Publisher is null || item.Publisher != view.Publisher || listing is null ||
+            item.Installed is { } entry && entry.Id != item.Listing.Id ||
+            listing.Version != item.Listing.Version || listing.IsProject != item.Listing.IsProject ||
+            !listing.Path.Equals(item.Listing.Path, StringComparison.Ordinal) ||
+            !((listing.ClientVersions ?? []).SequenceEqual(item.Listing.ClientVersions ?? [])) ||
+            (item.Release is null ? view.Releases.ContainsKey(listing.Id) : current is null ||
+                current.Id != listing.Id || current.ZipUrl != item.Release.ZipUrl || current.HashUrl != item.Release.HashUrl ||
+                !ReleaseEvidence.From(item.Release).Matches(current)) ||
+            choose && Resolve(item.Source, view, listing, item.Installed).ReviewedRelease != item.ReviewedRelease ||
+            item.Trust != ModOrigins.Evaluate(view, item.Installed, current) ||
+            (choose ? !item.NeedsChoice : item.Trust != ModTrust.Ready))
+            throw new InvalidDataException(L.Text("The source or package changed. Refresh and review it in Browse."));
+    }
+
+    async Task<ModRepositoryView> VerifyAsync(BrowseItem item, bool choose, CancellationToken stop)
+    {
+        RequireConfigured(item);
+        string key = item.Source.CacheKey;
+        Task<ModRepositoryView> reading;
+        if (choose || !CanShareVerification(item)) reading = ModRepository.ReadAsync(_http, item.Source, stop);
+        else if (!_verifying.TryGetValue(key, out reading!))
+            _verifying[key] = reading = ModRepository.ReadAsync(_http, item.Source);
+        try
+        {
+            var view = await reading.WaitAsync(stop);
+            RequireConfigured(item);
+            _views[key] = view;
+            CheckOffer(view, item, choose);
+            return view;
+        }
+        catch (Exception e) when (!stop.IsCancellationRequested && e is (HttpRequestException or IOException or System.Text.Json.JsonException or TaskCanceledException))
+        {
+            _errors[key] = e.Message;
+            throw;
+        }
+        finally { if (_verifying.GetValueOrDefault(key) == reading) _verifying.Remove(key); }
+    }
+
+    void RequireConfigured(BrowseItem item)
+    {
+        if (!Sources.Contains(item.Source) || Error(item.Source) is not null || View(item.Source) is not { } view ||
+            item.Publisher != view.Publisher) throw new InvalidOperationException(L.Text("Source unavailable. Updates paused."));
+    }
+
+    public async Task<BridgeResult?> ChooseAsync(BrowseItem item)
+    {
+        RequireModernMods();
+        var entry = item.Installed ?? throw new InvalidOperationException();
+        var job = Begin(entry.Id, L.Text("Choose update source"));
+        if (job is null) return null;
+        string work = Path.Combine(ModRepository.DownloadsFolder, Guid.NewGuid().ToString("N"));
+        string stage = Path.Combine(work, entry.Id);
+        try
+        {
+            var view = await VerifyAsync(item, true, default);
+            var publisher = view.Publisher!;
+            var state = shared.Workspace.Latest ?? throw new InvalidOperationException(L.Text("Choose and check a workspace to see its mods."));
+            var environment = state.ModEnvironment is { Supported: true } env ? env
+                : throw new InvalidOperationException(L.Text("This revision does not have a supported mod host."));
+            var next = new ModOrigin(1, ModOrigins.ServerKey(state.Root), entry.Id, entry.Version,
+                ModOrigins.TargetOf(state.Root, entry), publisher.Official ? "official" : "manual", publisher,
+                item.ReviewedRelease, Selected: true);
+            Directory.CreateDirectory(stage);
+            ModOrigins.Stage(SettingsStore.DataDirectory, state.Root, environment.Folder, stage, next, entry, choose: true);
+            return await QueuedAsync(job, "InstallMod", L.Text("Choose update source"),
+                new(entry.Id, Staged: stage, Target: "Origin"), L.Text("Choose update source"), item);
+        }
+        finally
+        {
+            End(job);
+            ModRepository.Discard(new(entry.Id, entry.Version, stage, "Origin"));
+        }
+    }
 
     /// <summary>Downloads and installs (or updates) one mod, its progress on its button; the result of the adapter's
     /// InstallMod, or null when it did not run (one already runs for this mod). Dual-side mods with <c>nativeClient</c>
@@ -934,14 +1124,22 @@ sealed class ModBrowser(Shared shared)
         if (job is null) return null;
         try
         {
+            RequireConfigured(item);
+            var beforeDownload = View(item.Source)!;
+            CheckOffer(beforeDownload, item, false);
             void Progress(long done, long total) => job.Show(total > 0 ? $"{(double)done / total:P0}" : L.Text("{0:N0} KB", done / 1024),
                 total > 0 ? (double)done / total : 0, indeterminate: total <= 0);
             StagedMod staged = item.Release is { } release
                 ? await ModRepository.DownloadReleaseAsync(_http, release, Progress, stop)
-                : await ModRepository.DownloadSourceAsync(_http, item.Source, item.Listing, Progress, stop);
+                : await ModRepository.DownloadSourceAsync(_http, item.Publisher!.Source, item.Listing, Progress, stop);
             try
             {
-                return await InstallStagedAsync(job, staged, item.Offer == ModOffer.Update ? L.Text("Update mod") : L.Text("Install mod"), confirmAudit, ensureExtender);
+                // A concurrent release download may already have refreshed this repository.
+                // Source archives have no release digest, so always recheck after fetching one.
+                if (!CanShareVerification(item) || ReferenceEquals(View(item.Source), beforeDownload))
+                    await VerifyAsync(item, false, stop);
+                else CheckOffer(View(item.Source) ?? throw new InvalidDataException(L.Text("Source unavailable. Updates paused.")), item, false);
+                return await InstallStagedAsync(job, staged, item.Offer == ModOffer.Update ? L.Text("Update mod") : L.Text("Install mod"), confirmAudit, ensureExtender, item, stop);
             }
             finally { ModRepository.Discard(staged); }
         }
@@ -956,7 +1154,13 @@ sealed class ModBrowser(Shared shared)
         var staged = ModRepository.StageFolder(folder);
         try
         {
-            if (staged.Target == "Source" && CannotInstallSource() is { } reason) throw new InvalidOperationException(reason);
+            if (shared.Workspace.Latest?.ModEnvironment is { } environment &&
+                (Directory.Exists(Path.Combine(environment.Folder, staged.Id)) ||
+                 ((ModOrigins.UsesDefaultBinaries(Environment.CurrentDirectory, environment.Folder) || staged.Target == "Source") &&
+                  (Directory.Exists(Path.Combine(Environment.CurrentDirectory, "Mods", "Source", staged.Id)) ||
+                   ModOrigins.HasSourceSlot(Environment.CurrentDirectory, staged.Id)))))
+                throw new InvalidOperationException(L.Text("Uninstall {0} before installing another copy from a folder. Your settings will be kept.", staged.Id));
+            if (staged.Target == "Source" && CannotInstallSource(shared.Workspace.Latest) is { } reason) throw new InvalidOperationException(reason);
             var job = Begin(staged.Id, L.Text("Installing…"));
             if (job is null) return null;
             try { return await InstallStagedAsync(job, staged, L.Text("Install mod"), confirmAudit, ensureExtender); }
@@ -966,39 +1170,13 @@ sealed class ModBrowser(Shared shared)
     }
 
     async Task<BridgeResult?> InstallStagedAsync(ModJob job, StagedMod staged, string operationName,
-        Func<InstallAuditReport, bool>? confirmAudit, Func<ModSdkRequirement, Action<string>, Task<bool>>? ensureExtender)
+        Func<InstallAuditReport, bool>? confirmAudit, Func<ModSdkRequirement, Action<string>, Task<bool>>? ensureExtender, BrowseItem? item = null, CancellationToken stop = default)
     {
         string root = Environment.CurrentDirectory;
         bool restart = ModCatalog.RestartToApply(staged.Folder);
         bool isDualSide = staged.Target == "Binaries" && NativeModsClientStore.HasNativeClientManifest(staged.Folder);
         if (!isDualSide)
-        {
-            // Read before InstallMod: a successful install moves the staged folder away.
-            bool dropsClientHalf = File.Exists(Path.Combine(staged.Folder, "mod.json")) && !NativeModsClientStore.HasNativeClientManifest(staged.Folder);
-            var plain = await Finish(job, await QueuedAsync(job, "InstallMod", operationName,
-                new(staged.Id, Staged: staged.Folder, Target: staged.Target), L.Text("Installing…")));
-            // An update that dropped nativeClient: the earlier version's client half must not keep loading against the new server.
-            if (plain?.Ok == true && dropsClientHalf)
-            {
-                try
-                {
-                    if (!NativeModsClientStore.HasClientHalf(root, staged.Id)) return Installed(plain, restart);
-                    restart = true;
-                    await RunExclusiveWaitingAsync(L.Text("Update LECE cache"), async () =>
-                    {
-                        await Task.Run(() => NativeModsClientStore.RetireClientHalf(root, staged.Id));
-                        shared.Logs.Write($"[nativemods] {staged.Id} no longer has a client half; moved Client/Mods/{staged.Id} to Mods/.replaced.", Severity.Info);
-                    });
-                    NativeModsLaunch.NotifyStateChanged();
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException
-                                               or System.Text.Json.JsonException)
-                {
-                    shared.Logs.Write($"[nativemods] could not retire the client half of {staged.Id}: {ex.Message}", Severity.Error);
-                }
-            }
-            return Installed(plain, restart);
-        }
+            return await CommitPackageAsync(job, staged, operationName, item, restart, null, false, stop);
 
         // Dual-side LECE package: validate .ui layouts, datPatches, closed tables, SHA-256, encoding, and cross-mod conflicts.
         var audit = await Task.Run(() => NativeModsClientStore.AuditPackage(staged.Folder, root, allowRawAccess: false, allowConflicts: false));
@@ -1052,56 +1230,55 @@ sealed class ModBrowser(Shared shared)
             throw new InvalidDataException(L.Text("This mod requests RawAccess and requires explicit confirmation."));
         }
 
-        // Split deployment: strip client payload into a clean server staging copy for ModBridge.ps1 (Mods/Binaries/<id>/).
-        bool hadServerBefore = Directory.Exists(Path.Combine(root, "Mods", "Binaries", staged.Id));
-        string serverOnlyFolder = await Task.Run(() => NativeModsClientStore.PrepareServerStaging(staged.Folder, staged.Id));
+        string server = await Task.Run(() => NativeModsClientStore.PrepareServerStaging(staged.Folder, staged.Id), stop);
+        var split = staged with { Folder = server };
+        try { return await CommitPackageAsync(job, split, operationName, item, true, staged.Folder, audit.RawAccessRequested, stop); }
+        finally { ModRepository.Discard(split); }
+    }
+
+    readonly SemaphoreSlim _nativeInstall = new(1, 1);
+
+    async Task<BridgeResult?> CommitPackageAsync(ModJob job, StagedMod staged, string name, BrowseItem? item,
+        bool restart, string? payload, bool raw, CancellationToken stop)
+    {
+        var state = shared.Workspace.Latest ?? throw new InvalidOperationException(L.Text("Choose and check a workspace to see its mods."));
+        var environment = state.ModEnvironment is { Supported: true } env ? env
+            : throw new InvalidOperationException(L.Text("This revision does not have a supported mod host."));
+        var publisher = item?.Publisher;
+        var origin = new ModOrigin(1, ModOrigins.ServerKey(state.Root), staged.Id, staged.Version, staged.Target,
+            publisher is null ? "folder" : publisher.Official ? "official" : "manual", publisher,
+            item?.Release is { } release ? ReleaseEvidence.From(release, staged.Sha256) : null);
+        bool native = payload is not null || NativeModsClientStore.HasClientHalf(state.Root, staged.Id);
+        if (native) await _nativeInstall.WaitAsync(stop);
         try
         {
-            var serverResult = await QueuedAsync(job, "InstallMod", operationName,
-                new(staged.Id, Staged: serverOnlyFolder, Target: "Binaries"), L.Text("Installing…"));
-            if (serverResult is not { Ok: true })
-                return await Finish(job, serverResult);
-
-            // Deploy client half into Client/Mods/<id>/ and rebuild Client/Mods/.merged-cache/ under the workspace lock.
-            ClientModDeployResult? clientDeploy = null;
-            string? failure = null;
-            try
+            await Task.Run(() =>
             {
-                bool ran = await RunExclusiveWaitingAsync(L.Text("Install LECE client payload"), async () =>
+                var client = native ? NativeModsClientStore.PrepareClientChanges(state.Root, Path.GetDirectoryName(staged.Folder)!,
+                    staged.Id, payload, raw, environment.Folder) : null;
+                ModOrigins.Stage(SettingsStore.DataDirectory, state.Root, environment.Folder, staged.Folder, origin, item?.Installed, client: client);
+            }, stop);
+            stop.ThrowIfCancellationRequested();
+            if (item is not null) RequireConfigured(item);
+            var result = await QueuedAsync(job, "InstallMod", name, new(staged.Id, Staged: staged.Folder, Target: staged.Target), L.Text("Installing…"), item, stop);
+            if (native && result?.Ok == true)
+            {
+                await RunExclusiveWaitingAsync(L.Text("Update LECE cache"), async () =>
                 {
-                    clientDeploy = await Task.Run(() => NativeModsClientStore.DeployClientHalf(
-                        staged.Folder, root, enableOverride: null, allowRawAccess: audit.RawAccessRequested, allowConflicts: false));
-                    if (clientDeploy.MergedCache is { Rebuilt: true } mc)
-                        shared.Logs.Write($"[nativemods] rebuilt .merged-cache ({mc.MergedTables.Count} tables, digest {mc.Digest}).", Severity.Info);
-                    else if (!string.IsNullOrWhiteSpace(clientDeploy.MergedCache?.Diagnostic))
-                        shared.Logs.Write($"[nativemods] {clientDeploy.MergedCache.Diagnostic}", Severity.Warning);
+                    try
+                    {
+                        CheckoutIgnores.Ensure(state.Root);
+                        var cache = await Task.Run(() => NativeModsClientStore.RebuildMergedCacheForEnabledMods(state.Root, modFolder: environment.Folder));
+                        if (cache.Diagnostic is { Length: > 0 } diagnostic) shared.Logs.Write(diagnostic, Severity.Warning);
+                    }
+                    catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException)
+                    { shared.Logs.Write(e.Message, Severity.Warning); }
                 });
-                if (!ran) failure = L.Text("Something else is using LocalExile. Try again when it is done.");
-                else if (clientDeploy is not { Succeeded: true }) failure = clientDeploy?.Message ?? L.Text("Client mod installation was blocked by validation.");
+                NativeModsLaunch.NotifyStateChanged();
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException)
-            {
-                failure = ex.Message;
-            }
-
-            if (failure is not null)
-            {
-                shared.Logs.Write($"[nativemods] client deploy failed for {staged.Id}: {failure}", Severity.Error);
-                if (!hadServerBefore)
-                    await QueuedAsync(job, "UninstallMod", L.Text("Uninstall mod"), new(staged.Id), L.Text("Uninstalling…"));
-                return await Finish(job, new BridgeResult(false, failure, serverResult.Snapshot, L.Text("Install LECE client payload")));
-            }
-
-            NativeModsLaunch.NotifyStateChanged();
-            return Installed(await Finish(job, serverResult), restartToApply: true);
+            return Installed(await Finish(job, result), restart || native);
         }
-        finally
-        {
-            string? work = Path.GetDirectoryName(serverOnlyFolder);
-            if (work is not null)
-                try { if (Directory.Exists(work)) Directory.Delete(work, recursive: true); }
-                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-        }
+        finally { if (native) _nativeInstall.Release(); }
     }
 
     /// <summary>Writes a mod's settings: the values file is checked into Waypoint's folder, and the adapter's SaveModSettings
@@ -1250,7 +1427,7 @@ static class ModsText
     public static IReadOnlyList<string> Tags(BrowseItem? item, ModEntry? installed)
     {
         var tags = new List<string>();
-        if (item is not null) tags.Add(item.Source.IsOfficial ? L.Text("Official") : item.Source.Key);
+        if (item is not null) tags.Add((item.Publisher?.Official ?? item.Source.IsOfficial) ? L.Text("Official") : item.Canonical.Selection);
         if (item?.Listing.IsProject == true || installed?.Project.Length > 0) tags.Add(L.Text("Project"));
         else if (item is not null || installed?.IsScript == true) tags.Add(L.Text("Scripts"));
         string kind = installed?.Kind ?? item?.Listing.Kind ?? "";
@@ -1289,8 +1466,19 @@ static class ModsText
         L.Text("Made for LocalExile {0}; this checkout runs {1}.", ClientCompatibility.Text(versions), Repo.ClientVersion?.ToString() ?? "?");
 
     /// <summary>The question before an uninstall.</summary>
-    public static string UninstallQuestion(ModEntry mod) =>
-        L.Text("Are you sure you want to uninstall {0}? Its files move to Mods/.replaced/, where you can get them back; its settings stay.", mod.DisplayTitle);
+    public static string UninstallQuestion(ModEntry mod, RuntimeSnapshot? state)
+    {
+        bool custom = state is { Root.Length: > 0, ModEnvironment.Folder.Length: > 0 }
+            && !ModOrigins.UsesDefaultBinaries(state.Root, state.ModEnvironment.Folder);
+        string archive = custom ? Path.Combine(state!.ModEnvironment!.Folder, ".replaced") : "Mods/.replaced/";
+        bool separateClient = custom
+            && ClientVersions.Layout(state!.Root) != ClientLayout.Link
+            && ModOrigins.ValidSlot(mod.Id)
+            && Directory.Exists(Path.Combine(WaypointModInstaller.GetClientModsRoot(state.Root), mod.Id));
+        return separateClient
+            ? L.Text("Uninstall {0}? Waypoint keeps your settings and archives removed server files in {1} and removed client files in Mods/.replaced/.", mod.DisplayTitle, archive)
+            : L.Text("Uninstall {0}? Waypoint keeps your settings and archives removed files in {1}.", mod.DisplayTitle, archive);
+    }
 
     /// <summary>The letter on a mod's tile.</summary>
     public static string Initial(string title) => title.FirstOrDefault(char.IsLetterOrDigit) is var c and not default(char) ? char.ToUpperInvariant(c).ToString() : "?";
@@ -1304,7 +1492,7 @@ static class ModsText
 
     /// <summary>Where a README's relative links point: the mod's folder on GitHub, or null for a mod no repository lists.</summary>
     public static string? ReadmeBase(BrowseItem? item) =>
-        item is null ? null : item.Source.ModPage(item.Listing).Replace("/tree/", "/blob/") + "/";
+        item is null ? null : item.Canonical.ModPage(item.Listing).Replace("/tree/", "/blob/") + "/";
 
     /// <summary>A link of a README to open in the browser: a web link, or a relative one resolved against
     /// <paramref name="baseUrl"/>; null for anything else (anchors, mail, files).</summary>
@@ -1361,7 +1549,19 @@ static class ModsText
     public static JsonObject Defaults(ModSettingsForm form, IReadOnlyDictionary<string, Func<object?>> inputs) =>
         form.Values(form.Settings.Where(s => inputs.ContainsKey(s.Name)).ToDictionary(s => s.Name, s => s.Default?.DeepClone(), StringComparer.Ordinal));
 
-    public static string SourceName(ModSource source) => source.IsOfficial ? L.Text("Official mods ({0})", source.Key) : source.Key;
+    public static string PageSource(BrowseItem? item, ModEntry? entry, string author, string? problem = null)
+    {
+        var lines = new List<string>();
+        if (author.Length > 0) lines.Add(L.Text("by {0}", author));
+        if (entry is not null) lines.Add(new InstalledRow(entry, item?.Trust == ModTrust.Ready ? item : null) { SourceProblem = problem }.SourceLabel);
+        if (item?.Publisher is { } publisher && (entry is null || item.Trust != ModTrust.Ready)) lines.Add(publisher.Details);
+        if (item is { Trust: not ModTrust.Ready }) lines.Add(item.SourceStatus);
+        if ((entry?.Depends ?? item?.Listing.Depends) is { Length: > 0 } dependencies)
+            lines.Add(L.Text("Dependencies: {0}", string.Join(", ", dependencies)));
+        return string.Join("\n", lines);
+    }
+
+    public static string SourceName(ModSource source) => source.IsOfficial ? L.Text("Official mods ({0})", source.Key) : source.Selection;
 
     public static string Downloads(long? count) => count switch
     {
@@ -1373,25 +1573,25 @@ static class ModsText
     public static string BrowseStatus(ModBrowser browser, ModSource source, IReadOnlyList<BrowseItem> items)
     {
         var view = browser.View(source);
-        if (browser.Error(source) is { } error) return L.Text("Could not read {0}: {1}", source.Key, error);
+        if (browser.Error(source) is { } error) return L.Text("Could not read {0}: {1}", source.Selection, error);
         if (view is null) return L.Text("Not read yet.");
-        string status = L.Text("{0} mods · {1} installed · {2} updates · read {3:t}", items.Count, items.Count(i => i.Installed is not null),
+        string status = L.Text("{0} mods · {1} installed · {2} updates · read {3:t}", items.Count, items.Count(i => i.MatchingInstallation is not null),
             items.Count(i => i.Offer == ModOffer.Update), view.Read);
         return ReleaseProblem(view) is { } problem ? status + "\n" + problem : status;
     }
 
     /// <summary>What went wrong reading a repository, or null: Browse shows a line only then.</summary>
     public static string? BrowseProblem(ModBrowser browser, ModSource source) =>
-        browser.Error(source) is { } error ? L.Text("Could not read {0}: {1}", source.Key, error)
+        browser.Error(source) is { } error ? L.Text("Could not read {0}: {1}", source.Selection, error)
         : ReleaseProblem(browser.View(source));
 
     static string? ReleaseProblem(ModRepositoryView? view) =>
-        view?.ReleasesError is { } releases ? L.Text("Releases could not be read ({0}); mods install from source until they can.", releases)
+        view?.ReleasesError is { } releases ? L.Text("Source unavailable. Updates paused.") + " " + releases
         : view is { HistoryComplete: false } ? L.Text("Only part of the release history is available. Refresh to retry.")
         : null;
 
     public static string AddRefused(ModSource? source) => source is null
-        ? L.Text("That is not a GitHub repository: use github.com/owner/name or owner/name.") : L.Text("{0} is already in the list.", source.Key);
+        ? L.Text("That is not a GitHub repository: use github.com/owner/name or owner/name.") : L.Text("{0} is already in the list.", source.Selection);
 
     /// <summary>The Mods section's warning when installed mods declare <c>nativeClient</c> while LECE is turned off in Settings,
     /// or when enabled LECE mods are missing their deployed client half.</summary>
@@ -1426,5 +1626,5 @@ static class ModsText
     }
 
     public static string Untrusted(BrowseItem item) =>
-        L.Text("{0} comes from {1}, not from the official mods. A mod runs with the Gateway's rights on your PC: install it only from a repository you trust.", item.Title, item.Source.Key);
+        L.Text("{0} comes from {1}, not from the official mods. A mod runs with the Gateway's rights on your PC: install it only from a repository you trust.", item.Title, item.Publisher?.Label ?? item.Source.Selection);
 }

@@ -21,7 +21,7 @@ param(
     [string]$ModStageds = '',
     [string]$ModTargets = '',
     [string]$ModStaged = '',
-    [ValidateSet('','Binaries','Source','Modules','Leagues')][string]$ModTarget = '',
+    [ValidateSet('','Origin','Binaries','Source','Modules','Leagues')][string]$ModTarget = '',
     [string]$ModExpectedHash = '',
     [ValidatePattern('^$|^[0-9a-fA-F]{64}(,[0-9a-fA-F]{64})*$')][string]$ClientExecutableHash = ''
 )
@@ -56,7 +56,12 @@ function Set-Stage([string]$stage, [string]$detail = '') {
 }
 function Same-Path([string]$a, [string]$b) {
     if (-not $a -or -not $b) { return $false }
-    try { return [IO.Path]::GetFullPath($a).TrimEnd('\') -ieq [IO.Path]::GetFullPath($b).TrimEnd('\') } catch { return $false }
+    try {
+        $na = [IO.Path]::GetFullPath($a).TrimEnd([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar)
+        $nb = [IO.Path]::GetFullPath($b).TrimEnd([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar)
+        if ([IO.Path]::DirectorySeparatorChar -eq '/') { return $na -ceq $nb }
+        return $na -ieq $nb
+    } catch { return $false }
 }
 function Import-RuntimeProfile {
     $script:profile = 'Upstream live.ps1'
@@ -1214,18 +1219,37 @@ public static class NativeRuntime {
 }
 '@
     Import-RuntimeProfile
-    if ($Action -notin @('Inspect','QueryAccounts')) {
+    $modRecoveryProblem = $null
+    $readOnly = $Action -in @('Inspect','QueryAccounts')
+    if (-not $readOnly) {
         # One writer across all launcher instances/checkouts: upstream has fixed shared ports.
         $mutex = [Threading.Mutex]::new($false, 'Local\EmulatorWorkspaceLauncher.Runtime.v1')
         try { $hasLock = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $hasLock = $true }
         Require $hasLock 'Another launcher operation is in progress. Wait for it to finish.'
+        if (Test-Path -LiteralPath (At 'Mods/.waypoint-pending')) { Restore-PendingMods }
         if ($Action -notin @('Register','ManageAccount')) {
             Start-Transcript -LiteralPath (Join-Path (Split-Path $ResultPath) 'operation.log') -Force | Out-Null
             $transcribing = $true
         }
+    } elseif (Test-Path -LiteralPath (At 'Mods/.waypoint-pending')) {
+        $recoveryMutex = [Threading.Mutex]::new($false, 'Local\EmulatorWorkspaceLauncher.Runtime.v1')
+        $acquired = $false
+        try {
+            try { $acquired = $recoveryMutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $acquired = $true }
+            if (-not $acquired) {
+                $modRecoveryProblem = 'A mod operation is in progress.'
+            } elseif (Test-Path -LiteralPath (At 'Mods/.waypoint-pending')) {
+                try { Restore-PendingMods }
+                catch { $modRecoveryProblem = "Could not recover the pending mod operation. Check Mods/.waypoint-pending and the configured mods folder. $($_.Exception.Message)" }
+            }
+        } finally {
+            if ($acquired) { try { $recoveryMutex.ReleaseMutex() } catch {} }
+            $recoveryMutex.Dispose()
+        }
     }
     Set-Stage 'Checking setup' 'Checking prerequisites, process ownership and selected installation.'
     $snapshot = Get-Snapshot
+    if ($modRecoveryProblem) { $snapshot.Conflicts = @($snapshot.Conflicts) + $modRecoveryProblem }
     $selected = if ($Service -eq 'All') { $names } else { @($Service) }
     switch ($Action) {
         'CheckCapture' { $null = Check-CaptureDependencies }

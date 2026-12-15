@@ -446,6 +446,9 @@
   <data name="Text_094cf73986c8" xml:space="preserve">
     <value>Перенос персонажей</value>
   </data>
+  <data name="Text_097392f51d9a" xml:space="preserve">
+    <value>Нет подтверждённого релиза</value>
+  </data>
   <data name="Text_0985d74b69c6" xml:space="preserve">
     <value>Ожидание проверенного клиента; существующие записи сохраняются.</value>
   </data>
@@ -2401,6 +2404,9 @@
   <data name="Text_2f8288c418a9" xml:space="preserve">
     <value>Назад к каталогу</value>
   </data>
+  <data name="Text_2fa5fa219129" xml:space="preserve">
+    <value>Прежде чем установить другую копию из папки, удалите {0}. Настройки сохранятся.</value>
+  </data>
   <data name="Text_2fad023a9cbb" xml:space="preserve">
     <value>Подготовить клиент</value>
   </data>
@@ -2443,6 +2449,9 @@
   <data name="Text_302110ba3e90" xml:space="preserve">
     <value>Искать новый выпуск Waypoint на GitHub</value>
   </data>
+  <data name="Text_305806dea041" xml:space="preserve">
+    <value>Репозиторий или издатель изменился. Проверьте источник на вкладке «Каталог».</value>
+  </data>
   <data name="Text_305bdd79495d" xml:space="preserve">
     <value>Новая копия работает? Теперь можно удалить старый LocalExile в {0}.</value>
   </data>
@@ -2469,6 +2478,9 @@
   </data>
   <data name="Text_314b16a3d271" xml:space="preserve">
     <value>Сообщ. клиента</value>
+  </data>
+  <data name="Text_31525925d5f8" xml:space="preserve">
+    <value>Релиз №{0} · файл №{1}</value>
   </data>
   <data name="Text_316e8e8cbc2d" xml:space="preserve">
     <value>Выберите копию, чтобы увидеть её ревизию и историю модов.</value>
@@ -2692,6 +2704,9 @@
   </data>
   <data name="Text_360fe2a32742" xml:space="preserve">
     <value>Вызовов в секунду за период</value>
+  </data>
+  <data name="Text_3641e6676739" xml:space="preserve">
+    <value>Источник или пакет изменился. Обновите список и проверьте его на вкладке «Каталог».</value>
   </data>
   <data name="Text_3654f0dc9e94" xml:space="preserve">
     <value>Остановка записи областей</value>
@@ -3183,6 +3198,9 @@
   <data name="Text_40c450efea55" xml:space="preserve">
     <value>Path of Exile {0}</value>
   </data>
+  <data name="Text_40cb2b12dca1" xml:space="preserve">
+    <value>Установленный мод изменился. Обновите список и повторите попытку.</value>
+  </data>
   <data name="Text_40e2fbc81bf9" xml:space="preserve">
     <value>Подготовка репозитория</value>
   </data>
@@ -3651,6 +3669,9 @@
   <data name="Text_4ac147b602c9" xml:space="preserve">
     <value>Подключите репозиторий</value>
   </data>
+  <data name="Text_4ac5b6a1f2da" xml:space="preserve">
+    <value>Ранее сохранено для {0}</value>
+  </data>
   <data name="Text_4ac7c0534db1" xml:space="preserve">
     <value>Раскалывающая сфера</value>
   </data>
@@ -3996,6 +4017,9 @@
   <data name="Text_51ee31cba356" xml:space="preserve">
     <value>В начало каждого фильтра в папке добавляется правило для помеченных предметов с лучом и звуком. При отключении добавленное правило удаляется.</value>
   </data>
+  <data name="Text_5208cc3de25b" xml:space="preserve">
+    <value>Доверять источнику {0} при обновлении мода {1}? Файлы останутся без изменений.</value>
+  </data>
   <data name="Text_521339c7dbbf" xml:space="preserve">
     <value>Перед закрытием дождитесь завершения текущей сборки или операции.</value>
   </data>
@@ -4187,6 +4211,9 @@
   </data>
   <data name="Text_55fac44b962d" xml:space="preserve">
     <value>Наибольшее расстояние для подбора предмета. Обычный автоподбор золота действует в пределах 15 клеток.</value>
+  </data>
+  <data name="Text_560484df000c" xml:space="preserve">
+    <value>Источник неизвестен · Выберите источник обновлений на вкладке «Каталог»</value>
   </data>
   <data name="Text_5610cd54cfe1" xml:space="preserve">
     <value>Скрывает слабое снаряжение. Для ранних карт.</value>
@@ -5446,6 +5473,9 @@ Waypoint сначала создаст резервную копию. Экипи
   <data name="Text_71e98f7b1e7a" xml:space="preserve">
     <value>Запись настроена.</value>
   </data>
+  <data name="Text_71ee3138948f" xml:space="preserve">
+    <value>Выберите источник обновлений</value>
+  </data>
   <data name="Text_71f9fc9ef34b" xml:space="preserve">
     <value>Альтернативные классы Восхождения из Наследия Фреции и лига Фреции. Для лиги также нужен мод идолов.</value>
   </data>
@@ -5841,6 +5871,9 @@ Waypoint сначала создаст резервную копию. Экипи
   </data>
   <data name="Text_7aa55705d1f4" xml:space="preserve">
     <value>Waypoint скопирует туда файлы, проверит их, удалит старые и перезапустится. Если что-то пойдёт не так, ничего не изменится.</value>
+  </data>
+  <data name="Text_7aa6d486ab89" xml:space="preserve">
+    <value>Прежний источник: {0}</value>
   </data>
   <data name="Text_7aad4be82785" xml:space="preserve">
     <value>Подставляет строку в поле ввода; Enter или «Отправить» отправляет её.</value>
@@ -6589,6 +6622,9 @@ Waypoint сначала создаст резервную копию. Экипи
   <data name="Text_8a32d34bd93b" xml:space="preserve">
     <value>LocalExile на этом ПК не найден. Скачайте его или укажите папку, если он лежит в другом месте.</value>
   </data>
+  <data name="Text_8a4146a90df6" xml:space="preserve">
+    <value>Локальная папка · Выберите источник обновлений в каталоге</value>
+  </data>
   <data name="Text_8a4cfbb9440c" xml:space="preserve">
     <value>Очки пассивных умений за задания</value>
   </data>
@@ -6955,6 +6991,9 @@ Waypoint сначала создаст резервную копию. Экипи
   <data name="Text_929433e4be1d" xml:space="preserve">
     <value>Сапоги</value>
   </data>
+  <data name="Text_929c65e53342" xml:space="preserve">
+    <value>{0} · стабильные релизы</value>
+  </data>
   <data name="Text_92b2c95e99f0" xml:space="preserve">
     <value>Версия </value>
   </data>
@@ -7117,6 +7156,9 @@ Waypoint сначала создаст резервную копию. Экипи
   </data>
   <data name="Text_95784099d97d" xml:space="preserve">
     <value>{0} ещё выполняется</value>
+  </data>
+  <data name="Text_957d8780ca9b" xml:space="preserve">
+    <value>Версия пакета отличается от указанной. Обновите список и повторите попытку.</value>
   </data>
   <data name="Text_95b3615267b8" xml:space="preserve">
     <value>Поиск сохранённых</value>
@@ -7528,6 +7570,9 @@ Waypoint сначала создаст резервную копию. Экипи
   <data name="Text_9d19ac7b2039" xml:space="preserve">
     <value>Папка журналов</value>
   </data>
+  <data name="Text_9d19bd2659fc" xml:space="preserve">
+    <value>Выбрать источник</value>
+  </data>
   <data name="Text_9d312d6843db" xml:space="preserve">
     <value>Не определено для этого режима</value>
   </data>
@@ -7599,6 +7644,9 @@ Waypoint сначала создаст резервную копию. Экипи
   </data>
   <data name="Text_9e8a4047207b" xml:space="preserve">
     <value>Всегда обновлять единственный клиент на месте</value>
+  </data>
+  <data name="Text_9e9a2c246201" xml:space="preserve">
+    <value>Источник…</value>
   </data>
   <data name="Text_9ea238c03a99" xml:space="preserve">
     <value>Зависимости от других модулей не указаны.</value>
@@ -7725,6 +7773,9 @@ Waypoint сначала создаст резервную копию. Экипи
   </data>
   <data name="Text_a180b3e8038e" xml:space="preserve">
     <value>Сначала создайте персонажа в LocalExile, затем нажмите «Обновить».</value>
+  </data>
+  <data name="Text_a18457edbaeb" xml:space="preserve">
+    <value>Этот ID мода уже занят другим издателем или веткой.</value>
   </data>
   <data name="Text_a18f084c69b0" xml:space="preserve">
     <value>Этот модуль не объявляет редактируемых настроек.</value>
@@ -8367,6 +8418,9 @@ Waypoint сначала создаст резервную копию. Экипи
   </data>
   <data name="Text_aed583d010d2" xml:space="preserve">
     <value>Выберите пустую папку</value>
+  </data>
+  <data name="Text_aee2f8bfef07" xml:space="preserve">
+    <value>Не удалось проверить репозиторий и издателя. Обновите список перед установкой.</value>
   </data>
   <data name="Text_aee5cf83a5dd" xml:space="preserve">
     <value>У вас ещё нет «Новейшей»</value>
@@ -9726,6 +9780,9 @@ Waypoint сначала создаст резервную копию сохра�
   <data name="Text_cba975052fbd" xml:space="preserve">
     <value>Сохраните настройки лиги перед применением выбора модулей.</value>
   </data>
+  <data name="Text_cbbc27bb2e5d" xml:space="preserve">
+    <value>Релиз или файл изменился. Проверьте источник на вкладке «Каталог».</value>
+  </data>
   <data name="Text_cbd264e8d074" xml:space="preserve">
     <value>На этом ПК есть клиент {0}: {1}</value>
   </data>
@@ -10080,6 +10137,9 @@ Waypoint сначала создаст резервную копию сохра�
   <data name="Text_d40fa4bb924b" xml:space="preserve">
     <value>Не удалось снять патч с Game.patched.exe перед переключением в режим прокси: {0}</value>
   </data>
+  <data name="Text_d427446fdd07" xml:space="preserve">
+    <value>{0} · репозиторий №{1} · издатель №{2}</value>
+  </data>
   <data name="Text_d43f97686636" xml:space="preserve">
     <value>Выбранные режимы: {0}</value>
   </data>
@@ -10259,6 +10319,9 @@ Waypoint сначала создаст резервную копию сохра�
   </data>
   <data name="Text_d7e4d0635215" xml:space="preserve">
     <value>Задайте имя лиги, чтобы продолжить.</value>
+  </data>
+  <data name="Text_d8161e94c679" xml:space="preserve">
+    <value>Источник недоступен. Обновления приостановлены.</value>
   </data>
   <data name="Text_d81ab149e977" xml:space="preserve">
     <value>Индиго</value>
@@ -10529,8 +10592,11 @@ Waypoint сначала создаст резервную копию сохра�
   <data name="Text_dd3db6ac0dfb" xml:space="preserve">
     <value>Добавить запись</value>
   </data>
-  <data name="Text_dd41095c1e2a" xml:space="preserve">
-    <value>Удалить {0}? Его файлы переместятся в Mods/.replaced/, откуда их можно вернуть; настройки останутся.</value>
+  <data name="Text_a03307303e43" xml:space="preserve">
+    <value>Удалить {0}? Файлы сервера переместятся в {1}. Удаляемые файлы клиента переместятся в Mods/.replaced/. Настройки сохранятся.</value>
+  </data>
+  <data name="Text_bb2849d48097" xml:space="preserve">
+    <value>Удалить {0}? Удаляемые файлы переместятся в {1}. Настройки сохранятся.</value>
   </data>
   <data name="Text_dd543c81626e" xml:space="preserve">
     <value>Frida не обязательна; её функции управления игрой пока не поддерживаются в Linux.</value>
@@ -10676,6 +10742,9 @@ Waypoint сначала создаст резервную копию сохра�
   <data name="Text_e0283282bcfd" xml:space="preserve">
     <value>Введите описание длиной от 1 до 2000 символов.</value>
   </data>
+  <data name="Text_e034e372a2fe" xml:space="preserve">
+    <value>Моды из исходников собираются в Mods/Binaries. Выберите обычную папку модов перед установкой модов из исходников.</value>
+  </data>
   <data name="Text_e07516dda33d" xml:space="preserve">
     <value>Клиент из Steam</value>
   </data>
@@ -10693,6 +10762,9 @@ Waypoint сначала создаст резервную копию сохра�
   </data>
   <data name="Text_e0c12fac7ae5" xml:space="preserve">
     <value>Акцент темы</value>
+  </data>
+  <data name="Text_e0c274757ad8" xml:space="preserve">
+    <value>Сейчас указано для {0}</value>
   </data>
   <data name="Text_e0d1b68224bf" xml:space="preserve">
     <value>Текущая</value>

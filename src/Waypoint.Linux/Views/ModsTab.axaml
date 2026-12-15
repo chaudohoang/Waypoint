@@ -36,7 +36,7 @@
                                             ToolTip.Tip="{Binding NativeModsWarningTip}" AutomationProperties.Name="{Binding NativeModsWarningTip}" />
                     </StackPanel>
                     <TextBlock Text="{Binding Description}" Classes="description" IsVisible="{Binding HasDescription}" ToolTip.Tip="{Binding Description}" />
-                    <TextBlock Text="{Binding Metadata}" Classes="note" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                    <TextBlock Text="{Binding Metadata}" ToolTip.Tip="{Binding Metadata}" Classes="note" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
                 </StackPanel>
             </DockPanel>
         </DataTemplate>
@@ -180,7 +180,7 @@
                                 <Border Margin="2" CornerRadius="8" ClipToBounds="True"><Image x:Name="PageImage" Stretch="Uniform" /></Border>
                             </Grid></Border>
                             <StackPanel x:Name="PageInfo">
-                                <TextBlock x:Name="PageTitle" FontSize="25" FontWeight="SemiBold" TextWrapping="Wrap" /><TextBlock x:Name="PageByline" Classes="note" FontSize="12" Margin="0,4,0,0" />
+                                <TextBlock x:Name="PageTitle" FontSize="25" FontWeight="SemiBold" TextWrapping="Wrap" /><TextBlock x:Name="PageByline" TextWrapping="Wrap" Classes="note" FontSize="12" Margin="0,4,0,0" />
                                 <TextBlock x:Name="PageDescription" TextWrapping="Wrap" Foreground="{DynamicResource Shell.TextSecondary}" Margin="0,9,0,0" />
                                 <WrapPanel Margin="0,12,0,0">
                                     <CheckBox x:Name="PageEnabled" Content="{l:Loc 'Enabled for this checkout'}" VerticalAlignment="Center" Margin="0,0,14,0" Click="TogglePage" />

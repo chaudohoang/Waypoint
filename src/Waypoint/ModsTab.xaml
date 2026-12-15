@@ -72,7 +72,7 @@
                                      ToolTip="{Binding NativeModsWarningTip}" AutomationProperties.Name="{Binding NativeModsWarningTip}" />
                     </StackPanel>
                     <TextBlock Text="{Binding Description}" Style="{StaticResource ModDescription}" ToolTip="{Binding Description}" />
-                    <TextBlock Text="{Binding Metadata}" Style="{StaticResource Shell.Secondary}" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                    <TextBlock Text="{Binding Metadata}" ToolTip="{Binding Metadata}" Style="{StaticResource Shell.Secondary}" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
                 </StackPanel>
             </DockPanel>
         </DataTemplate>
@@ -231,7 +231,7 @@
                                 <Border x:Name="PageImage" Margin="2" CornerRadius="8" RenderOptions.BitmapScalingMode="HighQuality" />
                             </Grid></Border>
                             <StackPanel x:Name="PageInfo">
-                                <TextBlock x:Name="PageTitle" FontSize="25" FontWeight="SemiBold" TextWrapping="Wrap" /><TextBlock x:Name="PageByline" Style="{StaticResource Shell.Secondary}" FontSize="12" Margin="0,4,0,0" />
+                                <TextBlock x:Name="PageTitle" FontSize="25" FontWeight="SemiBold" TextWrapping="Wrap" /><TextBlock x:Name="PageByline" TextWrapping="Wrap" Style="{StaticResource Shell.Secondary}" FontSize="12" Margin="0,4,0,0" />
                                 <TextBlock x:Name="PageDescription" TextWrapping="Wrap" Foreground="{DynamicResource Shell.TextSecondary}" Margin="0,9,0,0" />
                                 <WrapPanel Margin="0,12,0,0">
                                     <CheckBox x:Name="PageEnabled" Content="{l:Loc 'Enabled for this checkout'}" VerticalAlignment="Center" Margin="0,0,14,0" Click="TogglePage" />

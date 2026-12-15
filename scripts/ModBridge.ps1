@@ -9,6 +9,13 @@ function Get-ModFolder {
     if ($env:Game_MODS_FOLDER) { return [IO.Path]::GetFullPath((Join-Relative $env:Game_MODS_FOLDER)) }
     return At 'Mods/Binaries'
 }
+function Assert-ModFolderSafe {
+    $folder = Get-ModFolder
+    $source = At 'Mods/Source'
+    $binaries = At 'Mods/Binaries'
+    if (Same-Path $folder $binaries) { return }
+    Require (-not (Same-Path $folder $source) -and -not (Test-ModChildPath $folder $source) -and -not (Test-ModChildPath $source $folder) -and -not (Test-ModChildPath $folder $binaries)) 'The selected mod folder overlaps the default Mods/Source or Mods/Binaries tree. Choose a separate mod folder.'
+}
 function Get-ModCachePath { return (Get-SourceSelectionPath) + '.mods.json' }
 function Get-ModFileHash([string]$path) {
     # The desktop's Windows PowerShell child may not inherit a usable Get-FileHash module search path.
@@ -122,7 +129,7 @@ function Get-ModEnvironment($services) {
     return $result
 }
 function Assert-ModId([string]$id) {
-    Require ($id -cmatch '^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$' -and $id -notin @('.','..')) 'Select a mod with a supported ID.'
+    Require ($id -cmatch '^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$' -and -not $id.EndsWith('.') -and $id -ine 'mod-state.txt' -and $id -inotmatch '^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)') 'Select a mod with a supported ID.'
 }
 function Get-ModBinaryFolder([string]$id) {
     Assert-ModId $id
@@ -227,17 +234,299 @@ function Get-StagedModPath([string]$path, [switch]$File) {
     else { Require (Test-Path -LiteralPath $full -PathType Container) 'The prepared mod folder is missing.' }
     return $full
 }
-function Move-ModAside([string]$folder, [string]$target) {
-    # Never deleted: the previous copy of a mod moves to Mods/.replaced/, where the Gateway does not look.
-    if (-not (Test-Path -LiteralPath $folder)) { return }
-    Assert-Physical $folder
-    $aside = At ('Mods/.replaced/' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '/' + $target + '/' + $ModId)
-    Assert-Physical $aside
-    New-Item -ItemType Directory -Path (Split-Path $aside) -Force | Out-Null
-    Move-Item -LiteralPath $folder -Destination $aside
-    $sourceLabel = if ($target -eq 'Client') { "Client/Mods/$ModId" } else { "Mods/$target/$ModId" }
-    Write-Host "The previous $sourceLabel is kept at $aside."
+# Resolve journal entries from a fixed set of slots. Never use a path supplied by a package or journal.
+function Get-ModSlot([string]$kind, [string]$id) {
+    Assert-ModId $id
+    switch -CaseSensitive ($kind) {
+        'Binaries' { return Join-Path (Get-ModFolder) $id }
+        'Source' { return At "Mods/Source/$id" }
+        'Client' { return At "Client/Mods/$id" }
+        'Ledger' { return At 'Client/Mods/.nativemods-ledger.json' }
+        'Enabled' { return At 'Client/Mods/.client-mod-state.json' }
+        'Choices' { return Join-Path (Get-ModFolder) 'mod-state.txt' }
+        'OriginBinaries' { return Join-Path (Get-ModSlot 'Binaries' $id) '.waypoint-origin' }
+        'OriginSource' { return At "Mods/Source/$id/.waypoint-origin" }
+        default { throw 'Invalid mod recovery slot.' }
+    }
 }
+function Get-ModStamp([string]$folder) {
+    Assert-Physical $folder
+    if (-not (Test-Path -LiteralPath $folder)) { return 'absent' }
+    Require (Test-Path -LiteralPath $folder -PathType Container) 'Mod destination is not a folder.'
+    $parts = foreach ($name in 'mod.json','.waypoint-origin') {
+        $file = Join-Path $folder $name
+        if (Test-Path -LiteralPath $file) {
+            Require ((Get-Item -LiteralPath $file -Force).Length -le 131072) 'Mod metadata exceeds its limit.'
+            Get-ModFileHash $file
+        } else { '-' }
+    }
+    return ($parts -join ':')
+}
+function Move-ModSlot([string]$from, [string]$to) {
+    Assert-Physical $from
+    Assert-Physical $to
+    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($to)) | Out-Null
+    if ([IO.Directory]::Exists($from)) { [IO.Directory]::Move($from,$to) }
+    else { [IO.File]::Move($from,$to) }
+}
+function Get-ModArchive([string]$stamp, [string]$kind) {
+    if ($kind -cin @('Binaries','OriginBinaries','Choices') -and -not (Same-Path (Get-ModFolder) (At 'Mods/Binaries'))) {
+        return Join-Path (Get-ModFolder) ".replaced/$stamp"
+    }
+    return At "Mods/.replaced/$stamp"
+}
+function Restore-PendingMods {
+    $file = At 'Mods/.waypoint-pending'
+    if (-not (Test-Path -LiteralPath $file)) { return }
+    Assert-Physical $file
+    Require ((Get-Item -LiteralPath $file -Force).Length -lt 1048576) 'Review the pending mod transaction.'
+    $journal = [IO.File]::ReadAllText($file) | ConvertFrom-Json
+    Require ($journal.Stamp -cmatch '^[a-f0-9]{32}$' -and (Same-Path $journal.Folder (Get-ModFolder))) 'Review the pending mod transaction and mod folder.'
+    $archive = At "Mods/.replaced/$($journal.Stamp)"
+    $slots = @($journal.Slots)
+    Require ($slots.Count -gt 0 -and (Test-Path -LiteralPath $archive -PathType Container)) 'Missing mod recovery data.'
+    foreach ($slot in $slots) {
+        Require ($slot.New -is [bool]) 'Invalid mod recovery slot.'
+        $null = Get-ModSlot $slot.Kind $slot.Id
+        $storage = Get-ModArchive $journal.Stamp $slot.Kind
+        Assert-Physical $storage
+        Require (Test-Path -LiteralPath $storage -PathType Container) 'Reconnect the original mod archive before retrying recovery.'
+    }
+    [array]::Reverse($slots)
+    foreach ($slot in $slots) {
+        $live = Get-ModSlot $slot.Kind $slot.Id
+        $archive = Get-ModArchive $journal.Stamp $slot.Kind
+        $rel = "$($slot.Kind)/$($slot.Id)"
+        $old = Join-Path $archive $rel
+        $next = Join-Path $archive ".next/$rel"
+        # A missing prepared item means the rename completed. Never delete either copy.
+        if ($slot.New -and -not (Test-Path -LiteralPath $next) -and (Test-Path -LiteralPath $live)) {
+            Move-ModSlot $live $next
+        }
+        if (Test-Path -LiteralPath $old) { Move-ModSlot $old $live }
+    }
+    [IO.File]::Delete($file)
+}
+function New-ModChange([string]$kind, [string]$id, [string]$from = '', [string]$marker = '') {
+    $live = Get-ModSlot $kind $id
+    Assert-Physical $live
+    if ($from -or $marker -or (Test-Path -LiteralPath $live)) {
+        [pscustomobject]@{ Kind=$kind; Id=$id; From=$from; Marker=$marker; New=[bool]($from -or $marker) }
+    }
+}
+function Test-UniqueModTokens([string[]]$values) {
+    $comparer = if ([IO.Path]::DirectorySeparatorChar -eq '/') { [StringComparer]::Ordinal } else { [StringComparer]::OrdinalIgnoreCase }
+    $seen = [Collections.Generic.HashSet[string]]::new($comparer)
+    foreach ($value in $values) { if (-not $seen.Add($value)) { return $false } }
+    return $true
+}
+function Commit-ModChanges($changes, $ids) {
+    $destinations = @($changes | ForEach-Object { Get-ModSlot $_.Kind $_.Id })
+    Require (Test-UniqueModTokens $destinations) 'Duplicate mod transaction destination.'
+    $stamp = [guid]::NewGuid().ToString('N')
+    $rootArchive = At "Mods/.replaced/$stamp"
+    $file = At 'Mods/.waypoint-pending'
+    Assert-Physical $rootArchive
+    Assert-Physical $file
+    [IO.Directory]::CreateDirectory($rootArchive) | Out-Null
+    foreach ($change in $changes) {
+        # Even a removal-only slot needs a reachable archive when recovery begins.
+        $storage = Get-ModArchive $stamp $change.Kind
+        Assert-Physical $storage
+        [IO.Directory]::CreateDirectory($storage) | Out-Null
+        if (-not $change.New) { continue }
+        $next = Join-Path $storage ".next/$($change.Kind)/$($change.Id)"
+        Assert-Physical $next
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($next)) | Out-Null
+        if ($change.From) { Copy-Item -LiteralPath $change.From -Destination $next -Recurse -Force -ErrorAction Stop }
+        if ($change.Marker) {
+            $marker = if ($change.From) { Join-Path $next '.waypoint-origin' } else { $next }
+            [IO.File]::WriteAllText($marker, $change.Marker, [Text.Encoding]::ASCII)
+        }
+    }
+    $journal = @{ Stamp=$stamp; Folder=(Get-ModFolder); Slots=@($changes | Select-Object Kind,Id,New) }
+    $temp = Join-Path $rootArchive 'pending.json'
+    [IO.File]::WriteAllText($temp, ($journal | ConvertTo-Json -Depth 5))
+    [IO.File]::Move($temp, $file)
+    $archived = [Collections.Generic.List[string]]::new()
+    try {
+        foreach ($change in $changes) {
+            $live = Get-ModSlot $change.Kind $change.Id
+            $slotArchive = Get-ModArchive $stamp $change.Kind
+            $rel = "$($change.Kind)/$($change.Id)"
+            if (Test-Path -LiteralPath $live) {
+                Move-ModSlot $live (Join-Path $slotArchive $rel)
+                if ($slotArchive -cnotin $archived) { $archived.Add($slotArchive) }
+            }
+            if ($change.New) { Move-ModSlot (Join-Path $slotArchive ".next/$rel") $live }
+        }
+        if (-not $script:isRelease -and $ids.Count -and (Same-Path (Get-ModFolder) (At 'Mods/Binaries'))) {
+            Write-ManagedMods @(Read-ManagedMods | Where-Object { $_.Id -cnotin $ids })
+        }
+        [IO.File]::Delete($file)
+    } catch {
+        $commitError = $_
+        try { Restore-PendingMods }
+        catch { throw "$($commitError.Exception.Message) Recovery also failed: $($_.Exception.Message)" }
+        throw $commitError
+    }
+    if ($archived.Count) { Write-Host "Mod changes committed. Previous files are kept at $($archived -join ', ')." }
+    else { Write-Host 'Mod changes committed.' }
+}
+function Get-ModServerKey {
+    $path = [IO.Path]::GetFullPath($script:root).TrimEnd([IO.Path]::DirectorySeparatorChar)
+    if ([IO.Path]::DirectorySeparatorChar -ne '/') { $path = $path.ToUpperInvariant() }
+    return Get-ModTextHash $path
+}
+function Get-ModTextHash([string]$text) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($text))).Replace('-','').ToLowerInvariant() }
+    finally { $sha.Dispose() }
+}
+# Match ModCatalog's runtime fingerprint. A legacy script can have neither a manifest nor a marker.
+function Get-ModPayloadHash([string]$folder, [string]$assembly) {
+    Require ($assembly -imatch '^[^/\\:]+[.]dll\z') 'Invalid mod assembly.'
+    $dll = Join-Path $folder $assembly
+    if ([IO.File]::Exists($dll)) { return Get-ModFileHash $dll }
+    $files = [Collections.Generic.List[string]]::new()
+    foreach ($dir in $folder,(Join-Path $folder 'Server')) {
+        if (-not [IO.Directory]::Exists($dir)) { continue }
+        Assert-Physical $dir
+        foreach ($file in [IO.Directory]::EnumerateFiles($dir, '*.cs')) {
+            Require ($files.Count -lt 256) 'Too many scripts to verify the installed mod.'
+            $files.Add($file)
+        }
+    }
+    if (-not $files.Count) { return '' }
+    $files.Sort([StringComparer]::Ordinal)
+    $lines = foreach ($file in $files) {
+        $file.Substring($folder.Length + 1).Replace('\','/') + '|' + (Get-ModFileHash $file)
+    }
+    return Get-ModTextHash ($lines -join [char]10)
+}
+function Read-ModOrigin([string]$key, [string]$id, [string]$target) {
+    Require ($key -cmatch '^[a-f0-9]{64}\z') 'Invalid origin marker.'
+    $record = Join-Path (Get-WaypointData) "mod-origins/$key.json"
+    Assert-Physical $record
+    Require ((Get-Item -LiteralPath $record).Length -le 16384 -and (Get-ModFileHash $record) -ceq $key) 'The installation origin could not be verified.'
+    $receipt = [IO.File]::ReadAllText($record) | ConvertFrom-Json
+    Require ($receipt.Schema -eq 1 -and $receipt.Id -ceq $id -and $receipt.Target -ceq $target -and
+        $receipt.Server -ceq (Get-ModServerKey) -and $receipt.Version) 'Invalid installation origin.'
+    if ($receipt.Kind -cne 'folder') {
+        Require ($receipt.Publisher.RepositoryId -gt 0 -and $receipt.Publisher.OwnerId -gt 0 -and
+            $receipt.Publisher.Source.Branch -and $receipt.Publisher.Source.SourceOnly -is [bool]) 'Missing mod publisher.'
+    }
+    return $receipt
+}
+function Assert-ModPublisher($receipt, [string]$target) {
+    $marker = Get-ModSlot ("Origin" + $target) $receipt.Id
+    Assert-Physical $marker
+    Require ((Test-Path -LiteralPath $marker -PathType Leaf) -and (Get-Item -LiteralPath $marker -Force).Length -eq 64) 'Choose an update source in Browse first.'
+    $old = (Read-ModOrigin ([IO.File]::ReadAllText($marker)) $receipt.Id $target).Publisher
+    $new = $receipt.Publisher
+    Require ($old -and $new -and $old.RepositoryId -eq $new.RepositoryId -and $old.OwnerId -eq $new.OwnerId -and
+        $old.Source.Branch -ceq $new.Source.Branch -and $old.Source.SourceOnly -eq $new.Source.SourceOnly) 'The mod publisher or branch changed. Review the source in Browse.'
+}
+function Test-SourceSlotOccupied([string]$id) {
+    $sourceRoot = At 'Mods/Source'
+    if (-not (Test-Path -LiteralPath $sourceRoot -PathType Container)) { return $false }
+    Assert-Physical $sourceRoot
+    foreach ($dir in @(Get-ChildItem -LiteralPath $sourceRoot -Directory | Select-Object -First 512)) {
+        Assert-Physical $dir.FullName
+        if ($dir.Name -ieq $id) { return $true }
+        $projects = @(Get-ChildItem -LiteralPath $dir.FullName -Filter *.csproj -File)
+        $serverDir = Join-Path $dir.FullName 'Server'
+        if (Test-Path -LiteralPath $serverDir -PathType Container) {
+            Assert-Physical $serverDir
+            $projects += @(Get-ChildItem -LiteralPath $serverDir -Filter *.csproj -File)
+        }
+        foreach ($project in @($projects | Select-Object -First 8)) {
+            $fallback = $project.BaseName.ToLowerInvariant()
+            $found = $fallback
+            $manifest = Join-Path $dir.FullName 'mod.json'
+            if (Test-Path -LiteralPath $manifest -PathType Leaf) {
+                Assert-Physical $manifest
+                if ((Get-Item -LiteralPath $manifest -Force).Length -le 131072) {
+                    $raw = [IO.File]::ReadAllText($manifest)
+                    try {
+                        $parsed = $raw | ConvertFrom-Json
+                        if ($parsed -and $parsed.id) { $found = [string]$parsed.id }
+                    } catch {
+                        if ($raw -match '(?i)"id"\s*:\s*"([^"]+)"') { $found = $Matches[1] }
+                    }
+                }
+            }
+            if ($found -ieq $id -or $fallback -ieq $id) { return $true }
+        }
+    }
+    return $false
+}
+function Get-InstallChanges($mod) {
+    $id = $mod.Id
+    $work = Split-Path $mod.Staged
+    $plan = Join-Path $work '.waypoint-install.json'
+    $defaultBinaries = Same-Path (Get-ModFolder) (At 'Mods/Binaries')
+    $checkSource = $defaultBinaries -or $mod.Target -eq 'Source'
+    $binary = Get-ModStamp (Get-ModSlot 'Binaries' $id)
+    $source = if ($checkSource) { Get-ModStamp (Get-ModSlot 'Source' $id) } else { 'absent' }
+    $key = ''
+    $client = $null
+    if (Test-Path -LiteralPath $plan) {
+        Assert-Physical $plan
+        Require ((Get-Item -LiteralPath $plan -Force).Length -lt 16384) 'Invalid installation plan.'
+        $request = [IO.File]::ReadAllText($plan) | ConvertFrom-Json
+        Require ($request.Id -ceq $id -and $request.Binary -ceq $binary -and $request.Source -ceq $source) 'The installed mod changed. Refresh and try again.'
+        if ($request.Assembly) {
+            $actual = Get-ModPayloadHash (Get-ModSlot 'Binaries' $id) $request.Assembly
+            Require ($actual -ceq $request.Fingerprint) 'The installed mod changed. Refresh and try again.'
+        }
+        $key = $request.Key
+        $receipt = Read-ModOrigin $key $id $request.Target
+        if ($mod.Target -eq 'Origin') {
+            Require ($receipt.Selected -and $receipt.Publisher -and $request.Target -cin @('Source','Binaries') -and (Test-Path -LiteralPath (Get-ModSlot $request.Target $id))) 'Missing installed mod.'
+            if ($request.Target -ceq 'Source' -and $defaultBinaries -and $binary -ne 'absent') {
+                $bp = $binary -split ':'; $sp = $source -split ':'
+                Require ($bp[1] -ceq '-' -and $sp[0] -cne '-' -and $bp[0] -ceq $sp[0]) 'Another publisher or branch already uses this mod ID.'
+            }
+            New-ModChange ("Origin" + $request.Target) $id '' $key
+            return
+        }
+        Require (-not $receipt.Selected -and $mod.Target -ceq $request.Target) 'Wrong package destination.'
+        Require ($request.Package -ceq (Get-ModStamp $mod.Staged)) 'The staged package changed.'
+        if ($checkSource -and $source -ne 'absent') {
+            Assert-ModPublisher $receipt 'Source'
+            if ($defaultBinaries -and $binary -ne 'absent') {
+                $bp = $binary -split ':'; $sp = $source -split ':'
+                if ($bp[1] -cne '-') { Assert-ModPublisher $receipt 'Binaries' }
+                else { Require ($sp[0] -cne '-' -and $sp[0] -ceq $bp[0]) 'The installed binary does not match its source project. Review the source in Browse.' }
+            }
+        }
+        elseif ($binary -ne 'absent') { Assert-ModPublisher $receipt 'Binaries' }
+        elseif ($checkSource) { Require (-not (Test-SourceSlotOccupied $id)) 'Another source project already uses this mod ID.' }
+        $client = $request.Client
+    } else {
+        Require ($binary -eq 'absent' -and $source -eq 'absent' -and $mod.Target -ne 'Origin' -and (-not $checkSource -or -not (Test-SourceSlotOccupied $id))) 'Choose an update source in Browse first.'
+    }
+    Require (-not (Test-Path -LiteralPath (Join-Path $mod.Staged '.waypoint-origin'))) 'A package cannot supply its own origin.'
+    if ($client) {
+        Require ((Test-Path -LiteralPath (Get-ModSlot 'Client' $id)) -eq $client.Present) 'The installed client mod changed. Refresh and try again.'
+        $clientWork = Join-Path $work '.waypoint-native/Client/Mods'
+        foreach ($kind in 'Ledger','Enabled') {
+            $path = Get-ModSlot $kind $id
+            $hash = if (Test-Path -LiteralPath $path) { Get-ModFileHash $path } else { '-' }
+            Require ($hash -ceq $client.$kind) 'Client mods changed. Refresh and try again.'
+            $prepared = Join-Path $clientWork (Split-Path -Leaf $path)
+            if (Test-Path -LiteralPath $prepared) { New-ModChange $kind $id $prepared }
+        }
+        $payload = Join-Path $clientWork $id
+        if (Test-Path -LiteralPath $payload) { New-ModChange 'Client' $id $payload }
+        else { New-ModChange 'Client' $id }
+    }
+    if ($mod.Target -eq 'Binaries' -and $defaultBinaries) { New-ModChange 'Source' $id }
+    elseif ($mod.Target -eq 'Source' -and $defaultBinaries) { New-ModChange 'Binaries' $id }
+    New-ModChange $mod.Target $id $mod.Staged $key
+}
+
 function Install-StagedMod($snapshot) {
     # -ModIds, -ModStageds and -ModTargets (';'-separated, in the same order) install several with one backup; every one is
     # checked before any is copied.
@@ -245,14 +534,17 @@ function Install-StagedMod($snapshot) {
     $stageds = @(if ($ModIds) { $ModStageds -split ';' } else { $ModStaged })
     $targets = @(if ($ModIds) { $ModTargets -split ';' } else { $ModTarget })
     Require ($ids.Count -eq $stageds.Count -and $ids.Count -eq $targets.Count) 'Each mod to install needs its prepared folder and target.'
+    Assert-ModFolderSafe
     $mods = @(for ($i = 0; $i -lt $ids.Count; $i++) {
         $id = $ids[$i]; $target = $targets[$i]
         Assert-ModId $id
-        Require ($target -in @('Binaries','Source')) 'Choose where the mod goes.'
-        Require (-not $script:isRelease -or $target -eq 'Binaries') 'A release install cannot build a mod from source. Install a release of this mod instead.'
+        Require ($target -cin @('Binaries','Source','Origin')) 'Choose where the mod goes.'
+        Require (-not $script:isRelease -or $target -ne 'Source') 'A release install cannot build a mod from source. Install a release of this mod instead.'
+        Require ($target -ne 'Source' -or (Same-Path (Get-ModFolder) (At 'Mods/Binaries'))) 'Source mods build into Mods/Binaries. Select the normal mod folder before installing source mods.'
         $staged = Get-StagedModPath $stageds[$i]
         Require ((Split-Path $staged -Leaf) -ceq $id) 'The prepared mod folder does not match its id.'
-        if ($target -eq 'Source') {
+        if ($target -eq 'Origin') { Require (-not $ModIds) 'Select one mod at a time.' }
+        elseif ($target -eq 'Source') {
             # Installed only: the player builds it (BuildMod), or live.ps1 does before it starts a Gateway.
             $serverDir = Join-Path $staged 'Server'
             $hasProject = [bool]@(Get-ChildItem -LiteralPath $staged -Filter *.csproj -File).Count -or ((Test-Path -LiteralPath $serverDir -PathType Container) -and [bool]@(Get-ChildItem -LiteralPath $serverDir -Filter *.csproj -File).Count)
@@ -266,21 +558,13 @@ function Install-StagedMod($snapshot) {
     })
     Backup-Saves $snapshot
     Set-Stage $(if ($mods.Count -eq 1) { 'Installing mod' } else { 'Installing mods' }) (($mods | ForEach-Object { "$($_.Id) into Mods/$($_.Target)" }) -join ', ')
+    Require (Test-UniqueModTokens $ids) 'Duplicate mod destination.'
+    $changes = @(foreach ($mod in $mods) { Get-InstallChanges $mod })
+    $changed = @($mods | Where-Object Target -ne 'Origin' | ForEach-Object Id)
+    Commit-ModChanges $changes $changed
     foreach ($mod in $mods) {
-        $script:ModId = $mod.Id
-        $root = if ($mod.Target -eq 'Source') { At 'Mods/Source' } else { Get-ModFolder }
-        Assert-Physical $root
-        New-Item -ItemType Directory -Path $root -Force | Out-Null
-        $destination = Join-Path $root $mod.Id
-        Move-ModAside $destination $mod.Target
-        # A release replaces a source install of the same mod, which live.ps1 would otherwise build over it.
-        if ($mod.Target -eq 'Binaries' -and -not $script:isRelease) { Move-ModAside (At "Mods/Source/$($mod.Id)") 'Source' }
-        Copy-Item -LiteralPath $mod.Staged -Destination $destination -Recurse
-        Remove-Item -LiteralPath $mod.Staged -Recurse -Force
-        Write-Host "Installed $($mod.Id) into Mods/$($mod.Target)."
+        Remove-Item -LiteralPath $mod.Staged -Recurse -Force -ErrorAction SilentlyContinue
     }
-    # The launcher's record of what it built for these ids no longer describes the new files.
-    if (-not $script:isRelease) { Write-ManagedMods @(Read-ManagedMods | Where-Object { $_.Id -cnotin $ids }) }
 }
 function Save-ModSettings($snapshot) {
     Assert-ModId $ModId
@@ -313,9 +597,11 @@ function Save-ModSettings($snapshot) {
     Write-Host "Saved the settings of $ModId; a running Gateway reloads the mod."
 }
 function Uninstall-Mod($snapshot) {
-    # Like a replaced copy, an uninstalled mod moves to Mods/.replaced/; a running Gateway unloads a folder that disappears.
+    # A running Gateway unloads a folder that disappears.
     # -ModIds (';'-separated) uninstalls several with one backup; every one is checked before any moves.
     $ids = @(if ($ModIds) { $ModIds -split ';' | Where-Object { $_ } } else { $ModId })
+    Require ($ids.Count -gt 0) 'Select a mod with a supported ID.'
+    Assert-ModFolderSafe
     $mods = @(foreach ($id in $ids) {
         Assert-ModId $id
         $binary = Join-Path (Get-ModFolder) $id
@@ -323,26 +609,31 @@ function Uninstall-Mod($snapshot) {
         $client = At "Client/Mods/$id"
         $clientRoot = At 'Client'
         $clientIsLink = (Test-Path -LiteralPath $clientRoot) -and (((Get-Item -LiteralPath $clientRoot -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)
-        $hasSource = (-not $script:isRelease) -and (Test-Path -LiteralPath $source)
-        $hasClient = (-not $clientIsLink) -and (Test-Path -LiteralPath $client)
+        $hasSource = (-not $script:isRelease) -and (Same-Path (Get-ModFolder) (At 'Mods/Binaries')) -and (Test-Path -LiteralPath $source)
+        $hasClient = (-not $clientIsLink) -and (Test-Path -LiteralPath $client -PathType Container)
         Require ((Test-Path -LiteralPath $binary) -or $hasSource -or $hasClient) "No mod $id is installed."
         [pscustomobject]@{ Id = $id; Binary = $binary; Source = $source; Client = $client; HasSource = $hasSource; HasClient = $hasClient }
     })
     Backup-Saves $snapshot
-    Set-Stage $(if ($mods.Count -eq 1) { 'Uninstalling mod' } else { 'Uninstalling mods' }) (($ids -join ', ') + ' to Mods/.replaced')
-    foreach ($mod in $mods) {
-        $script:ModId = $mod.Id
-        if ($mod.HasSource) { Move-ModAside $mod.Source 'Source' }
-        if ($mod.HasClient) { Move-ModAside $mod.Client 'Client' }
-        Move-ModAside $mod.Binary 'Binaries'
-    }
-    if (-not $script:isRelease) { Write-ManagedMods @(Read-ManagedMods | Where-Object { $_.Id -cnotin $ids }) }
+    Set-Stage $(if ($mods.Count -eq 1) { 'Uninstalling mod' } else { 'Uninstalling mods' }) ($ids -join ', ')
+    $changes = @(foreach ($mod in $mods) {
+        if ($mod.HasSource) { New-ModChange 'Source' $mod.Id }
+        if ($mod.HasClient) { New-ModChange 'Client' $mod.Id }
+        New-ModChange 'Binaries' $mod.Id
+    })
     $state = Join-Path (Get-ModFolder) 'mod-state.txt'
-    if (Test-Path -LiteralPath $state) {
-        Assert-Physical $state
-        Require ((Get-Item -LiteralPath $state).Length -lt 131072) 'Mod choices exceed their size limit.'
-        Write-ModChoices @([IO.File]::ReadAllLines($state) | Where-Object { $line = $_; -not ($ids | Where-Object { $line -cmatch ('^' + [regex]::Escape($_) + ' +(on|off) *$') }) })
-    }
+    $temp = $null
+    try {
+        if (Test-Path -LiteralPath $state) {
+            Assert-Physical $state
+            Require ((Get-Item -LiteralPath $state).Length -lt 131072) 'Mod choices exceed their size limit.'
+            $lines = @([IO.File]::ReadAllLines($state) | Where-Object { $line = $_; -not ($ids | Where-Object { $line -cmatch ('^' + [regex]::Escape($_) + ' +(on|off) *$') }) })
+            $temp = $state + '.' + [guid]::NewGuid().ToString('N')
+            [IO.File]::WriteAllLines($temp, [string[]]$lines, [Text.UTF8Encoding]::new($false))
+            $changes += New-ModChange 'Choices' $ids[0] $temp
+        }
+        Commit-ModChanges $changes $ids
+    } finally { if ($temp) { [IO.File]::Delete($temp) } }
     Write-Host ("Uninstalled " + ($ids -join ', ') + '.')
 }
 # A release before 0.2.0-beta keeps the mods it shipped with, built for an older mod API; 0.2.0-beta was the first to ship

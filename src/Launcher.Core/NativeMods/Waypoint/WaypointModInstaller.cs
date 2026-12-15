@@ -24,6 +24,9 @@ public sealed record InstallOptions
     /// <summary>Whether to also deploy loose UTF-16LE BOM CRLF text overlays under <c>Client/Mods/&lt;id&gt;/files/</c>.</summary>
     public bool DeployLooseOverlays { get; init; } = true;
 
+    // Staged installs copy the ledger, but the other mods' patch files stay in the active checkout.
+    internal string? InstalledPatchRoot { get; init; }
+
     /// <summary>When false, cross-mod conflicts abort installation rather than warning.</summary>
     public bool AllowConflicts { get; init; }
 
@@ -317,7 +320,7 @@ public sealed class WaypointModInstaller
                 continue;
             }
 
-            if (TryLoadInstalledModDatPatch(localExileRoot, installed) is { } installedPatch)
+            if (TryLoadInstalledModDatPatch(options.InstalledPatchRoot ?? localExileRoot, installed) is { } installedPatch)
             {
                 allDatPatches.Add(installedPatch);
             }

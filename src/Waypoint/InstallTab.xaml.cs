@@ -353,7 +353,7 @@ public partial class InstallTab : UserControl
                     {
                         _shared.Logs.Write(line);
                         Dispatcher.BeginInvoke(() => Write(line));
-                    });
+                    }, modFolder: _shared.Workspace.Latest?.ModEnvironment?.Folder);
                 });
                 if (!prepared || plan is not { Ok: true })
                 {

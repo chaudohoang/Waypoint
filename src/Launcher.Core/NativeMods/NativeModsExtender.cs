@@ -78,7 +78,8 @@ public static class NativeModsExtender
         bool isReleaseInstall,
         ExtenderInstallMode? preferredMode = null,
         IPePatcherBridge? patcher = null,
-        CancellationToken stop = default)
+        CancellationToken stop = default,
+        string? modFolder = null)
     {
         var diagnostics = new List<string>();
         string clientDir = WaypointExtenderManager.GetClientDir(root);
@@ -152,8 +153,8 @@ public static class NativeModsExtender
         string mergedCacheDir = WaypointModInstaller.GetMergedCacheDirectory(root);
         bool mergedCachePresent = File.Exists(Path.Combine(mergedCacheDir, "content-row-map.json"))
             || File.Exists(Path.Combine(mergedCacheDir, "art", "uiimages1.txt"));
-        bool hasEnabledDatPatches = HasEnabledDatPatchMods(root);
-        bool mergedCacheStale = !NativeModsClientStore.IsMergedCacheCurrent(root);
+        bool hasEnabledDatPatches = HasEnabledDatPatchMods(root, modFolder);
+        bool mergedCacheStale = !NativeModsClientStore.IsMergedCacheCurrent(root, modFolder);
         if (hasEnabledDatPatches && !mergedCachePresent && stockKind == "StandaloneGgpk")
             diagnostics.Add(L.Text("Installed mods declare datPatches, but automatic .merged-cache building requires Steam Bundles2/ or extracted Client/Data/*.datc64 tables."));
 
@@ -607,11 +608,11 @@ public static class NativeModsExtender
         return "None";
     }
 
-    private static bool HasEnabledDatPatchMods(string root)
+    private static bool HasEnabledDatPatchMods(string root, string? modFolder = null)
     {
         var ledger = WaypointModInstaller.ReadLedger(root);
         if (ledger.Mods.Count == 0) return false;
-        var choices = ModCatalog.ReadChoices(Path.Combine(root, "Mods", "Binaries"));
+        var choices = NativeModsClientStore.ActiveChoices(modFolder ?? Path.Combine(root, "Mods", "Binaries"), ledger);
         return ledger.Mods.Any(m =>
             choices.GetValueOrDefault(m.Id, m.Manifest.Enabled) &&
             NativeModsClientStore.HasMergedCacheContent(m));

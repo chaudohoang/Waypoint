@@ -76,7 +76,7 @@ sealed class Shared : IDisposable
             IReadOnlyDictionary<string, string?>? extraEnv = null;
             if (request.LaunchesClient)
             {
-                var plan = await NativeModsLaunch.PrepareAsync(Environment.CurrentDirectory, Settings, Repo.IsInstall, Line);
+                var plan = await NativeModsLaunch.PrepareAsync(Environment.CurrentDirectory, Settings, Repo.IsInstall, Line, Workspace.Latest?.ModEnvironment?.Folder);
                 if (!plan.Ok)
                 {
                     Logs.Write($"NativeMods preflight failed: {plan.Error}", Severity.Error);

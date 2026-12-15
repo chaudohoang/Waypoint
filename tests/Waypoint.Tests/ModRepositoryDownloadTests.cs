@@ -14,6 +14,9 @@ public class ModRepositoryDownloadTests
             Task.FromResult(reply(request.RequestUri!.AbsoluteUri));
     }
 
+    static HttpResponseMessage Repository(string owner, string name) => Page(
+        $$"""{"id":1449354012,"private":false,"full_name":"{{owner}}/{{name}}","owner":{"id":349515513,"login":"{{owner}}"} }""");
+
     static string Release(string id, string version, string? count)
     {
         string field = count is null ? "" : ",\"download_count\":" + count;
@@ -42,6 +45,7 @@ public class ModRepositoryDownloadTests
         string releases = $"https://api.github.com/repos/{owner}/{name}/releases?per_page=100";
         var pages = new Dictionary<string, HttpResponseMessage>
         {
+            [$"https://api.github.com/repos/{owner}/{name}"] = Repository(owner, name),
             [$"https://raw.githubusercontent.com/{owner}/{name}/main/mods.json"] = Page(ZoomIndex),
             [releases] = Page($"[{older},{zero}]", more: true),
             [releases + "&page=2"] = Page($"[{newest},{older}]"),
@@ -79,6 +83,7 @@ public class ModRepositoryDownloadTests
         string release = Release("zoom", "1.1.0", "20");
         using var client = new HttpClient(new GitHub(url => url switch
         {
+            "https://api.github.com/repos/LocalExile/LocalExile-Mods" => Repository("LocalExile","LocalExile-Mods"),
             Index => Page(ZoomIndex),
             Releases when readFirstPage => Page($"[{release}]", more: true),
             _ => new HttpResponseMessage(HttpStatusCode.Forbidden),

@@ -43,6 +43,11 @@ public partial class SettingsTab : UserControl
         L.Current.PropertyChanged += (_, _) => Show();
         L.Current.PropertyChanged += (_, _) => ShowPaths();
         L.Current.PropertyChanged += (_, _) => _ = RefreshNativeModsAsync();
+        shared.Workspace.Changed += () =>
+        {
+            if (shared.Workspace.Latest?.ModEnvironment?.Folder != _healthModFolder)
+                Dispatcher.BeginInvoke(() => _ = RefreshNativeModsAsync());
+        };
         NativeModsLaunch.StateChanged += () => Dispatcher.BeginInvoke(() => { Show(); _ = RefreshNativeModsAsync(); });
         ShowPaths();
         Show();
@@ -376,14 +381,16 @@ public partial class SettingsTab : UserControl
     // ---- NativeMods client extender (opt-in, OFF by default) ----
 
     bool _nativeModsBusy;
+    string? _healthModFolder;
 
     async Task RefreshNativeModsAsync()
     {
         if (_shared is null) return;
         var pref = S.NativeModsFor();
         var mode = Repo.IsInstall ? ExtenderInstallMode.ProxyVersionDll : NativeModsExtender.ParseMode(pref.Mode);
-        var health = await Task.Run(() => NativeModsExtender.GetHealthAsync(Environment.CurrentDirectory, pref.Enabled, Repo.IsInstall, mode));
-        ApplyNativeModsHealth(health);
+        var folder = _healthModFolder = _shared.Workspace.Latest?.ModEnvironment?.Folder;
+        var health = await Task.Run(() => NativeModsExtender.GetHealthAsync(Environment.CurrentDirectory, pref.Enabled, Repo.IsInstall, mode, modFolder: folder));
+        if (folder == _healthModFolder) ApplyNativeModsHealth(health);
     }
 
     void ApplyNativeModsHealth(NativeModsHealth health)

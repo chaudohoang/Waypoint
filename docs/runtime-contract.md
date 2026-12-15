@@ -292,7 +292,10 @@ case-sensitive containment on Linux) into `Mods/Binaries/<id>`
 BuildMod or live.ps1 builds it; refused on release installs). Under the mutex and after the optional backup, an existing copy, and
 `Mods/Source/<id>` when installing a binary, is moved to `Mods/.replaced/<stamp>/` and its managed-registry entry
 dropped. UninstallMod moves `Mods/Binaries/<id>` (and `Mods/Source/<id>` in a checkout) the same way, drops the
-registry entry and the mod's line of `mod-state.txt`. A batch passes `-ModIds a;b` (all checked first, one backup):
+registry entry and the mod's line of `mod-state.txt`. With a custom mod folder, both operations preserve the
+default build record, source and binaries; custom folders overlapping `Mods/Source` or nested inside `Mods/Binaries`
+are refused before backup. Server files move to `.replaced/<stamp>/` in the custom folder.
+UninstallMod rejects an empty selection before backup. A batch passes `-ModIds a;b` (all checked first, one backup):
 InstallMod adds `-ModStageds` and `-ModTargets` in the same order, and BuildMod's `-ModProjects a;b` builds several in one
 parallel MSBuild run over a temporary traversal project. SaveModSettings atomically writes `data/mods/<id>.json` from
 validated values. Core reads `settings.json` and the user file itself; script mods are fingerprinted by their scripts'
@@ -300,6 +303,34 @@ hashes. The one checkout write outside the adapter is the on/off switch: Core re
 (`ModCatalog.WriteChoice`) while holding Shared's workspace lock, so a switch is instant; EnableMod and DisableMod remain
 for other callers. A running server with no verified source hook gets a restart notice in both interfaces; releases are
 unknown because they have no source. Saved choices are not proof of a runtime load.
+
+### Mod installation origins
+
+The active package contains a .waypoint-origin marker holding the SHA-256 of a v1 JSON receipt in
+mod-origins/<hash>.json under the selected Waypoint data directory. The record binds a normalized server path
+hash, mod ID, installed version, destination, source kind, GitHub repository and owner IDs, display names and
+branch. Releases also bind release ID, ZIP asset ID, verified SHA-256 and companion checksum asset ID when used.
+A selected source records a player decision and the current release evidence for comparison without attesting
+to the original download. Missing, foreign or invalid records confer no trust. A folder install starts unbound.
+Source receipts live with the project. Build is a separate operation and does not grant or change trust.
+
+Core writes an inert receipt and a sibling .waypoint-install.json outside the package. InstallMod verifies the receipt and
+rechecks both slot stamps and the installed DLL or script fingerprint under the mutation mutex. A stale client
+ledger entry alone does not block a reinstall. Its removal or replacement is staged alongside the new package.
+Bare staging cannot replace an occupied slot. Target Origin
+changes the marker alone after confirmation. The adapter prepares all replacements before renaming directories,
+including dual-side payloads and ledger files. Its Mods/.waypoint-pending journal stays until the batch commits.
+On failure or the next adapter inspection it moves incomplete replacements aside and restores the old copies.
+A custom Game_MODS_FOLDER keeps its binary .replaced archive on the same volume inside that folder.
+Source projects require the normal Mods/Binaries folder because that is where the server builds them.
+When switching folders, Waypoint parks managed client halves that lack a dual-side server mod in the
+active folder. Launch uses that folder's choices for SDK checks and rebuilds the cache when patches return.
+A different profile sharing that server must confirm the source again if it has no matching receipt. Moving a
+server or losing the data folder has the same effect. If recovery cannot verify the journal, restore the original
+mods folder setting, reconnect any missing archive volume and retry. If the file is damaged, stop the server, preserve the journal, both package folders
+and .replaced, and compare live files with the archived copies before intervening. Keep the complete directory including the marker when recovering a package
+from Mods/.replaced. Old receipts alone cannot authorize a reinstall. RestoreModChoices only restores choices,
+never packages or publisher trust. Derived client caches are refreshed separately after commit.
 
 Workspace operations return null only for lock contention. Declined preparation returns a non-success `Cancelled` result,
 without raising the failure dialog. The mod queue completes that job rather than retrying the preparation prompt.
@@ -422,7 +453,7 @@ the game client is running, and refuse linked `Client` folders.
   enable/disable and uninstall (requiring Steam `Bundles2/` or extracted client files). `Client/Mods/.merged-cache.inputs` records what the cache was built from (the enabled patches, the
   client build, the merger); a cache that does not match is stale and a failed rebuild removes it. An opted-in launch whose
   enabled `datPatches` mods cannot be built (for example on a standalone `Content.ggpk`) still starts, with a warning. `ModBridge.ps1 UninstallMod` moves any
-  `Client/Mods/<id>/` directory into `Mods/.replaced/<stamp>/Client/<id>` alongside the server folder (skipping linked `Client` folders); Waypoint does the same
+  `Client/Mods/<id>/` directory into `Mods/.replaced/<stamp>/Client/<id>` (while custom-folder server files move to `.replaced/<stamp>/` inside the custom folder, and linked `Client` folders are skipped); Waypoint does the same
   after an update whose `mod.json` no longer declares `nativeClient`, and drops that mod's ledger record and cache rows.
 - Dual-side mods installed from source (`Mods/Source/<id>/`) compile and deploy their client half after `BuildMod` and
   `BuildMods`: Waypoint packs the installed `Client/nativemods-host/LocalExile.Client.Sdk.dll` into an isolated temporary

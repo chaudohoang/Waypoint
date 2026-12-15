@@ -166,6 +166,48 @@ public static class NativeModsClientStore
         return serverFolder;
     }
 
+    public sealed record ClientSnapshot(string Ledger, string Enabled, bool Present);
+
+    public const string NativeStageFolder = ".waypoint-native";
+
+    // Build the client payload and both metadata files off-line. ModBridge installs these
+    // together with the server directory, provided the shared ledger still matches.
+    public static ClientSnapshot PrepareClientChanges(string root, string work, string id, string? package, bool rawAccess, string? modFolder = null)
+    {
+        if (ClientVersions.Layout(root) == ClientLayout.Link)
+            throw new IOException(L.Text("Cannot modify LECE in a linked Client folder."));
+        string shadow = Path.Combine(work, NativeStageFolder);
+        string client = WaypointModInstaller.GetClientModsRoot(shadow);
+        Directory.CreateDirectory(client);
+        string Copy(string path)
+        {
+            if (!File.Exists(path)) return "-";
+            if (!ModCatalog.Physical(path)) throw new IOException(path);
+            string dest = Path.Combine(client, Path.GetFileName(path));
+            File.Copy(path, dest);
+            using var stream = File.OpenRead(dest);
+            return Convert.ToHexStringLower(SHA256.HashData(stream));
+        }
+        var snapshot = new ClientSnapshot(Copy(WaypointModInstaller.GetLedgerPath(root)), Copy(GetClientModStatePath(root)),
+            Directory.Exists(Path.Combine(WaypointModInstaller.GetClientModsRoot(root), id)));
+        if (package is null)
+        {
+            OnModUninstalled(shadow, id);
+            return snapshot;
+        }
+        var audit = new WaypointModInstaller().Install(package, shadow, new InstallOptions
+        {
+            InstalledPatchRoot = root,
+            AllowRawAccess = rawAccess, DeployServerFiles = false, UpdateModState = false, RebuildMergedCache = false,
+        });
+        if (!audit.Succeeded || audit.ModId != id)
+            throw new InvalidDataException(audit.FailureReason ?? L.Text("Client mod installation was blocked by validation."));
+        bool enabled = ModCatalog.ReadChoices(modFolder ?? Path.Combine(root, "Mods", "Binaries"))
+            .GetValueOrDefault(id, DualModManifest.LoadFromFile(Path.Combine(package, "mod.json")).Enabled);
+        WriteClientModState(shadow, id, enabled);
+        return snapshot;
+    }
+
     /// <summary>
     /// Deploys the client payload of a validated dual-side mod into <c>Client/Mods/&lt;id&gt;/</c>, updates
     /// <c>Client/Mods/.nativemods-ledger.json</c> and <c>.client-mod-state.json</c>, and deterministically rebuilds
@@ -216,7 +258,7 @@ public static class NativeModsClientStore
     }
 
     /// <summary>Syncs enable state into <c>Client/Mods/.client-mod-state.json</c> and rebuilds <c>.merged-cache/</c> when a mod with merged-cache patches toggles.</summary>
-    public static MergedCacheOutcome? OnModEnabledChanged(string root, string modId, bool enabled, IDat64Source? dat64Source = null)
+    public static MergedCacheOutcome? OnModEnabledChanged(string root, string modId, bool enabled, IDat64Source? dat64Source = null, string? modFolder = null)
     {
         if (ClientVersions.Layout(root) == ClientLayout.Link) return null;
 
@@ -228,11 +270,11 @@ public static class NativeModsClientStore
 
         if (!HasMergedCacheContent(record)) return null;
 
-        return RebuildMergedCacheForEnabledMods(root, dat64Source);
+        return RebuildMergedCacheForEnabledMods(root, dat64Source, modFolder);
     }
 
     /// <summary>Updates the ledger, removes client enable state, and rebuilds or cleans <c>Client/Mods/.merged-cache/</c> after uninstall.</summary>
-    public static MergedCacheOutcome? OnModUninstalled(string root, string modId, IDat64Source? dat64Source = null)
+    public static MergedCacheOutcome? OnModUninstalled(string root, string modId, IDat64Source? dat64Source = null, string? modFolder = null)
     {
         if (ClientVersions.Layout(root) == ClientLayout.Link) return null;
 
@@ -247,7 +289,7 @@ public static class NativeModsClientStore
         if (!HasMergedCacheContent(removed) && !Directory.Exists(WaypointModInstaller.GetMergedCacheDirectory(root)))
             return null;
 
-        return RebuildMergedCacheForEnabledMods(root, dat64Source);
+        return RebuildMergedCacheForEnabledMods(root, dat64Source, modFolder);
     }
 
     /// <summary>Whether a mod has a client half installed: a <c>Client/Mods/&lt;id&gt;/</c> folder or a ledger record.</summary>
@@ -270,12 +312,12 @@ public static class NativeModsClientStore
         return true;
     }
 
-    /// <summary>Returns the display names of enabled dual-side mods in <c>Mods/Binaries/</c> whose LECE client half is
+    /// <summary>Returns the display names of enabled dual-side mods in the active mod folder whose LECE client half is
     /// not deployed in <c>Client/Mods/&lt;id&gt;/</c>.</summary>
-    public static IReadOnlyList<string> FindMissingClientHalves(string root)
+    public static IReadOnlyList<string> FindMissingClientHalves(string root, string? modFolder = null)
     {
         var missing = new List<string>();
-        string serverModsRoot = Path.Combine(root, "Mods", "Binaries");
+        string serverModsRoot = modFolder ?? Path.Combine(root, "Mods", "Binaries");
         if (!Directory.Exists(serverModsRoot) || !ModCatalog.Physical(serverModsRoot)) return missing;
 
         var choices = ModCatalog.ReadChoices(serverModsRoot);
@@ -321,10 +363,10 @@ public static class NativeModsClientStore
     /// Rebuilds <c>Client/Mods/.merged-cache/</c> deterministically from all currently <b>enabled</b> installed mods
     /// that declare <c>nativeClient.datPatches</c>, <c>nativeClient.spritePatches</c>, or <c>nativeClient.textPatches</c>.
     /// </summary>
-    public static MergedCacheOutcome RebuildMergedCacheForEnabledMods(string root, IDat64Source? explicitSource = null)
+    public static MergedCacheOutcome RebuildMergedCacheForEnabledMods(string root, IDat64Source? explicitSource = null, string? modFolder = null)
     {
         var ledger = WaypointModInstaller.ReadLedger(root);
-        var enabled = EnabledRecords(root, ledger);
+        var enabled = EnabledRecords(root, ledger, modFolder);
         var patches = CollectDatPatches(root, enabled);
         var spritePatches = CollectSpritePatches(enabled);
         var textPatches = CollectTextPatches(root, enabled);
@@ -496,9 +538,20 @@ public static class NativeModsClientStore
 
     static string GetMergedCacheInputsPath(string root) => Path.Combine(WaypointModInstaller.GetClientModsRoot(root), ".merged-cache.inputs");
 
-    static List<InstalledDualModRecord> EnabledRecords(string root, DeploymentLedger ledger)
+    // The client ledger is shared across server mod folders. A missing server half must not
+    // turn on a parked client mod just because its manifest defaults to enabled.
+    internal static Dictionary<string, bool> ActiveChoices(string folder, DeploymentLedger ledger)
     {
-        var choices = ModCatalog.ReadChoices(Path.Combine(root, "Mods", "Binaries"));
+        var choices = ModCatalog.ReadChoices(folder);
+        foreach (var mod in ledger.Mods)
+            if (!ModCatalog.ValidId(mod.Id) || !HasNativeClientManifest(Path.Combine(folder, mod.Id)))
+                choices[mod.Id] = false;
+        return choices;
+    }
+
+    static List<InstalledDualModRecord> EnabledRecords(string root, DeploymentLedger ledger, string? modFolder = null)
+    {
+        var choices = ActiveChoices(modFolder ?? Path.Combine(root, "Mods", "Binaries"), ledger);
         return ledger.Mods
             .Where(m => choices.GetValueOrDefault(m.Id, m.Manifest.Enabled))
             .OrderBy(m => m.Id, StringComparer.OrdinalIgnoreCase)
@@ -580,9 +633,13 @@ public static class NativeModsClientStore
 
     /// <summary>Whether <c>Client/Mods/.merged-cache/</c> is exactly what the enabled mods build: none when no enabled mod has
     /// merged-cache patches, else one built from the same patches, client build and merger.</summary>
-    public static bool IsMergedCacheCurrent(string root)
+    public static bool IsMergedCacheCurrent(string root, string? modFolder = null)
     {
-        var enabled = EnabledRecords(root, WaypointModInstaller.ReadLedger(root));
+        var enabled = EnabledRecords(root, WaypointModInstaller.ReadLedger(root), modFolder);
+        // Preflight checks the cache before SyncClientHalves restores newly enabled files.
+        if (enabled.Any(m => HasMergedCacheContent(m)
+            && Directory.Exists(Path.Combine(WaypointModInstaller.GetClientModsRoot(root), m.Id, "files.off"))))
+            return false;
         var patches = CollectDatPatches(root, enabled);
         var spritePatches = CollectSpritePatches(enabled);
         var textPatches = CollectTextPatches(root, enabled);
@@ -616,12 +673,12 @@ public static class NativeModsClientStore
 
     /// <summary>Makes every client half follow its mod's choice in <c>mod-state.txt</c>, which the server also changes
     /// (<c>/mod_disable</c>): run before the client starts. Returns what could not be changed.</summary>
-    public static IReadOnlyList<string> SyncClientHalves(string root)
+    public static IReadOnlyList<string> SyncClientHalves(string root, string? modFolder = null)
     {
         var failed = new List<string>();
         if (ClientVersions.Layout(root) == ClientLayout.Link) return failed;
         var ledger = WaypointModInstaller.ReadLedger(root);
-        var on = EnabledRecords(root, ledger).Select(m => m.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var on = EnabledRecords(root, ledger, modFolder).Select(m => m.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var mod in ledger.Mods)
         {
             try { ApplyClientEnabled(root, mod.Id, on.Contains(mod.Id)); }

@@ -446,6 +446,9 @@
   <data name="Text_094cf73986c8" xml:space="preserve">
     <value>迁移你的角色</value>
   </data>
+  <data name="Text_097392f51d9a" xml:space="preserve">
+    <value>无已验证的发布版本</value>
+  </data>
   <data name="Text_0985d74b69c6" xml:space="preserve">
     <value>正在等待已验证的客户端；现有的采集文件会保留。</value>
   </data>
@@ -2401,6 +2404,9 @@
   <data name="Text_2f8288c418a9" xml:space="preserve">
     <value>返回浏览</value>
   </data>
+  <data name="Text_2fa5fa219129" xml:space="preserve">
+    <value>从文件夹安装另一份副本前，请先卸载 {0}。设置将会保留。</value>
+  </data>
   <data name="Text_2fad023a9cbb" xml:space="preserve">
     <value>准备本地客户端</value>
   </data>
@@ -2443,6 +2449,9 @@
   <data name="Text_302110ba3e90" xml:space="preserve">
     <value>在 GitHub 上查找较新的 Waypoint 发行版</value>
   </data>
+  <data name="Text_305806dea041" xml:space="preserve">
+    <value>仓库或发布者已变更。请在“浏览”中核对来源。</value>
+  </data>
   <data name="Text_305bdd79495d" xml:space="preserve">
     <value>新副本运行正常吗？现在可以删除 {0} 中旧的 LocalExile 了。</value>
   </data>
@@ -2469,6 +2478,9 @@
   </data>
   <data name="Text_314b16a3d271" xml:space="preserve">
     <value>客户端消息</value>
+  </data>
+  <data name="Text_31525925d5f8" xml:space="preserve">
+    <value>发布版本 #{0} · 文件 #{1}</value>
   </data>
   <data name="Text_316e8e8cbc2d" xml:space="preserve">
     <value>选择一个备份，以查看其源码和模组历史。</value>
@@ -2692,6 +2704,9 @@
   </data>
   <data name="Text_360fe2a32742" xml:space="preserve">
     <value>时间窗口内的每秒调用次数</value>
+  </data>
+  <data name="Text_3641e6676739" xml:space="preserve">
+    <value>来源或安装包已变更。请刷新并在“浏览”中核对。</value>
   </data>
   <data name="Text_3654f0dc9e94" xml:space="preserve">
     <value>正在停止区域采集</value>
@@ -3183,6 +3198,9 @@
   <data name="Text_40c450efea55" xml:space="preserve">
     <value>流放之路 {0}</value>
   </data>
+  <data name="Text_40cb2b12dca1" xml:space="preserve">
+    <value>已安装的模组发生变化。请刷新后重试。</value>
+  </data>
   <data name="Text_40e2fbc81bf9" xml:space="preserve">
     <value>准备此源码副本</value>
   </data>
@@ -3651,6 +3669,9 @@
   <data name="Text_4ac147b602c9" xml:space="preserve">
     <value>关联你的源码副本</value>
   </data>
+  <data name="Text_4ac5b6a1f2da" xml:space="preserve">
+    <value>{0} 的原记录</value>
+  </data>
   <data name="Text_4ac7c0534db1" xml:space="preserve">
     <value>破裂石</value>
   </data>
@@ -3996,6 +4017,9 @@
   <data name="Text_51ee31cba356" xml:space="preserve">
     <value>在过滤器目录中的每个过滤器开头添加规则，使已标记物品始终显示并带光柱和音效。关闭后会移除新增规则。</value>
   </data>
+  <data name="Text_5208cc3de25b" xml:space="preserve">
+    <value>今后使用 {0} 更新 {1} 吗？这只会更改信任的来源，不会替换文件。</value>
+  </data>
   <data name="Text_521339c7dbbf" xml:space="preserve">
     <value>请等待当前构建或运行时操作完成后再关闭。</value>
   </data>
@@ -4187,6 +4211,9 @@
   </data>
   <data name="Text_55fac44b962d" xml:space="preserve">
     <value>物品进入此距离才会被拾取。金币原生自动拾取的范围为 15 格。</value>
+  </data>
+  <data name="Text_560484df000c" xml:space="preserve">
+    <value>来源未知 · 请在“浏览”中选择更新来源</value>
   </data>
   <data name="Text_5610cd54cfe1" xml:space="preserve">
     <value>隐藏较差的装备。适合早期地图。</value>
@@ -5446,6 +5473,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_71e98f7b1e7a" xml:space="preserve">
     <value>采集设置完成。</value>
   </data>
+  <data name="Text_71ee3138948f" xml:space="preserve">
+    <value>选择更新来源</value>
+  </data>
   <data name="Text_71f9fc9ef34b" xml:space="preserve">
     <value>弗雷西亚遗产的替代升华职业及弗雷西亚赛季。该赛季还需启用神像模组。</value>
   </data>
@@ -5841,6 +5871,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_7aa55705d1f4" xml:space="preserve">
     <value>Waypoint 会将文件复制过去并检查，再删除旧文件并重新启动。如果出现问题，不会做任何更改。</value>
+  </data>
+  <data name="Text_7aa6d486ab89" xml:space="preserve">
+    <value>原来源：{0}</value>
   </data>
   <data name="Text_7aad4be82785" xml:space="preserve">
     <value>将此行填入输入框；按 Enter 或“发送”即可发送。</value>
@@ -6589,6 +6622,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_8a32d34bd93b" xml:space="preserve">
     <value>在此电脑上未找到 LocalExile。请下载它；如果它在其他位置，请浏览找到它。</value>
   </data>
+  <data name="Text_8a4146a90df6" xml:space="preserve">
+    <value>本地文件夹 · 在“浏览”中选择更新来源</value>
+  </data>
   <data name="Text_8a4cfbb9440c" xml:space="preserve">
     <value>任务天赋点</value>
   </data>
@@ -6955,6 +6991,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_929433e4be1d" xml:space="preserve">
     <value>靴子</value>
   </data>
+  <data name="Text_929c65e53342" xml:space="preserve">
+    <value>{0} · 稳定版</value>
+  </data>
   <data name="Text_92b2c95e99f0" xml:space="preserve">
     <value>版本 </value>
   </data>
@@ -7117,6 +7156,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_95784099d97d" xml:space="preserve">
     <value>{0} 仍在运行</value>
+  </data>
+  <data name="Text_957d8780ca9b" xml:space="preserve">
+    <value>安装包版本与列表不符。请刷新后重试。</value>
   </data>
   <data name="Text_95b3615267b8" xml:space="preserve">
     <value>搜索已保存的物品</value>
@@ -7528,6 +7570,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   <data name="Text_9d19ac7b2039" xml:space="preserve">
     <value>打开日志文件夹</value>
   </data>
+  <data name="Text_9d19bd2659fc" xml:space="preserve">
+    <value>使用此来源</value>
+  </data>
   <data name="Text_9d312d6843db" xml:space="preserve">
     <value>此模式未定义</value>
   </data>
@@ -7599,6 +7644,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_9e8a4047207b" xml:space="preserve">
     <value>始终原地更新这一个客户端</value>
+  </data>
+  <data name="Text_9e9a2c246201" xml:space="preserve">
+    <value>来源…</value>
   </data>
   <data name="Text_9ea238c03a99" xml:space="preserve">
     <value>未声明模块依赖项。</value>
@@ -7725,6 +7773,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_a180b3e8038e" xml:space="preserve">
     <value>请先在 LocalExile 中创建角色，然后点击“重新加载”。</value>
+  </data>
+  <data name="Text_a18457edbaeb" xml:space="preserve">
+    <value>其他发布者或分支已占用此模组 ID。</value>
   </data>
   <data name="Text_a18f084c69b0" xml:space="preserve">
     <value>此模块未声明可编辑设置。</value>
@@ -8367,6 +8418,9 @@ Waypoint 会先创建备份。已装备物品、药剂、插槽/宝石、天赋�
   </data>
   <data name="Text_aed583d010d2" xml:space="preserve">
     <value>请选择空文件夹</value>
+  </data>
+  <data name="Text_aee2f8bfef07" xml:space="preserve">
+    <value>无法验证仓库和发布者。请刷新后再安装。</value>
   </data>
   <data name="Text_aee5cf83a5dd" xml:space="preserve">
     <value>你还没有最新版</value>
@@ -9726,6 +9780,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_cba975052fbd" xml:space="preserve">
     <value>请先保存赛季设置，再应用模块选择。</value>
   </data>
+  <data name="Text_cbbc27bb2e5d" xml:space="preserve">
+    <value>发布版本或文件已变更。请在“浏览”中核对来源。</value>
+  </data>
   <data name="Text_cbd264e8d074" xml:space="preserve">
     <value>此电脑上有 {0} 客户端：{1}</value>
   </data>
@@ -10080,6 +10137,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_d40fa4bb924b" xml:space="preserve">
     <value>切换到代理模式前还原 Game.patched.exe 失败：{0}</value>
   </data>
+  <data name="Text_d427446fdd07" xml:space="preserve">
+    <value>{0} · 仓库编号 {1} · 发布者编号 {2}</value>
+  </data>
   <data name="Text_d43f97686636" xml:space="preserve">
     <value>所选模式：{0}</value>
   </data>
@@ -10259,6 +10319,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_d7e4d0635215" xml:space="preserve">
     <value>请为赛季命名以继续。</value>
+  </data>
+  <data name="Text_d8161e94c679" xml:space="preserve">
+    <value>来源不可用。已暂停更新。</value>
   </data>
   <data name="Text_d81ab149e977" xml:space="preserve">
     <value>靛蓝</value>
@@ -10529,8 +10592,11 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_dd3db6ac0dfb" xml:space="preserve">
     <value>添加条目</value>
   </data>
-  <data name="Text_dd41095c1e2a" xml:space="preserve">
-    <value>确定要卸载 {0} 吗？其文件会移到 Mods/.replaced/，可以从那里恢复；其设置会保留。</value>
+  <data name="Text_a03307303e43" xml:space="preserve">
+    <value>确定要卸载 {0} 吗？服务器文件将移至 {1}。卸载时移除的客户端文件将移至 Mods/.replaced/。设置将保留。</value>
+  </data>
+  <data name="Text_bb2849d48097" xml:space="preserve">
+    <value>确定要卸载 {0} 吗？移除的文件将移至 {1}。设置将保留。</value>
   </data>
   <data name="Text_dd543c81626e" xml:space="preserve">
     <value>Frida 是可选组件；Linux 暂不支持其游戏控制功能。</value>
@@ -10676,6 +10742,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   <data name="Text_e0283282bcfd" xml:space="preserve">
     <value>请输入 1–2000 个字符的描述。</value>
   </data>
+  <data name="Text_e034e372a2fe" xml:space="preserve">
+    <value>源码模组会构建到 Mods/Binaries 中。安装源码模组前请先选择默认模组文件夹。</value>
+  </data>
   <data name="Text_e07516dda33d" xml:space="preserve">
     <value>来自 Steam 的客户端</value>
   </data>
@@ -10693,6 +10762,9 @@ Gateway 最近报告的事件。打开 Gateway 输出查看详情。</value>
   </data>
   <data name="Text_e0c12fac7ae5" xml:space="preserve">
     <value>主题强调色</value>
+  </data>
+  <data name="Text_e0c274757ad8" xml:space="preserve">
+    <value>{0} 的当前记录</value>
   </data>
   <data name="Text_e0d1b68224bf" xml:space="preserve">
     <value>当前</value>

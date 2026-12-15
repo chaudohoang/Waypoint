@@ -24,13 +24,14 @@ public partial class ModsTab : UserControl
     ModEntry[] _entries = [];
     IReadOnlyDictionary<string, BrowseItem> _offers = new Dictionary<string, BrowseItem>();
     IReadOnlyList<BrowseItem> _items = [];
-    bool _busy;
+    bool _busy, _filling;
     ModSort _sort = ModSort.Name, _browseSort = ModSort.Name;
     bool _descending, _browseDescending;
     // The mod whose page is open (a repository's listing, the installed mod, or both), and the page it was opened from.
     BrowseItem? _pageItem;
     ModEntry? _pageEntry;
     string _pageReadme = "";
+    int _pageGeneration;
     ModSettingsForm? _form;
     SettingsEditor? _settingsEditor;
     ModJob? _pageJob;
@@ -74,6 +75,7 @@ public partial class ModsTab : UserControl
             await shared.Workspace.RefreshAsync();
             await ModBrowser.RefreshClientVersionAsync();
             await _browser.ReadAllAsync(again: false);
+            FillSources();
             Render();
         };
         // The Gateway logs a mod it loads, reloads or fails to load: My Mods follows its log while it is shown.
@@ -148,7 +150,7 @@ public partial class ModsTab : UserControl
         string text = Search.Text.Trim();
         var failures = GatewayMods.LoadErrors(State);
         bool nativeDisabled = !_browser.NativeModsEnabled;
-        var rows = ModSorting.Sort(_entries.Select(e => new InstalledRow(e, _offers.GetValueOrDefault(e.Id)) { Job = _browser.Job(e.Id), LoadError = failures.GetValueOrDefault(e.Id, ""), NativeModsDisabled = nativeDisabled })
+        var rows = ModSorting.Sort(_entries.Select(e => new InstalledRow(e, _offers.GetValueOrDefault(e.Id)) { SourceProblem = _browser.SourceProblem(e.Id), Job = _browser.Job(e.Id), LoadError = failures.GetValueOrDefault(e.Id, ""), NativeModsDisabled = nativeDisabled })
             .Where(r => r.SearchText.Contains(text, StringComparison.OrdinalIgnoreCase)), _sort, _descending).ToList();
         ShowHeadings();
         int updates = _entries.Count(e => _offers.GetValueOrDefault(e.Id)?.Offer == ModOffer.Update);
@@ -183,6 +185,7 @@ public partial class ModsTab : UserControl
         await _shared.Workspace.RefreshAsync();
         await ModBrowser.RefreshClientVersionAsync();
         await _browser.ReadAllAsync(again: true);
+        FillSources();
         Render();
     }
 
@@ -194,7 +197,7 @@ public partial class ModsTab : UserControl
         switch ((sender as ListBoxItem)?.DataContext)
         {
             case InstalledRow row: OpenPage(row.Offer, row.Entry); break;
-            case BrowseItem item: OpenPage(item, item.Installed); break;
+            case BrowseItem item: OpenPage(item, item.MatchingInstallation); break;
         }
     }
 
@@ -204,7 +207,7 @@ public partial class ModsTab : UserControl
         var (item, entry) = row.DataContext switch
         {
             InstalledRow r => (r.Offer, r.Entry),
-            BrowseItem b => (b, b.Installed),
+            BrowseItem b => (b, b.MatchingInstallation),
             _ => ((BrowseItem?)null, (ModEntry?)null),
         };
         FillMenu(menu, item, entry, withView: true);
@@ -222,13 +225,13 @@ public partial class ModsTab : UserControl
             return menuItem;
         }
         if (item is { CanAct: true }) Add(item.ActionText, "Download", () => _ = InstallItemAsync(item), CanUse);
-        else if (item is { Installed: not null }) Add(L.Text("Reinstall"), "DownloadOutline", () => _ = InstallItemAsync(item), CanUse && _browser.Job(item.Listing.Id) is null);
+        else if (item is { Installed: not null, Trust: ModTrust.Ready }) Add(L.Text("Reinstall"), "DownloadOutline", () => _ = InstallItemAsync(item), CanUse && _browser.Job(item.Listing.Id) is null);
         if (withView) Add(L.Text("View mod"), "EyeOutline", () => OpenPage(item, entry));
         if (entry is not null && Directory.Exists(entry.Folder) && ModCatalog.Physical(entry.Folder)) Add(L.Text("Open folder"), "FolderOpenOutline", () => OpenFolder(entry.Folder));
         if (item is not null)
         {
-            Add(L.Text("Open on GitHub"), "Github", () => OpenLink(item.Source.ModPage(item.Listing)));
-            Add(L.Text("Copy mod link"), "LinkVariant", () => Clipboard.SetText(item.Source.ModPage(item.Listing)));
+            Add(L.Text("Open on GitHub"), "Github", () => OpenLink(item.Canonical.ModPage(item.Listing)));
+            Add(L.Text("Copy mod link"), "LinkVariant", () => Clipboard.SetText(item.Canonical.ModPage(item.Listing)));
         }
         if (entry is not null)
         {
@@ -311,7 +314,7 @@ public partial class ModsTab : UserControl
         if (sender is not Button button) return;
         e.Handled = true;
         if (button.DataContext is InstalledRow row) OpenPage(row.Offer, row.Entry);
-        else if (button.DataContext is BrowseItem item) OpenPage(item, item.Installed);
+        else if (button.DataContext is BrowseItem item) OpenPage(item, item.MatchingInstallation);
     }
 
     async void RowAction(object sender, RoutedEventArgs e)
@@ -385,12 +388,27 @@ public partial class ModsTab : UserControl
             Dialog.Tell(Owner, DialogKind.Info, item.Title, UnavailableReason() ?? L.Text("A workspace operation is in progress."));
             return;
         }
+        if (item.NeedsChoice)
+        {
+            if (!Dialog.Ask(Owner, DialogKind.Warning, L.Text("Choose update source"), item.ChoiceQuestion,
+                L.Text("Use this source"), L.Text("Cancel"), cancelByDefault: true)) return;
+            try
+            {
+                if (await _browser.ChooseAsync(item) is { Ok: false }) ShowLog(true);
+                Render();
+            }
+            catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or InvalidDataException
+                or InvalidOperationException or System.Text.Json.JsonException or TaskCanceledException)
+            { Dialog.Tell(Owner, DialogKind.Warning, L.Text("Choose update source"), ex.Message); }
+            return;
+        }
+        if (item.Trust != ModTrust.Ready) return;
         if (item.NeedsBuild)
         {
-            if (ModBrowser.CannotInstallSource() is { } reason) { Dialog.Tell(Owner, DialogKind.Warning, item.Title, reason); return; }
+            if (ModBrowser.CannotInstallSource(State) is { } reason) { Dialog.Tell(Owner, DialogKind.Warning, item.Title, reason); return; }
             if (!Dialog.Ask(Owner, DialogKind.Info, L.Text("Install from source"), ModBrowser.SourceWarning(item), L.Text("Install"), L.Text("Cancel"))) return;
         }
-        if (!item.Source.IsOfficial && !Dialog.Ask(Owner, DialogKind.Warning, L.Text("Install from {0}", item.Source.Key), ModsText.Untrusted(item), L.Text("Install"), L.Text("Cancel"))) return;
+        if (item.Publisher?.Official != true && !Dialog.Ask(Owner, DialogKind.Warning, L.Text("Install from {0}", item.Publisher?.Label ?? item.Source.Selection), ModsText.Untrusted(item), L.Text("Install"), L.Text("Cancel"))) return;
         if (item.Incompatible && !Dialog.Ask(Owner, DialogKind.Warning, item.Title, ModBrowser.IncompatibleQuestion(), L.Text("Install"), L.Text("Cancel"))) return;
         if (item.NativeClient is { } nc && _browser.NeedsLeceSetupOrUpdate(nc))
         {
@@ -411,7 +429,7 @@ public partial class ModsTab : UserControl
     async Task UninstallAsync(ModEntry entry)
     {
         if (!CanUse) return;
-        if (!Dialog.Ask(Owner, DialogKind.Warning, L.Text("Uninstall {0}", entry.DisplayTitle), ModsText.UninstallQuestion(entry), L.Text("Uninstall"), L.Text("Cancel"))) return;
+        if (!Dialog.Ask(Owner, DialogKind.Warning, L.Text("Uninstall {0}", entry.DisplayTitle), ModsText.UninstallQuestion(entry, State), L.Text("Uninstall"), L.Text("Cancel"))) return;
         var result = await _browser.UninstallAsync(entry);
         if (result is { Ok: false }) ShowLog(true);
         if (result?.Ok == true && _pageEntry?.Id == entry.Id && _pageItem is null) ClosePage(this, new RoutedEventArgs());
@@ -528,17 +546,20 @@ public partial class ModsTab : UserControl
 
     // ---- Browse ----
 
-    void FillSources()
+    void FillSources(ModSource? preferred = null)
     {
-        string? key = Source?.Key;
+        string? key = (preferred ?? Source) is { } current ? _browser.ListingKey(current) : null;
+        _filling = true;
         SourcePicker.Items.Clear();
-        foreach (var source in _browser.Sources) SourcePicker.Items.Add(new ComboBoxItem { Content = ModsText.SourceName(source), Tag = source });
-        SourcePicker.SelectedItem = SourcePicker.Items.OfType<ComboBoxItem>().FirstOrDefault(i => ((ModSource)i.Tag).Key == key) ?? SourcePicker.Items[0];
+        foreach (var source in _browser.Listings) SourcePicker.Items.Add(new ComboBoxItem { Content = ModsText.SourceName(source), Tag = source });
+        SourcePicker.SelectedItem = SourcePicker.Items.OfType<ComboBoxItem>().FirstOrDefault(i => i.Tag is ModSource s && _browser.ListingKey(s) == key) ?? SourcePicker.Items[0];
+        _filling = false;
+        RemoveRepositoryItem.IsEnabled = Source is { IsOfficial: false };
     }
 
     async void SourceChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_browser is null || Source is not { } source) return;
+        if (_browser is null || _filling || Source is not { } source) return;
         RemoveRepositoryItem.IsEnabled = !source.IsOfficial;
         if (_browser.View(source) is null && BrowseView.Visibility == Visibility.Visible) await ReadBrowseAsync(again: false);
         else ShowBrowse();
@@ -548,7 +569,7 @@ public partial class ModsTab : UserControl
     {
         if (Source is not { } source) return;
         RefreshButton.IsEnabled = false;
-        BrowseStatus.Text = L.Text("Reading {0} …", source.Key);
+        BrowseStatus.Text = L.Text("Reading {0} …", source.Selection);
         BrowseStatus.Visibility = Visibility.Visible;
         try { await _browser.ReadAsync(source, again); }
         finally { RefreshButton.IsEnabled = true; }
@@ -603,9 +624,13 @@ public partial class ModsTab : UserControl
             return;
         }
         HideAddRepository(sender, e);
-        FillSources();
-        SourcePicker.SelectedItem = SourcePicker.Items.OfType<ComboBoxItem>().First(i => ((ModSource)i.Tag).Key == source!.Key);
+        FillSources(source);
         await ReadBrowseAsync(again: true);
+        // Resolve an alias to the existing listing without leaving an invisible new repository.
+        var existing = _browser.Listings.FirstOrDefault(s => _browser.ListingKey(s) == _browser.ListingKey(source!));
+        if (existing is not null && existing != source) _browser.Remove(source!, aliases: false);
+        FillSources(existing);
+        Render();
     }
 
     void RepositoryUrlKey(object sender, KeyEventArgs e)
@@ -617,7 +642,7 @@ public partial class ModsTab : UserControl
     void RemoveRepository(object sender, RoutedEventArgs e)
     {
         if (Source is not { IsOfficial: false } source) return;
-        if (!Dialog.Ask(Owner, DialogKind.Question, L.Text("Remove repository"), L.Text("Remove {0} from Browse? Mods installed from it stay installed.", source.Key), L.Text("Remove"), L.Text("Cancel"))) return;
+        if (!Dialog.Ask(Owner, DialogKind.Question, L.Text("Remove repository"), L.Text("Remove {0} from Browse? Mods installed from it stay installed.", source.Selection), L.Text("Remove"), L.Text("Cancel"))) return;
         _browser.Remove(source);
         FillSources();
         Render();
@@ -637,13 +662,14 @@ public partial class ModsTab : UserControl
         _pageEntry = entry;
         _form = null;
         _pageReadme = "";
+        _pageGeneration++;
         InstalledView.Visibility = BrowseView.Visibility = Visibility.Collapsed;
         ModPage.Visibility = Visibility.Visible;
         SettingsEditor.Show(ChoiceScopeHint, false);
         PageTabs.SelectedItem = ModOverviewPage;
         PageScroll.ScrollToTop();
-        RefreshPage();
-        _ = LoadReadmeAsync(item, entry);
+        RefreshPage(loadReadme: false);
+        if (PageOpen) _ = LoadReadmeAsync(_pageItem, _pageEntry);
     }
 
     /// <summary>The page scrolls as one: nothing in it keeps the wheel for itself (the README's and the Versions list's own
@@ -668,6 +694,7 @@ public partial class ModsTab : UserControl
         _settingsEditor = null;
         ModPage.Visibility = Visibility.Collapsed;
         SettingsEditor.Show(ChoiceScopeHint, true);
+        _pageGeneration++;
         _pageItem = null;
         _pageEntry = null;
         _form = null;
@@ -678,12 +705,20 @@ public partial class ModsTab : UserControl
     }
 
     /// <summary>Redraws the open page from the latest lists: the installed mod and its offer may have changed under it.</summary>
-    void RefreshPage()
+    void RefreshPage(bool loadReadme = true)
     {
         string id = _pageItem?.Listing.Id ?? _pageEntry!.Id;
         var entry = _entries.FirstOrDefault(e => e.Id == id);
-        var item = _pageItem is null ? _offers.GetValueOrDefault(id)
-            : _browser.Items(_pageItem.Source, _entries).FirstOrDefault(i => i.Listing.Id == id) ?? _pageItem with { Installed = entry };
+        bool browse = Pages.SelectedItem == BrowsePage && _pageItem is not null;
+        var item = !browse ? _offers.GetValueOrDefault(id)
+            : _browser.Items(_pageItem!.Source, _entries).FirstOrDefault(i => i.Listing.Id == id) ?? _pageItem with { Installed = entry, Trust = ModTrust.Unavailable };
+        if (browse) entry = item?.MatchingInstallation;
+        bool sourceChanged = item?.Publisher != _pageItem?.Publisher || item?.Source != _pageItem?.Source;
+        if (sourceChanged)
+        {
+            _pageGeneration++;
+            _pageReadme = "";
+        }
         _pageItem = item;
         _pageEntry = entry;
         if (item is null && entry is null) { ClosePage(this, new RoutedEventArgs()); return; }
@@ -695,7 +730,7 @@ public partial class ModsTab : UserControl
         BackText.Text = L.Text(Pages.SelectedItem == BrowsePage ? "Back to Browse" : "Back to My Mods");
         PageTitle.Text = title;
         string author = entry?.Author is { Length: > 0 } a ? a : item?.Author ?? "";
-        PageByline.Text = author.Length > 0 ? L.Text("by {0}", author) : "";
+        PageByline.Text = ModsText.PageSource(item, entry, author, _browser.SourceProblem(id));
         PageDescription.Text = entry is null ? item!.Description : new InstalledRow(entry, item).Description;
         PageTags.ItemsSource = ModsText.Tags(item, entry);
         PageStats.Text = ModsText.Stats(item, entry);
@@ -710,15 +745,16 @@ public partial class ModsTab : UserControl
         var history = item is null ? [] : _browser.View(item.Source)?.History.GetValueOrDefault(item.Listing.Id) ?? [];
         VersionList.ItemsSource = history.Select(r => new VersionRow(item!, r)).ToList();
         ModVersionsPage.Visibility = history.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        SettingsEditor.Show(ModSettingsPage, true);
+        SettingsEditor.Show(ModSettingsPage, entry is not null);
         if (PageTabs.SelectedItem is TabItem { Visibility: not Visibility.Visible }) PageTabs.SelectedItem = ModOverviewPage;
-        PagePackageStatus.Text = entry is null ? "" : new InstalledRow(entry, item).PackageStatus;
+        PagePackageStatus.Text = entry is null || item is { Trust: not ModTrust.Ready } ? "" : new InstalledRow(entry, item).PackageStatus;
         SettingsEditor.Show(PagePackageStatus, entry is not null && _pageJob is null);
         string? incompatible = entry is not null ? new InstalledRow(entry, item).IncompatibleTip : item?.IncompatibleTip;
         PageIncompatibleText.Text = incompatible ?? "";
         SettingsEditor.Show(PageIncompatible, incompatible is not null);
         ShowSettings(entry);
         if (_pageReadme.Length == 0) ShowOverview(PageDescription.Text);
+        if (loadReadme && sourceChanged) _ = LoadReadmeAsync(_pageItem, _pageEntry);
     }
 
     /// <summary>The page's button follows the mod's job while one runs: "40%", "Installing…".</summary>
@@ -733,7 +769,7 @@ public partial class ModsTab : UserControl
         PageAction.Content = job?.Text ?? _pageItem?.ActionText ?? "";
         // An Update is green, as in the lists.
         PageAction.Style = (Style)FindResource(_pageItem?.IsUpdate == true ? "Shell.UpdateButton" : "Shell.PrimaryButton");
-        SettingsEditor.Show(PageAction, job is not null || _pageItem?.Offer is ModOffer.Install or ModOffer.Update);
+        SettingsEditor.Show(PageAction, job is not null || _pageItem?.ShowOfferAction == true);
     }
 
     void PageJobChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -750,9 +786,10 @@ public partial class ModsTab : UserControl
 
     async Task LoadReadmeAsync(BrowseItem? item, ModEntry? entry)
     {
+        int generation = _pageGeneration;
         string text = await _browser.ReadmeAsync(item, entry);
         // The player may have opened another mod while it was read.
-        if ((_pageItem?.Listing.Id ?? _pageEntry?.Id) != (item?.Listing.Id ?? entry?.Id) || text.Length == 0) return;
+        if (generation != _pageGeneration || text.Length == 0) return;
         _pageReadme = text;
         ShowOverview(text);
     }

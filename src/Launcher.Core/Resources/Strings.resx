@@ -446,6 +446,9 @@ Your saves were backed up before applying. Start the servers and log in to play.
   <data name="Text_094cf73986c8" xml:space="preserve">
     <value>Bring your characters</value>
   </data>
+  <data name="Text_097392f51d9a" xml:space="preserve">
+    <value>No verified release</value>
+  </data>
   <data name="Text_0985d74b69c6" xml:space="preserve">
     <value>Waiting for the verified client; existing capture files are preserved.</value>
   </data>
@@ -2401,6 +2404,9 @@ Change location above to choose somewhere else.</value>
   <data name="Text_2f8288c418a9" xml:space="preserve">
     <value>Back to Browse</value>
   </data>
+  <data name="Text_2fa5fa219129" xml:space="preserve">
+    <value>Uninstall {0} before installing another copy from a folder. Your settings will be kept.</value>
+  </data>
   <data name="Text_2fad023a9cbb" xml:space="preserve">
     <value>Prepare local client</value>
   </data>
@@ -2443,6 +2449,9 @@ Change location above to choose somewhere else.</value>
   <data name="Text_302110ba3e90" xml:space="preserve">
     <value>Look for a newer Waypoint release on GitHub</value>
   </data>
+  <data name="Text_305806dea041" xml:space="preserve">
+    <value>Repository or publisher changed. Review the source in Browse.</value>
+  </data>
   <data name="Text_305bdd79495d" xml:space="preserve">
     <value>Has the new copy worked for you? You can delete your old LocalExile in {0} now.</value>
   </data>
@@ -2469,6 +2478,9 @@ Change location above to choose somewhere else.</value>
   </data>
   <data name="Text_314b16a3d271" xml:space="preserve">
     <value>Client messages</value>
+  </data>
+  <data name="Text_31525925d5f8" xml:space="preserve">
+    <value>Release #{0} · asset #{1}</value>
   </data>
   <data name="Text_316e8e8cbc2d" xml:space="preserve">
     <value>Choose a backup to inspect its source and mod history.</value>
@@ -2692,6 +2704,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_360fe2a32742" xml:space="preserve">
     <value>Calls per second over the window</value>
+  </data>
+  <data name="Text_3641e6676739" xml:space="preserve">
+    <value>The source or package changed. Refresh and review it in Browse.</value>
   </data>
   <data name="Text_3654f0dc9e94" xml:space="preserve">
     <value>Stopping area capture</value>
@@ -3183,6 +3198,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_40c450efea55" xml:space="preserve">
     <value>Path of Exile {0}</value>
   </data>
+  <data name="Text_40cb2b12dca1" xml:space="preserve">
+    <value>The installed mod changed. Refresh and try again.</value>
+  </data>
   <data name="Text_40e2fbc81bf9" xml:space="preserve">
     <value>Prepare this checkout</value>
   </data>
@@ -3651,6 +3669,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_4ac147b602c9" xml:space="preserve">
     <value>Connect your checkout</value>
   </data>
+  <data name="Text_4ac5b6a1f2da" xml:space="preserve">
+    <value>Previously recorded for {0}</value>
+  </data>
   <data name="Text_4ac7c0534db1" xml:space="preserve">
     <value>Fracturing Orb</value>
   </data>
@@ -3996,6 +4017,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_51ee31cba356" xml:space="preserve">
     <value>Puts a rule at the top of every loot filter in the filter folder that always shows marked items, with a beam and a sound. It edits your own filters; turning it off takes the rule out again.</value>
   </data>
+  <data name="Text_5208cc3de25b" xml:space="preserve">
+    <value>Use {0} for future updates to {1}? This changes trust without replacing files.</value>
+  </data>
   <data name="Text_521339c7dbbf" xml:space="preserve">
     <value>Wait for the current build or runtime operation to finish before closing.</value>
   </data>
@@ -4187,6 +4211,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_55fac44b962d" xml:space="preserve">
     <value>How close an item must be to be picked up. Gold's own auto-loot reaches 15 cells.</value>
+  </data>
+  <data name="Text_560484df000c" xml:space="preserve">
+    <value>Unknown source · Choose update source in Browse</value>
   </data>
   <data name="Text_5610cd54cfe1" xml:space="preserve">
     <value>Hides weak gear. Good for early maps.</value>
@@ -5446,6 +5473,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_71e98f7b1e7a" xml:space="preserve">
     <value>SetupCapture completed.</value>
   </data>
+  <data name="Text_71ee3138948f" xml:space="preserve">
+    <value>Choose update source</value>
+  </data>
   <data name="Text_71f9fc9ef34b" xml:space="preserve">
     <value>Legacy of Phrecia's alternate ascendancy classes and the Phrecia league, which also needs the idols mod.</value>
   </data>
@@ -5841,6 +5871,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_7aa55705d1f4" xml:space="preserve">
     <value>Waypoint copies the files there, checks them, removes the old ones and starts again. If anything goes wrong, nothing changes.</value>
+  </data>
+  <data name="Text_7aa6d486ab89" xml:space="preserve">
+    <value>Previous source: {0}</value>
   </data>
   <data name="Text_7aad4be82785" xml:space="preserve">
     <value>Puts the line in the box; Enter or Send sends it.</value>
@@ -6589,6 +6622,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8a32d34bd93b" xml:space="preserve">
     <value>LocalExile was not found on this PC. Download it, or browse to it if it is somewhere else.</value>
   </data>
+  <data name="Text_8a4146a90df6" xml:space="preserve">
+    <value>Local folder · Choose update source in Browse</value>
+  </data>
   <data name="Text_8a4cfbb9440c" xml:space="preserve">
     <value>Quest passive points</value>
   </data>
@@ -6955,6 +6991,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_929433e4be1d" xml:space="preserve">
     <value>Boots</value>
   </data>
+  <data name="Text_929c65e53342" xml:space="preserve">
+    <value>{0} · stable releases</value>
+  </data>
   <data name="Text_92b2c95e99f0" xml:space="preserve">
     <value>Version </value>
   </data>
@@ -7117,6 +7156,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_95784099d97d" xml:space="preserve">
     <value>{0} is still running</value>
+  </data>
+  <data name="Text_957d8780ca9b" xml:space="preserve">
+    <value>The package version does not match the offer. Refresh and try again.</value>
   </data>
   <data name="Text_95b3615267b8" xml:space="preserve">
     <value>Search saved items</value>
@@ -7528,6 +7570,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_9d19ac7b2039" xml:space="preserve">
     <value>Open logs folder</value>
   </data>
+  <data name="Text_9d19bd2659fc" xml:space="preserve">
+    <value>Use this source</value>
+  </data>
   <data name="Text_9d312d6843db" xml:space="preserve">
     <value>Not defined for this mode</value>
   </data>
@@ -7599,6 +7644,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_9e8a4047207b" xml:space="preserve">
     <value>Always update the one client in place</value>
+  </data>
+  <data name="Text_9e9a2c246201" xml:space="preserve">
+    <value>Source…</value>
   </data>
   <data name="Text_9ea238c03a99" xml:space="preserve">
     <value>No module dependencies declared.</value>
@@ -7725,6 +7773,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_a180b3e8038e" xml:space="preserve">
     <value>Create a character in LocalExile first, then click Reload.</value>
+  </data>
+  <data name="Text_a18457edbaeb" xml:space="preserve">
+    <value>Another publisher or branch already uses this mod ID.</value>
   </data>
   <data name="Text_a18f084c69b0" xml:space="preserve">
     <value>This module declares no editable settings.</value>
@@ -8367,6 +8418,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_aed583d010d2" xml:space="preserve">
     <value>Choose an empty folder</value>
+  </data>
+  <data name="Text_aee2f8bfef07" xml:space="preserve">
+    <value>Cannot verify the repository and publisher. Refresh before installing.</value>
   </data>
   <data name="Text_aee5cf83a5dd" xml:space="preserve">
     <value>You don't have Latest yet</value>
@@ -9726,6 +9780,9 @@ Client: {2}</value>
   <data name="Text_cba975052fbd" xml:space="preserve">
     <value>Save league settings before applying module choices.</value>
   </data>
+  <data name="Text_cbbc27bb2e5d" xml:space="preserve">
+    <value>Release or asset changed. Review the source in Browse.</value>
+  </data>
   <data name="Text_cbd264e8d074" xml:space="preserve">
     <value>A {0} client is on this PC: {1}</value>
   </data>
@@ -10080,6 +10137,9 @@ Client: {2}</value>
   <data name="Text_d40fa4bb924b" xml:space="preserve">
     <value>Failed to unpatch Game.patched.exe before switching to Proxy mode: {0}</value>
   </data>
+  <data name="Text_d427446fdd07" xml:space="preserve">
+    <value>{0} · repository #{1} · publisher #{2}</value>
+  </data>
   <data name="Text_d43f97686636" xml:space="preserve">
     <value>Selected modes: {0}</value>
   </data>
@@ -10259,6 +10319,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d7e4d0635215" xml:space="preserve">
     <value>Give your league a name to continue.</value>
+  </data>
+  <data name="Text_d8161e94c679" xml:space="preserve">
+    <value>Source unavailable. Updates paused.</value>
   </data>
   <data name="Text_d81ab149e977" xml:space="preserve">
     <value>Indigo</value>
@@ -10529,8 +10592,11 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_dd3db6ac0dfb" xml:space="preserve">
     <value>Add entry</value>
   </data>
-  <data name="Text_dd41095c1e2a" xml:space="preserve">
-    <value>Are you sure you want to uninstall {0}? Its files move to Mods/.replaced/, where you can get them back; its settings stay.</value>
+  <data name="Text_a03307303e43" xml:space="preserve">
+    <value>Uninstall {0}? Waypoint keeps your settings and archives removed server files in {1} and removed client files in Mods/.replaced/.</value>
+  </data>
+  <data name="Text_bb2849d48097" xml:space="preserve">
+    <value>Uninstall {0}? Waypoint keeps your settings and archives removed files in {1}.</value>
   </data>
   <data name="Text_dd543c81626e" xml:space="preserve">
     <value>Frida is optional; its game-control features are not supported on Linux yet.</value>
@@ -10676,6 +10742,9 @@ Your previous character state was backed up before applying. Start the servers a
   <data name="Text_e0283282bcfd" xml:space="preserve">
     <value>Enter a description of 1–2000 characters.</value>
   </data>
+  <data name="Text_e034e372a2fe" xml:space="preserve">
+    <value>Source mods build into Mods/Binaries. Select the normal mod folder before installing source mods.</value>
+  </data>
   <data name="Text_e07516dda33d" xml:space="preserve">
     <value>Client from Steam</value>
   </data>
@@ -10693,6 +10762,9 @@ Your previous character state was backed up before applying. Start the servers a
   </data>
   <data name="Text_e0c12fac7ae5" xml:space="preserve">
     <value>Theme accent</value>
+  </data>
+  <data name="Text_e0c274757ad8" xml:space="preserve">
+    <value>Now listed for {0}</value>
   </data>
   <data name="Text_e0d1b68224bf" xml:space="preserve">
     <value>Current</value>

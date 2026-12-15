@@ -15,7 +15,11 @@ public sealed record ModSource(string Owner, string Name, string Branch = "main"
     public static ModSource Official { get; } = new("LocalExile", "LocalExile-Mods");
     public string Key => $"{Owner}/{Name}";
     public string Page => $"https://github.com/{Owner}/{Name}";
-    public bool IsOfficial => Key.Equals(Official.Key, StringComparison.OrdinalIgnoreCase);
+    public bool SourceOnly { get; init; } = Branch != "main";
+    public string Channel => SourceOnly ? $"tree/{Branch}" : "releases";
+    public bool IsOfficial => !SourceOnly && Key.Equals(Official.Key, StringComparison.OrdinalIgnoreCase);
+    public string Selection => SourceOnly ? $"{Key}/{Channel}" : Key;
+    public string CacheKey => $"{Key.ToLowerInvariant()}/{Channel}";
     internal string IndexUrl => $"https://raw.githubusercontent.com/{Owner}/{Name}/{Branch}/{ModRepository.IndexName}";
     internal string ReleasesUrl => $"https://api.github.com/repos/{Owner}/{Name}/releases?per_page=100";
     internal string SourceZipUrl => $"https://codeload.github.com/{Owner}/{Name}/zip/refs/heads/{Branch}";
@@ -32,7 +36,7 @@ public sealed record ModSource(string Owner, string Name, string Branch = "main"
             RegexOptions.CultureInvariant);
         if (!match.Success || match.Groups[2].Value is "." or "..") return null;
         string branch = match.Groups[3].Success ? match.Groups[3].Value.TrimEnd('/') : "main";
-        return branch.Split('/').Any(p => p is "" or "." or "..") ? null : new(match.Groups[1].Value, match.Groups[2].Value, branch);
+        return branch.Split('/').Any(p => p is "" or "." or "..") ? null : new(match.Groups[1].Value, match.Groups[2].Value, branch) { SourceOnly = match.Groups[3].Success };
     }
 }
 
@@ -70,13 +74,20 @@ public static class ClientCompatibility
 
 /// <summary>A mod's published release: its zip and the SHA-256 GitHub records for it (or a ".sha256" file beside it).</summary>
 public sealed record ModRelease(string Id, ReleaseVersion Version, string Tag, string Page, string ZipName, string ZipUrl, long ZipBytes,
-    string? Sha256, string? HashUrl, DateTimeOffset? Published = null, string Notes = "", long? DownloadCount = null);
+    string? Sha256, string? HashUrl, DateTimeOffset? Published = null, string Notes = "", long? DownloadCount = null)
+{
+    public long ReleaseId { get; init; }
+    public long AssetId { get; init; }
+    public long HashAssetId { get; init; }
+    public bool Identified => ReleaseId > 0 && AssetId > 0 && (Sha256 is not null || HashAssetId > 0);
+}
 
 /// <summary>A repository's mods as Browse shows them: the index, and each mod's releases, newest first.</summary>
 public sealed record ModRepositoryView(ModSource Source, IReadOnlyList<ModListing> Mods, IReadOnlyDictionary<string, IReadOnlyList<ModRelease>> History,
     DateTimeOffset Read, string? ReleasesError = null, bool PartialHistory = false)
 {
     /// <summary>The newest release of each mod that has one.</summary>
+    public ModPublisher? Publisher { get; init; }
     public IReadOnlyDictionary<string, ModRelease> Releases { get; } = History.Where(h => h.Value.Count > 0).ToDictionary(h => h.Key, h => h.Value[0], StringComparer.Ordinal);
     public bool HistoryComplete => ReleasesError is null && !PartialHistory;
 
@@ -100,7 +111,7 @@ public sealed record ModRepositoryView(ModSource Source, IReadOnlyList<ModListin
 
 /// <summary>A downloaded mod, checked and waiting in Waypoint's own folder for the adapter to put it in the checkout:
 /// <c>Mods/Binaries/&lt;id&gt;/</c> for a release or a script mod, <c>Mods/Source/&lt;id&gt;/</c> for a project to build.</summary>
-public sealed record StagedMod(string Id, string Version, string Folder, string Target);
+public sealed record StagedMod(string Id, string Version, string Folder, string Target, string? Sha256 = null);
 
 /// <summary>Reads a mod repository from GitHub and downloads its mods. Nothing here writes into a checkout: a download is
 /// checked into <see cref="DownloadsFolder"/>, and the adapter's InstallMod moves it into place.</summary>
@@ -134,7 +145,7 @@ public static class ModRepository
             string id = Text("id");
             string path = Text("path");
             // A listing that could name a folder outside mods/ or a command-unsafe id is left out, not trusted.
-            if (!ModCatalog.ValidId(id) || id != id.ToLowerInvariant() || path != "mods/" + id || !seen.Add(id)) continue;
+            if (!ModOrigins.ValidSlot(id) || id != id.ToLowerInvariant() || path != "mods/" + id || !seen.Add(id)) continue;
             string[] depends = mod.TryGetProperty("depends", out var d) && d.ValueKind == JsonValueKind.Array
                 ? d.EnumerateArray().Where(e => e.ValueKind == JsonValueKind.String).Select(e => e.GetString()!).Where(ModCatalog.ValidId).ToArray() : [];
             result.Add(new(id, Text("name") is { Length: > 0 } name ? name : id, Text("description"), Text("author"), Text("version"),
@@ -190,8 +201,34 @@ public static class ModRepository
                 release.TryGetProperty("published_at", out var at) && at.ValueKind == JsonValueKind.String && at.TryGetDateTimeOffset(out var when) ? when : null,
                 release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String ? body.GetString() ?? "" : "",
                 zip.TryGetProperty("download_count", out var count) && count.ValueKind == JsonValueKind.Number &&
-                    count.TryGetInt64(out long downloads) && downloads >= 0 ? downloads : null);
+                    count.TryGetInt64(out long downloads) && downloads >= 0 ? downloads : null)
+            {
+                ReleaseId = Number(release), AssetId = Number(zip), HashAssetId = Number(hash),
+            };
         }
+    }
+
+    static long Number(JsonElement item) => item.ValueKind == JsonValueKind.Object &&
+        item.TryGetProperty("id", out var id) && id.ValueKind == JsonValueKind.Number && id.TryGetInt64(out long n) && n > 0 ? n : 0;
+
+    public static async Task<ModPublisher> PublisherAsync(HttpClient client, ModSource source, CancellationToken stop)
+    {
+        using var response = await client.GetAsync($"https://api.github.com/repos/{source.Key}", HttpCompletionOption.ResponseHeadersRead, stop).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        await response.Content.LoadIntoBufferAsync(MaxIndexBytes, stop).ConfigureAwait(false);
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStreamAsync(stop).ConfigureAwait(false),
+            new JsonDocumentOptions { AllowDuplicateProperties = false });
+        var repo = doc.RootElement;
+        if (repo.ValueKind == JsonValueKind.Object && repo.TryGetProperty("owner", out var owner) && Number(owner) > 0 && Number(repo) > 0
+            && repo.TryGetProperty("private", out var hidden) && hidden.ValueKind == JsonValueKind.False
+            && repo.TryGetProperty("full_name", out var name) && name.ValueKind == JsonValueKind.String
+            && ModSource.Parse(name.GetString()) is { } canonical && canonical.Key == name.GetString()
+            && owner.TryGetProperty("login", out var login) && login.ValueKind == JsonValueKind.String && login.GetString() == canonical.Owner)
+        {
+            var publisher = new ModPublisher(Number(repo), Number(owner), canonical with { Branch = source.Branch, SourceOnly = source.SourceOnly });
+            if (!source.IsOfficial || publisher.Official) return publisher;
+        }
+        throw new InvalidDataException(L.Text("Cannot verify the repository and publisher. Refresh before installing."));
     }
 
     /// <summary>A mod's README.md from its repository, or "" when it has none.</summary>
@@ -210,7 +247,7 @@ public static class ModRepository
     const int MaxIconSide = 1024;
 
     /// <summary>Where Waypoint keeps a repository's icon for a mod, so it shows before the repository is read again.</summary>
-    public static string IconFile(ModSource source, string id) => Path.Combine(SettingsStore.DataDirectory, "mod-icons", source.Owner, source.Name, id + ".png");
+    public static string IconFile(ModSource source, string id) => Path.Combine(SettingsStore.DataDirectory, "mod-icons", source.Owner, source.Name, source.Branch == "main" ? "" : Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(source.Branch))), id + ".png");
 
     /// <summary>A PNG of a size Waypoint will decode. Any repository can name a file here, and a small PNG can claim to be
     /// enormous, so the header's size is checked before a decoder sees it.</summary>
@@ -257,9 +294,12 @@ public static class ModRepository
     }
 
     /// <summary>The repository's index and releases. The index comes from raw.githubusercontent.com; the releases from
-    /// GitHub's API. If a later page fails, Browse keeps the releases already available for installation.</summary>
+    /// GitHub's API. If a later page fails, Browse shows the available releases but pauses installation.</summary>
     public static async Task<ModRepositoryView> ReadAsync(HttpClient client, ModSource source, CancellationToken stop = default)
     {
+        // Resolve GitHub redirects before reading the index. An explicit /tree/ URL selects source even on main.
+        var publisher = await PublisherAsync(client, source, stop).ConfigureAwait(false);
+        source = publisher.Source;
         using var response = await client.GetAsync(source.IndexUrl, HttpCompletionOption.ResponseHeadersRead, stop).ConfigureAwait(false);
         if (response.StatusCode == System.Net.HttpStatusCode.NotFound) throw new InvalidDataException(L.Text("{0} has no {1} on its {2} branch", source.Key, IndexName, source.Branch));
         response.EnsureSuccessStatusCode();
@@ -273,7 +313,7 @@ public static class ModRepository
         deadline.CancelAfter(client.Timeout);
         try
         {
-            for (;; page++)
+            for (; !source.SourceOnly; page++)
             {
                 // GitHub can use its numeric repository URL in Link. Request the next page of our known endpoint.
                 string url = page == 1 ? source.ReleasesUrl : $"{source.ReleasesUrl}&page={page}";
@@ -298,7 +338,7 @@ public static class ModRepository
             if (page == 1) releasesError = e.Message;
             else partial = true;
         }
-        return new(source, mods, GroupHistory(releases), DateTimeOffset.Now, releasesError, partial);
+        return new(source, mods, GroupHistory(releases), DateTimeOffset.Now, releasesError, partial) { Publisher = publisher };
     }
 
     /// <summary>Downloads a release, checks its SHA-256 and the folder it holds, and leaves it in <see cref="DownloadsFolder"/>
@@ -322,7 +362,10 @@ public static class ModRepository
             using (var zip = ZipFile.OpenRead(zipPath)) Extract(zip, prefix: null, release.Id, folder);
             File.Delete(zipPath);
             Check(folder, release.Id, needsAssembly: true);
-            return new(release.Id, release.Version.ToString(), folder, "Binaries");
+            bool hasManifest = File.Exists(Path.Combine(folder, "mod.json"));
+            string version = hasManifest ? ReadVersion(folder) : "0";
+            if (hasManifest && version != release.Version.ToString()) throw new InvalidDataException(L.Text("The package version does not match the offer. Refresh and try again."));
+            return new(release.Id, version, folder, "Binaries", expected);
         }
         catch { TryDelete(work); throw; }
     }
@@ -346,7 +389,11 @@ public static class ModRepository
             File.Delete(zipPath);
             bool project = ModCatalog.ServerProjectsIn(folder).Any();
             Check(folder, listing.Id, needsAssembly: false);
-            return new(listing.Id, listing.Version, folder, project ? "Source" : "Binaries");
+            bool hasManifest = File.Exists(Path.Combine(folder, "mod.json"));
+            string version = hasManifest ? ReadVersion(folder) : "0";
+            if ((hasManifest && listing.Version.Length > 0 && version != listing.Version) || project != listing.IsProject)
+                throw new InvalidDataException(L.Text("The package version does not match the offer. Refresh and try again."));
+            return new(listing.Id, version, folder, project ? "Source" : "Binaries");
         }
         catch { TryDelete(work); throw; }
     }
@@ -363,7 +410,7 @@ public static class ModRepository
             using var document = JsonDocument.Parse(File.ReadAllText(manifest), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
             if (document.RootElement.ValueKind == JsonValueKind.Object && document.RootElement.TryGetProperty("id", out var named) && named.GetString() is { } text) id = text;
         }
-        if (!ModCatalog.ValidId(id)) throw new InvalidDataException(L.Text("{0} is not a mod id Waypoint can use", id));
+        if (!ModOrigins.ValidSlot(id)) throw new InvalidDataException(L.Text("{0} is not a mod id Waypoint can use", id));
         string work = NewWorkFolder();
         try
         {
@@ -374,6 +421,7 @@ public static class ModRepository
             {
                 string relative = Path.GetRelativePath(from, file);
                 string[] parts = relative.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                if (relative.Equals(ModOrigins.Marker, StringComparison.OrdinalIgnoreCase)) continue;
                 if (parts.Any(p => p is "bin" or "obj" or ".git" or ".vs")) continue;
                 if (!ModCatalog.Physical(file)) throw new InvalidDataException(L.Text("{0} is a link; nothing was installed", relative));
                 if (++count > MaxFiles || (total += new FileInfo(file).Length) > MaxModBytes) throw new InvalidDataException(L.Text("the mod is larger than {0} files or 64 MB; nothing was installed", MaxFiles));
