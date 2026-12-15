@@ -508,6 +508,292 @@ public sealed class PobImportTests : IDisposable
     }
 
     [Fact]
+    public void Preview_ExtrapolatedAffixRollAndCustomLineImportWithWarnings()
+    {
+        // Path of Building keeps a roll outside its data's range extrapolated ({range:-1}) and marks a line its user typed
+        // in as {custom}: the roll comes to the nearest end of the client's range, a custom line this client has a
+        // modifier for is imported (a {prefix} tag on it does not make it one of the exported affixes), and one it has
+        // none for is left out.
+        var ring = PreviewItem(CreateSyntheticRepo(), """
+            Rarity: RARE
+            Dread Shell
+            Iron Ring
+            Crafted: true
+            Prefix: {range:-1}IncreasedLifeRing1
+            Item Level: 86
+            Implicits: 0
+            {prefix}+40 to maximum Life
+            {prefix}{custom}{range:1}+(14-16) to maximum Life
+            {suffix}{custom}Grants nothing this client words
+            """, "Ring 1", 6, out var warnings);
+        Assert.Contains(ring.Mods!, m => m.Id == "IncreasedLifeRing1" && m.Values[0] == 40);
+        Assert.Contains(ring.Mods!, m => m.Values[0] == 16);
+        Assert.Contains(warnings, w => w.Contains("IncreasedLifeRing1") && w.Contains("lowest roll"));
+        Assert.Contains(warnings, w => w.StartsWith("Imported the custom modifier '+16 to maximum Life'", StringComparison.Ordinal));
+        Assert.Contains(warnings, w => w.StartsWith("Left out the custom modifier 'Grants nothing", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Preview_BaseImplicitAmongTheExplicitLinesIsTheImplicit()
+    {
+        // Newer Path of Building data can list a base's implicit (Helical Ring's) after the Implicits count.
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO Stats VALUES (7,'local_implicit_mod_cannot_be_changed',1,0);
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max)
+                VALUES (8,'LockedImplicit',109,1,3,1,7,1,1);
+            UPDATE BaseItemTypes SET Implicit_ModsKeys='[8]' WHERE _row=3;
+            INSERT INTO stat_descriptions VALUES
+                (6,'description' || char(10) || '1 local_implicit_mod_cannot_be_changed' || char(10) || '1' || char(10) || '# "Implicit Modifiers Cannot Be Changed"');
+            """);
+        var ring = PreviewItem(repo, """
+            Rarity: RARE
+            Dread Shell
+            Iron Ring
+            Item Level: 86
+            Implicits: 0
+            Implicit Modifiers Cannot Be Changed
+            +40 to maximum Life
+            """, "Ring 1", 6, out var warnings);
+
+        Assert.Contains(ring.Mods!, m => m.Section == PobModSection.Implicit && m.Id == "LockedImplicit");
+        Assert.Contains(ring.Mods!, m => m.Section == PobModSection.Explicit && m.Values[0] == 40);
+        Assert.Contains(warnings, w => w.Contains("LockedImplicit") && w.Contains("an implicit modifier"));
+    }
+
+    [Fact]
+    public void Preview_NewerWordingOfAnotherValueKeepsItsValue()
+    {
+        // 3.30 data words Choir of the Storm's Foulborn modifier at a value 3.29 does not roll ("50% of" for 2, where the
+        // client's modifier is 4, "1% per 4%"). It is the client's modifier, with the exported value.
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO Stats VALUES (7,'mana_per_overcapped_lightning',0,0);
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max)
+                VALUES (8,'OvercappedMana',109,1,1,1,7,4,4);
+            INSERT INTO stat_descriptions VALUES
+                (6,'description' || char(10) || '1 mana_per_overcapped_lightning' || char(10) || '2' || char(10)
+                    || '2 "Mana is increased by 50% of Overcapped Lightning Resistance"' || char(10)
+                    || '3|# "Mana is increased by 1% per {0}% Overcapped Lightning Resistance"');
+            """);
+        var ring = PreviewItem(repo, """
+            Rarity: RARE
+            Dread Shell
+            Iron Ring
+            Item Level: 86
+            Implicits: 0
+            Mana is increased by 50% of Overcapped Lightning Resistance
+            """, "Ring 1", 6, out var warnings);
+
+        var mod = Assert.Single(ring.Mods!);
+        Assert.Equal(("OvercappedMana", 2), (mod.Id, mod.Values[0]));
+        Assert.Contains(warnings, w => w.Contains("OvercappedMana") && w.Contains("closest modifier"));
+    }
+
+    [Fact]
+    public void Preview_CrucibleLinesMatchTheCrucibleTreesModifierFirst()
+    {
+        // "100% chance to Avoid being Shocked" alone fits an ordinary affix; tagged {crucible}, it is one node with
+        // "+20% chance to be Frozen". A class-name line ("Rune Dagger") is no modifier.
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO Stats VALUES (7,'test_avoid_shock_%',0,0),(8,'test_chance_to_be_frozen_%',0,0);
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max,
+                StatsKey2, Stat2Min, Stat2Max) VALUES
+                (8,'AvoidShockAffix',109,1,2,1,7,100,100,NULL,0,0),
+                (9,'CrucibleAvoidShockFrozen',110,1,31,1,7,60,60,8,20,20);
+            INSERT INTO stat_descriptions VALUES
+                (6,'description' || char(10) || '1 test_avoid_shock_%' || char(10) || '1' || char(10)
+                    || '# "{0}% chance to Avoid being Shocked"'),
+                (7,'description' || char(10) || '1 test_chance_to_be_frozen_%' || char(10) || '1' || char(10)
+                    || '# "{0:+d}% chance to be Frozen"');
+            UPDATE ItemClasses SET Id='Rune Dagger' WHERE _row=(SELECT MAX(_row) FROM ItemClasses);
+            """);
+        var ring = PreviewItem(repo, """
+            Rarity: RARE
+            Dread Shell
+            Iron Ring
+            Item Level: 86
+            Implicits: 0
+            Rune Dagger
+            {crucible}100% chance to Avoid being Shocked
+            {crucible}+20% chance to be Frozen
+            """, "Ring 1", 6, out var warnings);
+
+        var mod = Assert.Single(ring.Mods!);
+        Assert.Equal("CrucibleAvoidShockFrozen", mod.Id);
+        Assert.Equal(new[] { 100, 20 }, mod.Values);
+        Assert.DoesNotContain(warnings, w => w.Contains("Skipped modifier", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Preview_PassageLineAndNewerPassivesWordingMatch()
+    {
+        // Thread of Hope: 3.29 ends the description with "Passage" and says "Passive Skills in Radius"; newer Path of
+        // Building writes neither.
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO Stats VALUES (7,'test_disconnected_passives_can_be_allocated',1,0);
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max)
+                VALUES (8,'DisconnectedTest',109,1,1,1,7,1,1);
+            INSERT INTO stat_descriptions VALUES
+                (6,'description' || char(10) || '1 test_disconnected_passives_can_be_allocated' || char(10) || '1' || char(10)
+                    || '# "Passive Skills in Radius can be Allocated without being connected to your tree\nPassage"');
+            """);
+        var ring = PreviewItem(repo, """
+            Rarity: RARE
+            Dread Shell
+            Iron Ring
+            Item Level: 86
+            Implicits: 0
+            Passives in Radius can be Allocated without being connected to your tree
+            """, "Ring 1", 6, out var warnings);
+
+        Assert.Equal("DisconnectedTest", Assert.Single(ring.Mods!).Id);
+        Assert.DoesNotContain(warnings, w => w.Contains("Skipped modifier", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Preview_UnmarkedEldritchImplicitMakesTheArmourEldritch()
+    {
+        // An older export leaves out "Eater of Worlds Item" and {eater}: an implicit only an Eldritch implicit words is one.
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO Stats VALUES (7,'test_cold_exposure_on_hit_magnitude',0,0);
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max)
+                VALUES (8,'ColdExposureEaterTest',109,1,29,1,7,-13,-13);
+            INSERT INTO stat_descriptions VALUES
+                (6,'description' || char(10) || '1 test_cold_exposure_on_hit_magnitude' || char(10) || '1' || char(10)
+                    || '# "Inflict Cold Exposure on Hit, applying {0}% to Cold Resistance"');
+            """);
+        var body = PreviewItem(repo, """
+            Rarity: RARE
+            Dread Shell
+            Vaal Regalia
+            Item Level: 86
+            Implicits: 1
+            Inflict Cold Exposure on Hit, applying -13% to Cold Resistance
+            +80 to maximum Life
+            """, "Body Armour", 1, out var warnings);
+
+        Assert.Contains(body.Mods!, m => m.Section == PobModSection.Implicit && m.Id == "ColdExposureEaterTest" && m.Values[0] == -13);
+        Assert.Contains(warnings, w => w.Contains("Eater of Worlds", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Preview_CraftShownWithFewerLinesGetsItsOtherLinesAtTheLowestRoll()
+    {
+        // Newer data shows the Jun Shatter craft without its Critical Strike Chance line, and untagged.
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO Stats VALUES (7,'test_multiplier_if_shattered',0,0),(8,'test_critical_strike_chance_+%',0,0);
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max,
+                StatsKey2, Stat2Min, Stat2Max) VALUES (8,'JunShatterTest',109,9,2,1,7,21,23,8,14,16);
+            INSERT INTO stat_descriptions VALUES
+                (6,'description' || char(10) || '1 test_multiplier_if_shattered' || char(10) || '1' || char(10)
+                    || '# "{0:+d}% to Critical Strike Multiplier if you''ve Shattered an Enemy Recently"'),
+                (7,'description' || char(10) || '1 test_critical_strike_chance_+%' || char(10) || '1' || char(10)
+                    || '# "{0}% increased Critical Strike Chance"');
+            """);
+        var ring = PreviewItem(repo, """
+            Rarity: RARE
+            Dread Shell
+            Iron Ring
+            Item Level: 86
+            Implicits: 0
+            +22% to Critical Strike Multiplier if you've Shattered an Enemy Recently
+            """, "Ring 1", 6, out var warnings);
+
+        var mod = Assert.Single(ring.Mods!);
+        Assert.Equal("JunShatterTest", mod.Id);
+        Assert.Equal(new[] { 22, 14 }, mod.Values);
+        Assert.Contains(warnings, w => w.Contains("also grants '14% increased Critical Strike Chance'"));
+    }
+
+    [Fact]
+    public void Preview_IndependentAffixRollsAreReadFromTheItemsLine()
+    {
+        // PoB gives each range of "Adds (a-b) to (c-d)" its own roll ({range:0,1}): the values come from the item's line.
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO Stats VALUES (7,'test_minimum_added_cold',0,0),(8,'test_maximum_added_cold',0,0);
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max,
+                StatsKey2, Stat2Min, Stat2Max) VALUES (8,'AddedColdTest',109,1,1,1,7,10,12,8,20,24);
+            INSERT INTO stat_descriptions VALUES
+                (6,'description' || char(10) || '2 test_minimum_added_cold test_maximum_added_cold' || char(10) || '1' || char(10)
+                    || '# # "Adds {0} to {1} Cold Damage"');
+            """);
+        var ring = PreviewItem(repo, """
+            Rarity: RARE
+            Dread Shell
+            Iron Ring
+            Crafted: true
+            Prefix: {range:0.5}IncreasedLifeRing1
+            Prefix: {range:0,1}AddedColdTest
+            Item Level: 86
+            Implicits: 0
+            {prefix}+40 to maximum Life
+            {prefix}Adds 10 to 24 Cold Damage
+            """, "Ring 1", 6);
+
+        Assert.Contains(ring.Mods!, m => m.Id == "AddedColdTest" && m.Values.SequenceEqual(new[] { 10, 24 }));
+        Assert.Contains(ring.Mods!, m => m.Id == "IncreasedLifeRing1");
+    }
+
+    [Theory]
+    [InlineData(30, false, 20)] // a 20% gem in a socket of its colour (+10%)
+    [InlineData(33, false, 23)]
+    [InlineData(65, false, 20)] // Enhance's quality on top: past what 10% explains
+    [InlineData(30, true, -1)] // strict refuses it
+    public void Preview_GemQualityPastTheClientsIsFitted(int quality, bool strict, int expected)
+    {
+        string xml = $"""
+            <PathOfBuilding>
+              <Build className="Witch" ascendClassName="Elementalist" level="90" />
+              <Tree activeSpec="1">
+                <Spec treeVersion="3_29" classId="3" ascendClassId="1" nodes="100" />
+              </Tree>
+              <Items activeItemSet="1">
+                <Item id="1">
+            Rarity: RARE
+            Dread Shell
+            Vaal Regalia
+            Item Level: 86
+            Sockets: B-B
+            Implicits: 0
+            +80 to maximum Life
+                </Item>
+                <ItemSet id="1">
+                  <Slot name="Body Armour" itemId="1" />
+                </ItemSet>
+              </Items>
+              <Skills activeSkillSet="1">
+                <SkillSet id="1">
+                  <Skill slot="Body Armour" enabled="true">
+                    <Gem nameSpec="Fireball" level="20" quality="{quality}" enabled="true" />
+                  </Skill>
+                </SkillSet>
+              </Skills>
+            </PathOfBuilding>
+            """;
+
+        var preview = PobBuildImporter.Preview(xml, CreateSyntheticRepo(), strict);
+
+        if (expected < 0)
+        {
+            Assert.False(preview.Success);
+            Assert.Contains(preview.Errors, e => e.Contains($"quality {quality}"));
+            return;
+        }
+        Assert.True(preview.Success, string.Join("; ", preview.Errors));
+        Assert.Contains(preview.Warnings, w => w.Contains($"{quality}% quality") && w.Contains($"imported at {expected}%"));
+        var body = Assert.Single(preview.PreparedBuild!.Inventories[1]).Item;
+        var gem = Assert.Single(body.Sockets!, s => s.Gem is not null).Gem!;
+        Assert.Equal((byte)expected, gem.Quality);
+        Assert.Equal(expected > 20, gem.Corrupted);
+    }
+
+    [Fact]
     public void Preview_OrdinaryNegativeAffixIsNotReflectionEvidence()
     {
         string repo = CreateSyntheticRepo();
@@ -769,6 +1055,50 @@ public sealed class PobImportTests : IDisposable
         Assert.True(jewel.Synthesised);
         var mod = Assert.Single(jewel.Mods!);
         Assert.Equal((PobModSection.Implicit, "SynthesisImplicitLifeJewel1_", 4), (mod.Section, mod.Id, mod.Values[0]));
+    }
+
+    [Fact]
+    public void Preview_MagicNameFindsItsBaseOutsideTheSuffix()
+    {
+        // "Cobalt Jewel of the Leviathan" ends with a divination card's name; a base is never inside the suffix.
+        string repo = CreateSyntheticRepo();
+        AddImportData(repo, "client.db", """
+            INSERT INTO ItemClasses VALUES (5, 'Jewel', 0), (6, 'DivinationCard', 0);
+            INSERT INTO BaseItemTypes VALUES
+                (6,'Metadata/Items/Jewels/TestCobalt','Cobalt Jewel',8001,1,1,0,5,0,1,'[]','[]',10),
+                (7,'Metadata/Items/DivinationCards/DivinationCardTheLeviathan','The Leviathan',8002,1,1,0,6,0,1,'[]','[]',1);
+            INSERT INTO item_types VALUES (6,'Metadata/Items/Jewels/TestCobalt','["Base","Mods"]',2,'[]'),
+                (7,'Metadata/Items/DivinationCards/DivinationCardTheLeviathan','["Base","Stack"]',2,'[]');
+            INSERT INTO PassiveSkills VALUES
+                (4,'socket','Socket',103,'[]',0,0,NULL,0,'[]',NULL,0,0,0,0,0,1,0,NULL);
+            INSERT INTO PassiveJewelSlots VALUES (0,4,2,0,'[0,0,0]',NULL,0);
+            INSERT INTO Mods (_row, Id, HASH16, Domain, GenerationType, Level, StatsKey1, Stat1Min, Stat1Max) VALUES
+                (8,'JewelLifeSuffix',109,10,2,1,0,4,6);
+            """);
+        var preview = PobBuildImporter.Preview("""
+            <PathOfBuilding>
+              <Build className="Witch" level="80" />
+              <Tree activeSpec="1">
+                <Spec treeVersion="3_29" classId="3" ascendClassId="0" nodes="100,101,103">
+                  <Sockets><Socket nodeId="103" itemId="1" /></Sockets>
+                </Spec>
+              </Tree>
+              <Items activeItemSet="1">
+                <Item id="1">
+            Rarity: MAGIC
+            Cobalt Jewel of the Leviathan
+            Implicits: 0
+            +5 to maximum Life
+                </Item>
+                <ItemSet id="1" />
+              </Items>
+            </PathOfBuilding>
+            """, repo);
+
+        Assert.True(preview.Success, string.Join(Environment.NewLine, preview.Errors.Concat(preview.Warnings)));
+        Assert.DoesNotContain(preview.Warnings, w => w.Contains("Leviathan", StringComparison.Ordinal));
+        var jewel = Assert.Single(preview.PreparedBuild!.Inventories[23]).Item;
+        Assert.Contains(jewel.Mods!, m => m.Id == "JewelLifeSuffix" && m.Values[0] == 5);
     }
 
     [Theory]
@@ -1712,6 +2042,7 @@ public sealed class PobImportTests : IDisposable
         }
 
         string catalystLines = catalyst ? "Catalyst: Life\nCatalystQuality: 20" : "";
+        // With a catalyst, the skill line is worded as newer Path of Building data words it, without the client's "Skill".
         string xml = $$"""
             <PathOfBuilding>
               <Build className="Witch" ascendClassName="None" level="90" />
@@ -1730,7 +2061,7 @@ public sealed class PobImportTests : IDisposable
             {{magnitude}}% increased {{category}} Modifier magnitudes
             {fractured}{{displayedLife:+0;-0}} to maximum Life
             {crafted}{{displayedResistance:+0;-0}}% to Fire Resistance
-            Grants Level 20 Aspect of Lunaris Skill
+            Grants Level 20 Aspect of Lunaris{{(catalyst ? "" : " Skill")}}
             Fractured Item
                 </Item>
                 <ItemSet id="1">
@@ -2162,22 +2493,26 @@ public sealed class PobImportTests : IDisposable
         Assert.Equal(2, body.Sockets!.Count(s => s.Gem is not null));
     }
 
-    [Fact]
-    public void Preview_TakesTheBloodlineFromItsPassivesWhenTheBuildNamesNone()
+    [Theory]
+    [InlineData("nil")]
+    [InlineData("1")]
+    public void Preview_TakesTheBloodlineFromItsPassivesWhenTheBuildNamesNone(string declared)
     {
         string repo = CreateSyntheticRepo();
-        // PoB exports a character imported from the game with secondaryAscendClassId="nil" but its bloodline passives.
+        // PoB exports a character imported from the game with secondaryAscendClassId="nil" but its bloodline passives, and
+        // can list another bloodline's starting passive (777, Lycia's) too: that one grants nothing and is left out.
         AddImportData(repo, "client.db", """
-            INSERT INTO Descendancy VALUES (1, 'Aul', 'Aul Bloodline');
+            INSERT INTO Descendancy VALUES (1, 'Aul', 'Aul Bloodline'), (2, 'Lycia', 'Lycia Bloodline');
             INSERT INTO PassiveSkills VALUES
                 (10, 'AulStart', 'Aul Bloodline', 542, '[]', 0, 0, NULL, 1, '[]', NULL, 0, 0, 0, 0, 0, 0, 0, 1),
-                (11, 'Aul1', 'Precursor''s Release', 9437, '[]', 0, 0, NULL, 0, '[]', NULL, 1, 0, 0, 0, 0, 0, 0, 1);
+                (11, 'Aul1', 'Precursor''s Release', 9437, '[]', 0, 0, NULL, 0, '[]', NULL, 1, 0, 0, 0, 0, 0, 0, 1),
+                (12, 'LyciaStart', 'Lycia Bloodline', 777, '[]', 0, 0, NULL, 1, '[]', NULL, 0, 0, 0, 0, 0, 0, 0, 2);
             """);
-        string xml = """
+        string xml = $"""
             <PathOfBuilding>
               <Build className="Witch" ascendClassName="Elementalist" level="90" />
               <Tree activeSpec="1">
-                <Spec treeVersion="3_29" classId="3" ascendClassId="1" secondaryAscendClassId="nil" nodes="100,101,542,9437" />
+                <Spec treeVersion="3_29" classId="3" ascendClassId="1" secondaryAscendClassId="{declared}" nodes="100,101,542,9437,777" />
               </Tree>
             </PathOfBuilding>
             """;
@@ -2187,7 +2522,7 @@ public sealed class PobImportTests : IDisposable
         Assert.True(preview.Success, string.Join("; ", preview.Errors));
         Assert.Equal((byte)1, preview.PreparedBuild!.Descendancy);
         Assert.Equal([(ushort)9437], preview.PreparedBuild.DescendancyNodes!);
-        Assert.Contains(preview.Warnings, w => w.Contains("took Aul Bloodline from its passives", StringComparison.Ordinal));
+        Assert.Equal(declared == "nil", preview.Warnings.Any(w => w.Contains("took Aul Bloodline from its passives", StringComparison.Ordinal)));
     }
 
     [Fact]
@@ -2236,6 +2571,47 @@ public sealed class PobImportTests : IDisposable
         var body = Assert.Single(preview.PreparedBuild!.Inventories[1]).Item;
         var gem = Assert.Single(body.Sockets!, s => s.Gem is not null).Gem!;
         Assert.Equal((ushort)7, gem.SupportGemIndex);
+    }
+
+    [Fact]
+    public void Preview_OverfullSocketsLeaveOutDisabledGemsFirst()
+    {
+        string xml = """
+            <PathOfBuilding>
+              <Build className="Witch" ascendClassName="Elementalist" level="90" />
+              <Tree activeSpec="1">
+                <Spec treeVersion="3_29" classId="3" ascendClassId="1" nodes="100" />
+              </Tree>
+              <Items activeItemSet="1">
+                <Item id="1">
+            Rarity: RARE
+            Dread Shell
+            Vaal Regalia
+            Item Level: 86
+            Sockets: B
+            Implicits: 0
+            +80 to maximum Life
+                </Item>
+                <ItemSet id="1">
+                  <Slot name="Body Armour" itemId="1" />
+                </ItemSet>
+              </Items>
+              <Skills activeSkillSet="1">
+                <SkillSet id="1">
+                  <Skill slot="Body Armour" enabled="true">
+                    <Gem nameSpec="Fireball" level="20" quality="5" enabled="false" />
+                    <Gem nameSpec="Fireball" level="20" quality="15" enabled="true" />
+                  </Skill>
+                </SkillSet>
+              </Skills>
+            </PathOfBuilding>
+            """;
+
+        var preview = PobBuildImporter.Preview(xml, CreateSyntheticRepo());
+
+        Assert.True(preview.Success, string.Join("; ", preview.Errors));
+        var body = Assert.Single(preview.PreparedBuild!.Inventories[1]).Item;
+        Assert.Equal(15, Assert.Single(body.Sockets!, s => s.Gem is not null).Gem!.Quality);
     }
 
     [Fact]

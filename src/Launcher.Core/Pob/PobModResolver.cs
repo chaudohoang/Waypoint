@@ -176,6 +176,13 @@ internal static class NativeModText
         return result;
     }
 
+    /// <summary>The stats with a description line worded like <paramref name="wording"/> (see <see cref="ModText.Wording"/>),
+    /// whatever values the client's modifiers give them.</summary>
+    internal static HashSet<string> StatsWorded(PobDataContext ctx, string wording) => [.. StatDescriptions.Load(ctx).All
+        .Where(d => d.Variants.Any(v => Placeholder.Replace(v.Text, "0").Replace("\\n", "\n").Split('\n')
+            .Any(line => ModText.Wording(line) == wording)))
+        .SelectMany(d => d.Stats)];
+
     static Fragment? Render(StatDescriptions.Variant variant, IReadOnlyList<string> stats,
         Dictionary<string, int> positions, int[] low, int[] high)
     {
@@ -404,8 +411,10 @@ internal static class IndexedMods
 internal sealed class ModText
 {
     internal sealed record Line(PobModSection Section, string Text, int? Eldritch = null, bool Vestigial = false,
-        bool Crafted = false, bool Fractured = false, bool Mutated = false, string? Group = null, bool Unveiled = false);
-    internal sealed record Found(ItemMod Mod, IReadOnlyList<int> Lines, bool OutsideRoll);
+        bool Crafted = false, bool Fractured = false, bool Mutated = false, string? Group = null, bool Unveiled = false,
+        bool Crucible = false);
+    /// <param name="Added">Lines of the modifier the export does not show, added at their lowest roll (see <see cref="ResolveLoose"/>).</param>
+    internal sealed record Found(ItemMod Mod, IReadOnlyList<int> Lines, bool OutsideRoll, IReadOnlyList<string>? Added = null);
 
     sealed record Entry(NativeModText.Pattern Pattern)
     {
@@ -429,6 +438,10 @@ internal sealed class ModText
     public ModText(IReadOnlyList<NativeModText.Pattern> patterns, PobDataContext ctx)
     {
         _ctx = ctx;
+        // The client ends a few jewel descriptions with a "Passage" line (Thread of Hope, Impossible Escape) that Path of
+        // Building never writes: such a modifier matches without it too.
+        patterns = [.. patterns.SelectMany(p => p.Lines.Length > 1 && p.Lines[^1] == "Passage"
+            ? new[] { p, p with { Lines = p.Lines[..^1] } } : [p])];
         _entries = patterns.Select((p, i) => (p, i)).ToDictionary(x => x.p.Id + "#" + x.i, x => x.p.Lines);
         _byWording = new(() => patterns
             .Select(e => new Entry(e))
@@ -537,6 +550,104 @@ internal sealed class ModText
                 ? Match(e, mod, PobModSection.Explicit, lines, [0], new HashSet<int>(), null) : null)
             .OfType<Candidate>().Select(c => (c.Mod, c.Values))
             .DistinctBy(c => c.Mod.Id).OrderByDescending(c => c.Mod.Level)];
+    }
+
+    /// <summary>
+    /// A second pass over the lines <see cref="Resolve"/> left. It takes what an export words or tags differently from the
+    /// item: a crafted modifier without its crafted tag, the base's own implicit listed among the explicit lines, and a
+    /// line that newer Path of Building data words with a value this client's modifier does not roll (the value is kept,
+    /// outside the roll).
+    /// </summary>
+    public IReadOnlyList<Found> ResolveLoose(IReadOnlyList<Line> lines, ItemCatalog.BaseType type, NativeItem item, ModCatalog mods,
+        UniqueCatalog.UniqueDefinition? unique)
+    {
+        var candidates = new List<(Candidate Candidate, int Fit)>();
+        foreach (var group in Enumerable.Range(0, lines.Count).GroupBy(i => lines[i] with { Text = "", Crafted = false }))
+        {
+            var indices = group.ToArray();
+            var entries = indices.SelectMany(i => _byWording.Value[Wording(lines[i].Text)])
+                .Concat(indices.SelectMany(i => Widened(Wording(lines[i].Text), mods))).Distinct();
+            foreach (var entry in entries)
+            {
+                if (mods.ById(entry.Id) is not { } mod) continue;
+                // The base's own implicit, or a synthesis implicit, listed among the explicit lines.
+                bool baseImplicit = group.Key.Section == PobModSection.Explicit && (type.Implicits?.Contains(mod) == true
+                    || item.Rarity != PobItemRarity.Unique && mod.Id.StartsWith("SynthesisImplicit", StringComparison.Ordinal));
+                var line = group.Key with { Section = baseImplicit ? PobModSection.Implicit : group.Key.Section, Crafted = mod.Domain == 9 };
+                if (!baseImplicit && !(mod.Domain == 9 ? line.Section == PobModSection.Explicit && mod.GenerationType is 1 or 2
+                        : (mod.Domain is 1 or 16 or 28 || mod.Domain == type.ModDomain || item.Rarity == PobItemRarity.Unique)
+                            && Accepts(line, mod, type, item, mods)))
+                    continue;
+                int fit = baseImplicit ? 8 : OriginFit(line, mod, type, item, unique);
+                var excluded = new HashSet<int>();
+                while (Match(entry, mod, line.Section, lines, indices, excluded, null) is { } candidate)
+                {
+                    candidates.Add((candidate, fit));
+                    excluded.UnionWith(candidate.Lines);
+                }
+            }
+        }
+
+        var used = new HashSet<int>();
+        var result = new List<Found>();
+        foreach (var (candidate, _) in candidates
+            .OrderByDescending(c => c.Candidate.Lines.Length)
+            .ThenBy(c => c.Candidate.Outside)
+            .ThenByDescending(c => c.Fit)
+            .ThenByDescending(c => DomainFit(c.Candidate.Mod, type))
+            .ThenBy(c => c.Candidate.Distance)
+            .ThenBy(c => c.Candidate.Mod.Id, StringComparer.Ordinal))
+        {
+            if (candidate.Lines.Any(used.Contains)) continue;
+            used.UnionWith(candidate.Lines);
+            result.Add(new Found(new ItemMod(candidate.Section, candidate.Mod.Hash, candidate.Values), candidate.Lines, candidate.Outside));
+        }
+
+        // A crafted or unveiled modifier newer data shows with fewer lines (the Jun Shatter craft without its Critical
+        // Strike Chance line) is the client's craft, its missing lines at their lowest roll.
+        for (int i = 0; i < lines.Count; i++)
+        {
+            if (used.Contains(i) || lines[i].Section != PobModSection.Explicit) continue;
+            string wording = Wording(lines[i].Text);
+            var best = _byWording.Value[wording].Concat(Widened(wording, mods)).Distinct()
+                .Where(e => e.Lines.Length > 1 && e.Lines.Count(l => Wording(l) == wording) == 1)
+                .Select(e => (Entry: e, Mod: mods.ById(e.Id)))
+                .Where(e => e.Mod is { Domain: 9 or 28, GenerationType: 1 or 2 })
+                .Select(e =>
+                {
+                    var added = e.Entry.Lines.Where(l => Wording(l) != wording).Select(Lowest).ToArray();
+                    List<Line> all = [.. lines, .. added.Select(text => lines[i] with { Text = text })];
+                    int[] indices = [i, .. Enumerable.Range(lines.Count, added.Length)];
+                    return (Candidate: Match(e.Entry, e.Mod!, PobModSection.Explicit, all, indices, new HashSet<int>(), null), Added: added);
+                })
+                .Where(c => c.Candidate is not null)
+                .OrderBy(c => c.Candidate!.Distance).ThenBy(c => c.Candidate!.Mod.Id, StringComparer.Ordinal)
+                .FirstOrDefault();
+            if (best.Candidate is not { } found) continue;
+            used.Add(i);
+            result.Add(new Found(new ItemMod(PobModSection.Explicit, found.Mod.Hash, found.Values), [i], found.Outside, best.Added));
+        }
+        return result;
+    }
+
+    // A description line at the low end of each of its ranges: "(12-13)% increased Critical Strike Chance" → "12% …".
+    static string Lowest(string line) => Number.Replace(line, m => m.Groups[2].Success ? m.Groups[1].Value + m.Groups[2].Value : m.Value);
+
+    readonly Dictionary<string, Entry[]> _widened = new(StringComparer.Ordinal);
+
+    // Every description line of the modifiers whose stats a line is worded for, at any value the description words.
+    Entry[] Widened(string wording, ModCatalog mods)
+    {
+        lock (_widened)
+        {
+            if (_widened.TryGetValue(wording, out var cached)) return cached;
+            var stats = NativeModText.StatsWorded(_ctx, wording);
+            var wide = stats.Count == 0 ? [] : mods.All.Where(m => m.Stats.Any(s => stats.Contains(s.Name)))
+                .Select(m => m with { Stats = [.. m.Stats.Select(s => stats.Contains(s.Name) ? s with { Min = -1_000_000, Max = 1_000_000 } : s)] })
+                .ToArray();
+            return _widened[wording] = wide.Length == 0 ? [] : [.. NativeModText.Build(_ctx, wide)
+                .Where(p => p.Lines.Any(l => Wording(l) == wording)).Select(p => new Entry(p))];
+        }
     }
 
     /// <summary>The modifiers whose description has a line worded like <paramref name="text"/>.</summary>
@@ -730,6 +841,8 @@ internal sealed class ModText
     internal static int OriginFit(Line line, ModCatalog.Mod mod, ItemCatalog.BaseType type, NativeItem item, UniqueCatalog.UniqueDefinition? unique,
         IReadOnlySet<int>? essence = null, bool outside = true, bool scaledUnveils = false)
     {
+        // A {crucible} line is a node of the item's crucible passive tree (generation 31), before any other origin.
+        if (line.Crucible) return mod.GenerationType == 31 ? 9 : -1;
         if (line.Section == PobModSection.Implicit)
         {
             if (mod.GenerationType is 28 or 29) return mod.WeightFor(type.Tags) > 0 ? 6 : 5;

@@ -271,9 +271,13 @@ public static class PobBuildImporter
 
         // PoB can export a character's bloodline passives with secondaryAscendClassId="nil" (an import from the game): when
         // the build names none and its bloodline passives all belong to one, that one is the bloodline.
+        // An export can also list other bloodlines' starting passives, which grant nothing: the bloodline is the one its other
+        // passives belong to, or its only starting passive's.
         bool inferredBloodline = false;
-        if (descendancy == 0
-            && build.Tree.Nodes.Where(secondaryRows.ContainsKey).Select(n => secondaryRows[n].Key).Distinct().ToList() is [int only and > 0])
+        var bloodlineNodes = build.Tree.Nodes.Where(secondaryRows.ContainsKey).Select(n => secondaryRows[n]).ToList();
+        var bloodlineKeys = (bloodlineNodes.Any(r => !r.Start) ? bloodlineNodes.Where(r => !r.Start) : bloodlineNodes)
+            .Select(r => r.Key).Distinct().ToList();
+        if (descendancy == 0 && bloodlineKeys is [int only and > 0])
         {
             descendancy = only;
             inferredBloodline = true;
@@ -299,6 +303,7 @@ public static class PobBuildImporter
         foreach (uint node in build.Tree.Nodes)
         {
             if (!secondaryRows.TryGetValue(node, out var row)) continue;
+            if (row.Key != descendancy && row.Start) continue;
             if (row.Key != descendancy)
                 throw new InvalidDataException($"Passive {node} belongs to a different secondary ascendancy.");
             if (!row.Start)
@@ -795,7 +800,7 @@ public static class PobBuildImporter
     static PobSavedItem ApplyPassiveHashMods(PobSavedItem item, string text, PobDataContext ctx)
     {
         var added = new List<PobSavedMod>();
-        if (Regex.Match(text, @"Passive Skills in Radius of (.+?) can be Allocated") is { Success: true } escape
+        if (Regex.Match(text, @"Passive Skills in Radius of (.+?) can be Allocated", RegexOptions.IgnoreCase) is { Success: true } escape
             && GraphIdByName(ctx, escape.Groups[1].Value.Trim(), ascendancy: false) is int keystone)
             added.Add(new PobSavedMod("JewelUniqueAllocateDisconnectedPassivesAroundKeystone", PobModSection.Explicit, [keystone, 800]));
 
@@ -815,11 +820,11 @@ public static class PobBuildImporter
     {
         if (Regex.Match(warning, @"modifier '(.*)'") is not { Success: true } quoted) return false;
         string line = quoted.Groups[1].Value;
-        if (Regex.Match(line, @"^Passive Skills in Radius of (.+?) can be Allocated") is { Success: true } escape)
+        if (Regex.Match(line, @"^Passive Skills in Radius of (.+?) can be Allocated", RegexOptions.IgnoreCase) is { Success: true } escape)
             return GraphIdByName(ctx, escape.Groups[1].Value.Trim(), ascendancy: false) is not null;
         if (Regex.Match(line, @"^Allocates (.+?) if you have the matching modifier on Forbidden (?:Flame|Flesh)") is { Success: true } forbidden)
             return GraphIdByName(ctx, forbidden.Groups[1].Value.Trim(), ascendancy: true) is not null;
-        return line.StartsWith("without being connected to your tree", StringComparison.Ordinal)
+        return line.StartsWith("without being connected to your tree", StringComparison.OrdinalIgnoreCase)
             || line.StartsWith("Passage", StringComparison.Ordinal);
     }
 

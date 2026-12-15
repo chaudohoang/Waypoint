@@ -26,7 +26,9 @@ internal static class PobItemBuilder
         bool Vestigial = false,
         bool Mutated = false,
         string? Group = null,
-        bool Unveiled = false);
+        bool Unveiled = false,
+        bool Custom = false,
+        bool Crucible = false);
     sealed record StatValue(string Id, int Value);
 
     static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
@@ -146,10 +148,22 @@ internal static class PobItemBuilder
                 if (group.Slot is not { Length: > 0 } slotName || !equipped.TryGetValue(slotName, out var host))
                     throw new PobUnsupportedException("its equipment slot is unspecified, unsupported, or was skipped");
 
+                // Path of Building can write the quality a gem shows rather than its own: 30% for a 20% gem with the +10%
+                // of a socket of its colour, or more with Enhance. Past 3.29's quality, 10% is taken off when that fits;
+                // otherwise the gem gets the uncorrupted maximum. Strict refuses it (CreateGem).
+                ParsedPobGem FitQuality(ParsedPobGem g)
+                {
+                    if (strict || g.Quality <= MaxGemQuality) return g;
+                    int own = g.Quality - SameColourSocketQuality <= MaxGemQuality
+                        ? g.Quality - SameColourSocketQuality : MaxUncorruptedGemQuality;
+                    warnings.Add($"{slotName}: {g.Name} has {g.Quality}% quality, more than a gem holds ({MaxGemQuality}%); imported at {own}%.");
+                    return g with { Quality = own };
+                }
+
                 // A skipped gem takes no socket.
                 var resolved = group.Gems.Select(g =>
                 {
-                    try { return (Parsed: g, Gem: (NativeItem?)CreateGem(g, ctx)); }
+                    try { return (Parsed: g, Gem: (NativeItem?)CreateGem(FitQuality(g), ctx)); }
                     catch (PobUnsupportedException e)
                     {
                         warnings.Add($"Skipped gem '{g.Name}' in {slotName}: {e.Message}.");
@@ -168,7 +182,15 @@ internal static class PobItemBuilder
                 // IndexableSupportGems index) and takes no socket.
                 var imbues = new List<(string Name, string? GemId)>();
                 if (group.ImbuedSupport is { Length: > 0 } attribute)
-                    imbues.Add((attribute, ImbuedGemId(attribute, ctx)));
+                {
+                    string? imbuedId = ImbuedGemId(attribute, ctx);
+                    imbues.Add((attribute, imbuedId));
+                    // The group can list the imbued support as a disabled gem too; that one is the imbue and takes no socket.
+                    resolved = [.. resolved.Where(x => x.Parsed.Enabled || !IsSupport(x.Parsed)
+                        || !(imbuedId is not null && string.Equals(x.Parsed.GemId, imbuedId, StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(x.Parsed.SkillId, attribute, StringComparison.Ordinal)
+                            || string.Equals(x.Parsed.Name, attribute, StringComparison.OrdinalIgnoreCase)))];
+                }
                 if (mirage && !resolved.Any(x => (x.Parsed.GemId ?? "").EndsWith("/SupportGemCastOnDamageTaken", StringComparison.OrdinalIgnoreCase)))
                 {
                     var indexes = LoadImbueIndexes(ctx);
@@ -210,11 +232,12 @@ internal static class PobItemBuilder
                 int free = sockets.Length - offset;
                 if (resolved.Count > free)
                 {
-                    // More gems than sockets: keep the active gems, then the supports in order, as many as fit, and name
-                    // the ones left out. Match by index so duplicate identical gems never overflow the socket array.
-                    var keep = Enumerable.Range(0, resolved.Count).Where(i => !IsSupport(resolved[i].Parsed)).Take(free).ToHashSet();
-                    foreach (int i in Enumerable.Range(0, resolved.Count).Where(i => IsSupport(resolved[i].Parsed)).Take(free - keep.Count))
-                        keep.Add(i);
+                    // More gems than sockets: keep the enabled active gems, then the enabled supports, then the disabled
+                    // ones, each in order, as many as fit, and name the ones left out. Match by index so duplicate
+                    // identical gems never overflow the socket array.
+                    var keep = Enumerable.Range(0, resolved.Count)
+                        .OrderBy(i => (resolved[i].Parsed.Enabled ? 0 : 2) + (IsSupport(resolved[i].Parsed) ? 1 : 0))
+                        .ThenBy(i => i).Take(free).ToHashSet();
                     var dropped = Enumerable.Range(0, resolved.Count).Where(i => !keep.Contains(i)).Select(i => resolved[i].Parsed.Name).ToArray();
                     int total = resolved.Count;
                     resolved = [.. resolved.Where((_, i) => keep.Contains(i))];
@@ -331,6 +354,12 @@ internal static class PobItemBuilder
         }
     }
 
+    /// <summary>3.29's gem quality: 20% at most, 23% on a corrupted gem.</summary>
+    internal const int MaxUncorruptedGemQuality = 20, MaxGemQuality = 23;
+
+    /// <summary>The quality a socket of the gem's own colour adds to it.</summary>
+    const int SameColourSocketQuality = 10;
+
     internal static NativeItem CreateGem(ParsedPobGem gem, PobDataContext ctx)
     {
         var catalog = ctx.Items;
@@ -375,15 +404,15 @@ internal static class PobItemBuilder
             throw new PobUnsupportedException($"{gem.Name} uses unsupported historical quality '{qualityId}'");
         if (gem.Level < 1 || gem.Level > type.MaxLevel + 1)
             throw new ArgumentException($"{gem.Name} level {gem.Level} is outside the representable range 1..{type.MaxLevel + 1}");
-        if (gem.Quality is < 0 or > 23)
-            throw new ArgumentException($"{gem.Name} quality {gem.Quality} is outside the representable range 0..23");
+        if (gem.Quality is < 0 or > MaxGemQuality)
+            throw new ArgumentException($"{gem.Name} quality {gem.Quality} is outside the representable range 0..{MaxGemQuality}");
 
         return ItemCatalog.Create(match.Type, defenceBaseRoll: 0) with
         {
             GemVariant = match.Variant.Index,
             GemExperience = gem.Level > type.MaxLevel ? -1 : type.ExperienceFor(gem.Level),
             Quality = (byte)gem.Quality,
-            Corrupted = type.IsVaal || gem.Level > type.MaxLevel || gem.Quality > 20,
+            Corrupted = type.IsVaal || gem.Level > type.MaxLevel || gem.Quality > MaxUncorruptedGemQuality,
         };
     }
 
@@ -425,10 +454,17 @@ internal static class PobItemBuilder
             bases = ordinary.Where(t => string.Equals(Plain(t.Name), Plain(baseName), StringComparison.OrdinalIgnoreCase)).ToArray();
         if (bases.Length == 0 && rarity == PobItemRarity.Magic)
         {
-            bases = ordinary.Where(t => baseName.Equals(t.Name, StringComparison.OrdinalIgnoreCase)
-                || baseName.Contains(" " + t.Name + " ", StringComparison.OrdinalIgnoreCase)
-                || baseName.StartsWith(t.Name + " ", StringComparison.OrdinalIgnoreCase)
-                || baseName.EndsWith(" " + t.Name, StringComparison.OrdinalIgnoreCase)).ToArray();
+            // A magic name is "<prefix> <base> of <suffix>": the base is never inside the suffix ("Cobalt Jewel of the
+            // Leviathan" is no "The Leviathan" card).
+            static bool InMagicName(string name, string baseType)
+            {
+                int at = name.IndexOf(baseType, StringComparison.OrdinalIgnoreCase);
+                if (at < 0 || at > 0 && name[at - 1] != ' ') return false;
+                string before = name[..at].TrimEnd(), after = name[(at + baseType.Length)..];
+                return (after.Length == 0 || after.StartsWith(" of ", StringComparison.OrdinalIgnoreCase))
+                    && !before.EndsWith(" of", StringComparison.OrdinalIgnoreCase) && !before.Equals("of", StringComparison.OrdinalIgnoreCase);
+            }
+            bases = ordinary.Where(t => InMagicName(baseName, t.Name)).ToArray();
             if (bases.Length > 0) bases = bases.Where(t => t.Name.Length == bases.Max(b => b.Name.Length)).ToArray();
         }
         if (bases.Length == 0)
@@ -481,6 +517,8 @@ internal static class PobItemBuilder
 
         var rawMods = new List<ParsedMod>();
         var directMods = new List<(ItemMod Mod, bool Fractured, ModCatalog.Mod Source)>();
+        // Affixes the export gives several independent rolls: their values are read from the item's own line instead.
+        var fromText = new HashSet<string>(StringComparer.Ordinal);
         int implicitLines = 0, selectedVariant = definition.Variant ?? 1;
         string? catalyst = null;
         int? catalystQuality = null;
@@ -611,8 +649,11 @@ internal static class PobItemBuilder
                 if (mod.GenerationType != (field == "Prefix" ? 1 : 2))
                     throw new ArgumentException($"{text} is not a {field.ToLowerInvariant()}");
                 if (ranges.Length > 1 && ranges.Any(r => r != ranges[0]))
-                    throw new ArgumentException($"{text} has independent rolls which cannot be mapped safely to native stat order");
-                double range = ranges.Length == 0 ? 0.5 : ranges[0];
+                {
+                    fromText.Add(text);
+                    continue;
+                }
+                double range = ranges.Length == 0 ? 0.5 : FitRoll(ranges[0], text, warnings);
                 directMods.Add((new ItemMod(PobModSection.Explicit, mod.Hash,
                     [.. mod.Stats.Select(s => checked((int)Math.Floor(s.Min + (s.Max - (double)s.Min) * range + 0.5)))]),
                     flags.Contains("fractured"), mod));
@@ -672,6 +713,16 @@ internal static class PobItemBuilder
                 || raw.StartsWith("Selected Variant Group", StringComparison.Ordinal))
                 throw new PobUnsupportedException($"unsupported item property '{raw}'");
 
+            // Newer Path of Building data can write the item's class ("Rune Dagger") as a line of its own. It still counts
+            // in the export's modifier numbering.
+            if (implicitLines <= 0 && ctx.Shared("item-class-names", static c => c.HasTable("ItemClasses")
+                    ? c.Table("ItemClasses").SelectMany(r => new[] { r.TextOrNull("Id"), r.TextOrNull("Name") })
+                        .OfType<string>().Where(n => n.Contains(' ')).ToHashSet(StringComparer.Ordinal)
+                    : new HashSet<string>(StringComparer.Ordinal)).Contains(raw))
+            {
+                rawMods.Add(new ParsedMod("", PobModSection.Explicit, false, false, false, 1, Enabled: false));
+                continue;
+            }
             var (line, tags, rangeValues) = ReadTags(raw, selectedVariant);
             bool implicitSection = implicitLines-- > 0;
             if (tags.Contains("excluded"))
@@ -679,27 +730,32 @@ internal static class PobItemBuilder
                 rawMods.Add(new ParsedMod("", Section(tags, implicitSection), false, false, false, 1, Enabled: false));
                 continue;
             }
-            if (tags.Any(t => t is not ("crafted" or "fractured" or "implicit" or "enchant" or "scourge" or "prefix" or "suffix"
+            // A custom modifier is one the build's author typed into Path of Building. It is imported when this client has
+            // a modifier worded so (That Which Was Taken's charm modifiers are custom lines), and left out otherwise.
+            bool custom = tags.Contains("custom");
+            if (tags.Any(t => t is not ("crafted" or "fractured" or "implicit" or "enchant" or "scourge" or "prefix" or "suffix" or "custom"
                 or "exarch" or "eater" or "modGroup" or "mutated" or "crucible" or "vestigial" or "unscalable" or "unveiled" or "synthesis")))
                 throw new PobUnsupportedException($"unsupported modifier flags in '{raw}'");
             if (rangeValues.Length > 1)
                 throw new ArgumentException($"multiple independent ranges in '{raw}'");
 
-            double lineRange = rangeValues.Length == 0 ? 1 : rangeValues[0];
+            double lineRange = rangeValues.Length == 0 ? 1 : FitRoll(rangeValues[0], line, warnings);
             PobModSection section = Section(tags, implicitSection);
             rawMods.Add(new ParsedMod(
                 line,
                 section,
                 tags.Contains("fractured"),
                 tags.Contains("crafted"),
-                tags.Contains("prefix") || tags.Contains("suffix"),
+                !custom && (tags.Contains("prefix") || tags.Contains("suffix")),
                 lineRange,
                 HasInlineRange: rangeValues.Length > 0,
                 Eldritch: tags.Contains("exarch") ? 28 : tags.Contains("eater") ? 29 : null,
                 Vestigial: tags.Contains("vestigial"),
                 Mutated: tags.Contains("mutated") && rarity == PobItemRarity.Unique,
                 Group: Tags.Matches(raw).FirstOrDefault(t => t.Groups[1].Value == "modGroup")?.Groups[2].Value,
-                Unveiled: tags.Contains("unveiled")));
+                Unveiled: tags.Contains("unveiled"),
+                Custom: custom,
+                Crucible: tags.Contains("crucible")));
 
             if (tags.Contains("mutated") && rarity == PobItemRarity.Unique) item = item with { Foulborn = true, TaggedMutations = true };
 
@@ -731,35 +787,42 @@ internal static class PobItemBuilder
                 throw new PobUnsupportedException($"special sockets on {type.Name} are not supported");
             throw new ArgumentException($"{type.Name} cannot hold the exported {item.Sockets.Count} sockets");
         }
+        // Crafted (9), fossil (16, Delve: Hollow Fossil's abyssal socket) and Eldritch (28) affixes go on any item.
         foreach (var (_, _, mod) in directMods)
-            if (mod.Domain != type.ModDomain && mod.Domain is not (9 or 28))
+            if (mod.Domain != type.ModDomain && mod.Domain is not (9 or 16 or 28))
                 throw new ArgumentException($"{mod.Id} is not an item modifier for {type.Name}");
 
+
+        var catalysts = ctx.Shared("catalyst-quality-types", static c =>
+        {
+            var map = new Dictionary<string, byte>(StringComparer.OrdinalIgnoreCase);
+            if (!c.HasTable("AlternateQualityTypes") || !c.HasTable("BaseItemTypes")) return map;
+            var basesTable = c.Table("BaseItemTypes");
+            var qualTable = c.Table("AlternateQualityTypes");
+            for (int i = 0; i < qualTable.Count; i++)
+            {
+                var r = qualTable[i];
+                if (!r.BoolOrFalse("IsCatalyst")) continue;
+                int itemRow = r.IntOrNull("Item") ?? -1;
+                if (itemRow >= 0 && itemRow < basesTable.Count && basesTable[itemRow].TextOrNull("Name") is { Length: > 0 } bName)
+                    map.TryAdd(bName, checked((byte)i));
+                if (r.TextOrNull("Description") is { Length: > 0 } desc)
+                    map.TryAdd(desc, checked((byte)i));
+            }
+            return map;
+        });
+        // A catalyst this client lacks (a newer league's, such as Dextral) is treated as one the export does not name.
+        if (catalyst is not null && catalystQuality is not null && !catalysts.ContainsKey(catalyst + " Catalyst"))
+        {
+            warnings.Add($"{type.Name}: this client has no {catalyst} Catalyst.");
+            catalyst = null;
+        }
 
         // PoB writes no "Catalyst:" line for a catalyst it cannot name. The rolls tell which one it is (below).
         int? unnamedCatalystQuality = catalyst is null ? catalystQuality : null;
         if (unnamedCatalystQuality is not null) catalystQuality = null;
         if (catalyst is not null || catalystQuality is not null)
         {
-            var catalysts = ctx.Shared("catalyst-quality-types", static c =>
-            {
-                var map = new Dictionary<string, byte>(StringComparer.OrdinalIgnoreCase);
-                if (!c.HasTable("AlternateQualityTypes") || !c.HasTable("BaseItemTypes")) return map;
-                var basesTable = c.Table("BaseItemTypes");
-                var qualTable = c.Table("AlternateQualityTypes");
-                for (int i = 0; i < qualTable.Count; i++)
-                {
-                    var r = qualTable[i];
-                    if (!r.BoolOrFalse("IsCatalyst")) continue;
-                    int itemRow = r.IntOrNull("Item") ?? -1;
-                    if (itemRow >= 0 && itemRow < basesTable.Count && basesTable[itemRow].TextOrNull("Name") is { Length: > 0 } bName)
-                        map.TryAdd(bName, checked((byte)i));
-                    if (r.TextOrNull("Description") is { Length: > 0 } desc)
-                        map.TryAdd(desc, checked((byte)i));
-                }
-                return map;
-            });
-
             byte? typeFromName = catalyst is not null && catalysts.TryGetValue(catalyst + " Catalyst", out byte named) ? named : null;
             if (catalyst is not null && typeFromName is null)
                 throw new PobUnsupportedException($"unknown native catalyst '{catalyst}'");
@@ -797,7 +860,8 @@ internal static class PobItemBuilder
             var line = rawMod with { Text = RollText(rawMod.Text, roll) };
             // Path of Building words the anointable flag of some uniques its own way.
             if (line.Text == "This item can be anointed by Cassia") line = line with { Text = "Can be Anointed" };
-            if (line.Derived && directMods.Count > 0) continue;
+            if (OlderWording(line.Text, ctx.ModText) is { } older) line = line with { Text = older };
+            if (line.Derived && directMods.Count > 0 && !ctx.ModText.IdsWithLine(line.Text).Any(fromText.Contains)) continue;
             if (line.Section == PobModSection.Enchant && line.Text.StartsWith("Allocates ", StringComparison.Ordinal))
             {
                 string passive = line.Text["Allocates ".Length..];
@@ -873,8 +937,34 @@ internal static class PobItemBuilder
                 .Where(t => item.Influences.HasFlag(t.Flag)).Select(t => t.Tag)).ToHashSet(StringComparer.Ordinal) };
         }
 
+        // An older export can leave out "Searing Exarch Item" / "Eater of Worlds Item" and the {exarch}/{eater} tags. An
+        // implicit line that only an Eldritch implicit words makes the item Eldritch; then its other implicit lines take
+        // the Eldritch implicit worded like them too.
+        // Eldritch implicits are only on helmets, body armours, gloves and boots.
+        if (!item.Exarch && !item.Eater && rarity != PobItemRarity.Unique && type.Class is "Helmet" or "Body Armour" or "Gloves" or "Boots")
+        {
+            // Only what could be this item's implicit counts (a synthesis implicit too: exports leave that mark out as
+            // well); an affix or another item's modifier worded alike does not.
+            bool CouldBeImplicit(ModCatalog.Mod m) => m.GenerationType is 28 or 29 || type.Implicits?.Contains(m) == true
+                || item.Corrupted && m.GenerationType == 5 || m.Id.StartsWith("SynthesisImplicit", StringComparison.Ordinal);
+            var implicitGenerations = active.Where(l => l.Section == PobModSection.Implicit && l.Eldritch is null)
+                .Select(l => ctx.ModText.IdsWithLine(l.Text).Select(catalog.Mods.ById).OfType<ModCatalog.Mod>()
+                    .Where(CouldBeImplicit).Select(m => m.GenerationType).ToHashSet()).ToArray();
+            if (implicitGenerations.Any(g => g.Count > 0 && g.All(x => x is 28 or 29)))
+            {
+                item = item with
+                {
+                    Exarch = implicitGenerations.Any(g => g.Contains(28)),
+                    Eater = implicitGenerations.Any(g => g.Contains(29)),
+                };
+                warnings.Add($"{type.Name}: its implicits are Eldritch " +
+                    $"({(item.Exarch ? "Searing Exarch" : "")}{(item.Exarch && item.Eater ? ", " : "")}{(item.Eater ? "Eater of Worlds" : "")}), " +
+                    "which the export does not mark; imported as such.");
+            }
+        }
+
         var texts = active.Select(l => new ModText.Line(l.Section, l.Text, l.Eldritch, l.Vestigial,
-            l.Crafted, l.Fractured, l.Mutated, l.Group, l.Unveiled)).ToArray();
+            l.Crafted, l.Fractured, l.Mutated, l.Group, l.Unveiled, l.Crucible)).ToArray();
         bool canBeReflected = rarity == PobItemRarity.Rare && type.Class is "Ring" or "Amulet";
         bool reflected = canBeReflected && item.Mirrored;
         // Trust an exported flag. Only infer a missing one on a plausible Mist target.
@@ -929,15 +1019,41 @@ internal static class PobItemBuilder
             }
         }
         var covered = found.SelectMany(f => f.Lines).ToHashSet();
-        foreach (var match in found)
+        // What the strict match left: a crafted modifier without its tag, the base's implicit among the explicit lines,
+        // a line newer Path of Building data words with another value.
+        int[] left = [.. Enumerable.Range(0, active.Count).Where(i => !covered.Contains(i))];
+        var loose = left.Length == 0 ? [] : modText.ResolveLoose([.. left.Select(i => texts[i])], type, item, catalog.Mods, unique)
+            .Select(f => f with { Lines = [.. f.Lines.Select(i => left[i])] }).ToArray();
+        foreach (var match in loose)
+        {
+            covered.UnionWith(match.Lines);
+            string worded = string.Join(", ", match.Lines.Select(i => texts[i].Text));
+            if (match.Added is { Count: > 0 } added)
+                warnings.Add($"{type.Name}: imported '{worded}' as {catalog.Mods.ByHash(match.Mod.Hash)?.Id}, which in this client " +
+                    $"also grants {string.Join(", ", added.Select(a => $"'{a}'"))} (at its lowest roll; the export does not show it).");
+            else if (!match.Lines.All(i => active[i].Custom))
+                warnings.Add($"{type.Name}: imported '{worded}' as {catalog.Mods.ByHash(match.Mod.Hash)?.Id}, " +
+                    (match.Mod.Section == PobModSection.Implicit && match.Lines.All(i => active[i].Section == PobModSection.Explicit)
+                        ? "an implicit modifier the export lists among the explicit ones." : "the closest modifier this client has."));
+        }
+        foreach (var match in found.Concat(loose))
         {
             mods.Add((match.Mod, active[match.Lines[0]].Fractured));
             if (match.OutsideRoll)
                 beyond.Add((match.Mod, string.Join(", ", match.Lines.Select(i => texts[i].Text))));
+            foreach (int i in match.Lines.Where(i => active[i].Custom))
+                warnings.Add($"Imported the custom modifier '{texts[i].Text}' as {catalog.Mods.ByHash(match.Mod.Hash)?.Id}: " +
+                    "the build's author added it in Path of Building.");
         }
         for (int i = 0; i < active.Count; i++)
         {
             if (covered.Contains(i)) continue;
+            if (active[i].Custom)
+            {
+                warnings.Add($"Left out the custom modifier '{texts[i].Text}': the build's author added it in Path of Building, " +
+                    "and this client has no modifier worded so.");
+                continue;
+            }
             try { mods.Add((ResolveMod(active[i], type, item, catalog, texts[i], unique), active[i].Fractured)); }
             catch (PobUnsupportedException e) { warnings.Add($"Skipped modifier on {type.Name}: {e.Message}."); }
         }
@@ -1585,8 +1701,9 @@ internal static class PobItemBuilder
             string name = tag.Groups[1].Value, value = tag.Groups[2].Value;
             if (name == "range")
             {
+                // Path of Building keeps a roll outside its data's range extrapolated ({range:-1}): FitRoll brings it back.
                 ranges = value.Split(',').Select(v =>
-                    double.TryParse(v, NumberStyles.Float, Invariant, out double r) && double.IsFinite(r) && r >= 0 && r <= 1
+                    double.TryParse(v, NumberStyles.Float, Invariant, out double r) && double.IsFinite(r)
                         ? r : throw new ArgumentException($"invalid roll range '{value}'")).ToArray();
             }
             else if (name == "variant")
@@ -1604,6 +1721,32 @@ internal static class PobItemBuilder
             }
         }
         return (Tags.Replace(raw, "").Trim(), flags, ranges);
+    }
+
+    static readonly Regex WithinMetres = new(@"\b(Enemies|Allies) within \d+(?:\.\d+)? metres\b", RegexOptions.CultureInvariant);
+
+    /// <summary>A line no modifier of this client words so, in the wording 3.29 gives it, when one does: newer Path of
+    /// Building data drops "Skill" from "Grants Level N Skill-name Skill" and words "nearby Enemies" as "Enemies within N
+    /// metres". Null when the line matches as it is or its older wording matches nothing either.</summary>
+    static string? OlderWording(string text, ModText modText)
+    {
+        if (modText.IdsWithLine(text).Any()) return null;
+        string older = text == "Reflects your other Ring" ? "Reflects opposite Ring"
+            : text.StartsWith("Passives in Radius ", StringComparison.Ordinal) ? "Passive Skills in Radius " + text["Passives in Radius ".Length..]
+            : text.StartsWith("Grants Level ", StringComparison.Ordinal) && !text.EndsWith(" Skill", StringComparison.Ordinal)
+            ? text + " Skill"
+            : WithinMetres.Replace(text, m => "nearby " + m.Groups[1].Value);
+        return older != text && modText.IdsWithLine(older).Any() ? older : null;
+    }
+
+    /// <summary>A roll Path of Building extrapolated past its data's range (a legacy roll, or one from a newer league's data),
+    /// brought to the nearest end of this client's range.</summary>
+    static double FitRoll(double range, string what, List<string> warnings)
+    {
+        if (range is >= 0 and <= 1) return range;
+        double fitted = Math.Clamp(range, 0, 1);
+        warnings.Add($"{what}: the export's roll ({range.ToString(Invariant)}) is outside this client's range; imported at its {(fitted == 0 ? "lowest" : "highest")} roll.");
+        return fitted;
     }
 
     static int Number(string value, string field, int min, int max) =>

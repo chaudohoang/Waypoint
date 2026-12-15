@@ -1732,9 +1732,42 @@ decimal separator) and a flask's `Lasts N Seconds`, `Consumes N of M Charges on 
 skipped without a warning; they keep their place in the `ModRange` numbering.
 
 A gem the client renamed is found by the metadata id Path of Building writes (`gemId`): 3.29's Communion Support is
-PoB's Minion Pact. A gem that cannot be imported takes no socket. A skill group with more gems than its item has free
+PoB's Minion Pact. A gem whose quality is past what a 3.29 gem holds (23%) is the quality it shows: 10% less when that
+fits (a socket of its colour adds 10%), otherwise 20%, with a warning; Strict mode refuses it. A gem that cannot be
+imported takes no socket. A skill group with more gems than its item has free
 sockets keeps its active gems, then its supports in order, as many as fit, and names the ones left out instead of
 skipping the whole group.
+
+Builds made with newer Path of Building data are read in 3.29's terms, each change named in the warnings:
+- A roll PoB extrapolated past its data's range (`{range:-1}`) comes to the nearest end of the client's range.
+- A `{custom}` line, which the build's author typed in (That Which Was Taken's charm modifiers are written so), is
+  imported when the client has a modifier worded like it, and left out otherwise.
+- A catalyst the client lacks (such as Dextral) is treated as one the export does not name.
+- A line no modifier matches is tried in 3.29's wording: `Grants Level N Aspect of the Spider` gets its trailing
+  `Skill`, and `Enemies within N metres` becomes `nearby Enemies`.
+- A line still unmatched gets a second, looser pass (`ModText.ResolveLoose`): a crafted modifier without its crafted
+  tag, the base's own implicit listed among the explicit lines (Helical Ring's), and a line worded for a value the
+  client's modifier does not roll (Foulborn Choir of the Storm's "50% of Overcapped Lightning Resistance"), which keeps
+  the exported value. A crafted or unveiled modifier shown with fewer lines than the client's (the Jun Shatter craft
+  without its Critical Strike Chance line) becomes the client's craft, the missing lines at their lowest roll. Each is
+  named in the warnings.
+- An affix the export gives several independent rolls (`{range:0,0.67}`) takes its values from the item's own line.
+- A `{crucible}` line matches the crucible tree's own modifiers (generation 31) first, so a node's two lines stay one
+  node ("100% chance to Avoid being Shocked" with "+20% chance to be Frozen").
+- Newer wordings 3.29 words otherwise: Kalandra's Touch's "Reflects your other Ring" ("Reflects opposite Ring"),
+  Impossible Escape's "Passive Skills in radius of …" in lower case. A line that is only an item class ("Rune Dagger")
+  is no modifier.
+- A synthesis implicit the export lists among the explicit lines is imported as an implicit.
+- Thread of Hope's "Passives in Radius can be Allocated …" is 3.29's "Passive Skills in Radius …"; the "Passage" line
+  the client adds to a few jewel descriptions is not needed for a match.
+- An older export can leave a helmet's, body armour's, gloves' or boots' Eldritch implicits unmarked (no "Searing
+  Exarch Item", "Eater of Worlds Item", `{exarch}` or `{eater}`). An implicit line that only an Eldritch implicit can be
+  makes the item Eldritch, named in the warnings.
+- More gems than sockets: the enabled gems are kept first; a disabled gem that is the group's imbued support takes no
+  socket.
+- A magic item's base is never read from inside its suffix ("Cobalt Jewel of the Leviathan" is no "The Leviathan" card).
+- A Hollow Fossil's abyssal socket (a Delve affix) is accepted on any item.
+- Other bloodlines' starting passives in the tree are left out.
 
 Imbued supports are imbued into the gem rather than socketed: the 3.29 `imbuedSupport` attribute names one, and a build
 on the 3.28 (Mirage) tree writes one as an extra support at level 1 and quality 0 (a Cast when Damage Taken group keeps
